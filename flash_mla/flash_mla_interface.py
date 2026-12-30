@@ -428,6 +428,29 @@ def _flash_attn_varlen_forward(
     return out, lse
 
 
+def _bwd_workspace_rows(qo_total_len: int, bs: int, max_seqlen_qo: int) -> int:
+    """Rows of the backward's per-token scratch (fp32 dQ accumulator, sum_OdO, scaled lse), closed form, no read of
+    cu_seqlens (a device->host copy is illegal under CUDA-graph capture).
+
+    The sm120 CFG>=6 fragment-order dQ workspace is laid out by CUMULATIVE TILE-PADDED offsets (every sequence padded
+    to whole BM-row tiles, BM = 32 @192 / 64 @128; fmha_bwd_mma_sm120.cuh rbase6), so it needs
+    sum_b ceil(len_b / BM) * BM rows. Two bounds hold for every valid boundary tensor:
+      uniform: bs * ceil64(max_seqlen)          (exact for a uniform batch -> the legacy size, unchanged)
+      total:   qo_total_len + bs * 63           (each sequence pads by at most one tile minus a row)
+    The smaller one is taken: with a FIXED-SIZE boundary tensor (zero-length sequences repeating the total, bs >>
+    documents) the scratch scales with the TOTAL token count instead of bs * max_seqlen. The launcher TORCH_CHECKs
+    min(bs * ceil(max/BM) * BM, floor((total + bs*(BM-1)) / BM) * BM) rows, which this covers for BM in {32, 64}."""
+    max_seqlen_qo_aligned = (max_seqlen_qo + 63) // 64 * 64
+    return min(bs * max_seqlen_qo_aligned, qo_total_len + bs * 63)
+
+
+def _bwd_workspace_bytes(qo_total_len: int, bs: int, max_seqlen_qo: int, num_qo_heads: int, head_dim_qk: int) -> int:
+    rows = _bwd_workspace_rows(qo_total_len, bs, max_seqlen_qo)
+    workspace_bytes = 4 * rows * num_qo_heads * head_dim_qk  # dQ_acc
+    workspace_bytes += 4 * rows * num_qo_heads * 2  # sum_OdO and scaled_lse
+    return workspace_bytes
+
+
 def _flash_attn_varlen_backward(
     do: torch.Tensor,
     q: torch.Tensor,
@@ -477,11 +500,8 @@ def _flash_attn_varlen_backward(
 
     # 64-row alignment: the sm120 backward CFG>=6 fragment-order dQ workspace pads every batch to
     # whole 64-row tiles (its launcher TORCH_CHECKs batch * ceil(max_seqlen/BM) * BM rows).
-    max_seqlen_qo_aligned = (max_seqlen_qo + 63) // 64 * 64
     bs = cu_seqlens_qo.shape[0] - 1
-    workspace_bytes = 0
-    workspace_bytes += 4 * bs * max_seqlen_qo_aligned * num_qo_heads * head_dim_qk  # dQ_acc
-    workspace_bytes += 4 * max_seqlen_qo_aligned * bs * num_qo_heads * 2  # sum_OdO and scaled_lse
+    workspace_bytes = _bwd_workspace_bytes(qo_total_len, bs, max_seqlen_qo, num_qo_heads, head_dim_qk)
     if num_qo_heads != num_kv_heads:
         workspace_bytes += 2 * kv_total_len * num_qo_heads * (head_dim_qk + head_dim_vo)  # dKV_acc
     workspace_buffer = torch.empty(workspace_bytes, dtype=torch.uint8, device=q.device)

@@ -395,15 +395,19 @@ enum BwDiagPhase { BWD_T_ISSUE = 0, BWD_T_WAITQ, BWD_T_SDP, BWD_T_VJP, BWD_T_B1,
 // order: a lane's 2 floats of n-frags 2j and 2j+1 are adjacent -> one 16-B reduction per pair (8-12 LSU
 // instructions per lane per tile instead of 16); (c) dV/dK/dQ: every fragment load of a k-step issued
 // back-to-back before its mma group (one exposed ldmatrix latency per k-step, not per n-frag pair).
-template <int DQK, int DVO, bool kCausal, int kAddr = 0, bool kDiagNoRed = false, bool kCoal = false, bool kSdp = false, bool kDiagTiming = false, bool kOpt8 = false>
+template <int DQK, int DVO, bool kCausal, int kAddr = 0, bool kDiagNoRed = false, bool kCoal = false, bool kSdp = false, bool kDiagTiming = false, bool kOpt8 = false, bool kTma = false, bool kDiagNoB1 = false, bool kDiagNoExp = false>
 __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     const __nv_bfloat16* __restrict__ q, const __nv_bfloat16* __restrict__ k,
     const __nv_bfloat16* __restrict__ v, const __nv_bfloat16* __restrict__ d_o,
     const float* __restrict__ lse, const float* __restrict__ delta,
     const int* __restrict__ cu_q, const int* __restrict__ cu_kv,
     __nv_bfloat16* __restrict__ dk, __nv_bfloat16* __restrict__ dv,
-    int num_heads, float scale, float* __restrict__ dq_acc) {
+    int num_heads, float scale, float* __restrict__ dq_acc,
+    [[maybe_unused]] const CUtensorMap* __restrict__ tmq = nullptr,     // kTma (CFG=9): Q tensor map (param space)
+    [[maybe_unused]] const CUtensorMap* __restrict__ tmdo = nullptr,    // kTma (CFG=9): dO tensor map
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted KV-block grid (nullptr = legacy grid)
     using C = Bw4<DQK, DVO>;
+    static_assert(!kTma || (kAddr == 1 && kCoal && kOpt8), "CFG=9 (TMA loader) is built on the CFG=8 tile");
     constexpr int BM  = C::BM;                  // q rows per tile: 32 @192 / 64 @128
     constexpr int RB  = BM / 2;                 // S/dP q rows per warp (2,4): 16 / 32
     constexpr int RM  = RB / BM_M;              // m16 tiles per warp in S/dP: 1 / 2
@@ -424,7 +428,12 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                   "CFG=4 striped loader: every thread issues the same number of 16-B granules");
     static_assert(2 * BM <= kThreads, "CFG=4 loader: lse/delta rows are issued one per thread");
 
-    const int b = blockIdx.z, h = blockIdx.y, nb = blockIdx.x;
+    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h, nb = vc.x;
+    [[maybe_unused]] long long tcta0 = 0;
+    [[maybe_unused]] unsigned long long tgt0 = 0;
+    if constexpr (kDiagTiming) { tcta0 = clock64(); asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(tgt0)); }
     if (h >= num_heads) return;
     const int q0 = cu_q[b], q1 = cu_q[b + 1], kv0 = cu_kv[b], kv1 = cu_kv[b + 1];
     const int sq = q1 - q0, skv = kv1 - kv0;
@@ -457,9 +466,13 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
 
     // ---- prologue ---------------------------------------------------------------------
     if (tid == 0) {
-        bw_mbar_init(full_q(0), kThreads);  bw_mbar_init(full_q(1), kThreads);
+        // CFG<=8: one noinc arrival per issuing thread. CFG=9: the 2*BM lse/delta threads' noinc arrivals
+        // plus thread 0's expect_tx arrival (the TMA boxes complete the phase as tx bytes).
+        constexpr uint32_t kFullQCount = kTma ? static_cast<uint32_t>(2 * BM + 1) : static_cast<uint32_t>(kThreads);
+        constexpr uint32_t kFullDoCount = kTma ? 1u : static_cast<uint32_t>(kThreads);
+        bw_mbar_init(full_q(0), kFullQCount);  bw_mbar_init(full_q(1), kFullQCount);
         bw_mbar_init(empty_q(0), kWarps);   bw_mbar_init(empty_q(1), kWarps);
-        if constexpr (C::NDO == 1) { bw_mbar_init(full_do, kThreads); bw_mbar_init(empty_do, kWarps); }
+        if constexpr (C::NDO == 1) { bw_mbar_init(full_do, kFullDoCount); bw_mbar_init(empty_do, kWarps); }
         bw_mbar_fence_init();
     }
     __syncthreads();   // [P0] mbarriers initialised and visible before any arrive-on references them
@@ -482,9 +495,27 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     // lse / delta row; then ONE noinc arrive on the stage's full barrier (fires when all of this
     // thread's prior cp.async have landed). Loops stay rolled (an unrolled loader hoists its
     // address invariants across the mainloop and eats registers, fwd rung-8 lesson).
-    auto issue_q = [&](int t) {   // Q (+ dO @192) + lse + delta of tile t -> stage t & 1
+    // CFG=9 (kTma): thread 0 alone issues one rank-3 tensor-map box {64 cols, head h, BM rows} per 64-column
+    // chunk into the chunk-major SWIZZLE_128B image ([chunk][BM][64], row granules XOR-swizzled exactly like
+    // swz on a 64-wide row; tests/_probe_tma_tensormap.cu). Rows past the tensor end arrive as zeros, rows of
+    // the next sequence as its data: the tile's [W1] arm zeroes rows >= m_size before any read (see there).
+    auto issue_q = [&, tmq, tmdo](int t) {   // Q (+ dO @192) + lse + delta of tile t -> stage t & 1
         const int s = t & 1, m0 = (mb0 + t) * BM, msz = min(BM, sq - m0);
         __nv_bfloat16* Qst = Qbuf + s * (BM * DQK);
+        if constexpr (kTma) {
+            if (tid == 0) {
+                mma_fwd::mbar_arrive_expect_tx(full_q(s), static_cast<uint32_t>((BM * DQK + ((C::NDO == 2) ? BM * DVO : 0)) * 2));
+                #pragma unroll
+                for (int ch = 0; ch < DQK / 64; ++ch)
+                    mma_fwd::tma_load_3d(cvta_shared(Qst + ch * (BM * 64)), tmq, ch * 64, h, q0 + m0, full_q(s));
+                if constexpr (C::NDO == 2) {
+                    __nv_bfloat16* dOst = dObuf + s * (BM * DVO);
+                    #pragma unroll
+                    for (int ch = 0; ch < DVO / 64; ++ch)
+                        mma_fwd::tma_load_3d(cvta_shared(dOst + ch * (BM * 64)), tmdo, ch * 64, h, q0 + m0, full_q(s));
+                }
+            }
+        } else {
         constexpr int VQ = DQK / 8;
         #pragma unroll 1
         for (int j = 0; j < (BM * VQ) / kThreads; ++j) {
@@ -506,6 +537,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                 bw_cp_cg16_zfill(cvta_shared(dOst + swz(r, c, DVO)), src, (r < msz) ? 16u : 0u);
             }
         }
+        }   // end of the CFG<=8 striped Q / dO loaders
         if (tid < BM) {
             const int r = tid, rs = (r < msz) ? r : (msz - 1);
             bw_cp_ca4_zfill(cvta_shared(lseS + s * BM + r), lse + (int64_t)(q0 + m0 + rs) * num_heads + h, (r < msz) ? 4u : 0u);
@@ -513,10 +545,19 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             const int r = tid - BM, rs = (r < msz) ? r : (msz - 1);
             bw_cp_ca4_zfill(cvta_shared(deltaS + s * BM + r), delta + (int64_t)(q0 + m0 + rs) * num_heads + h, (r < msz) ? 4u : 0u);
         }
-        bw_cp_async_mbar_arrive_noinc(full_q(s));
+        if (!kTma || tid < 2 * BM) bw_cp_async_mbar_arrive_noinc(full_q(s));
     };
-    [[maybe_unused]] auto issue_do = [&](int t) {   // @128: dO of tile t -> the single dO stage
+    [[maybe_unused]] auto issue_do = [&, tmdo](int t) {   // @128: dO of tile t -> the single dO stage
         const int m0 = (mb0 + t) * BM, msz = min(BM, sq - m0);
+        if constexpr (kTma) {
+            if (tid == 0) {
+                mma_fwd::mbar_arrive_expect_tx(full_do, static_cast<uint32_t>(BM * DVO * 2));
+                #pragma unroll
+                for (int ch = 0; ch < DVO / 64; ++ch)
+                    mma_fwd::tma_load_3d(cvta_shared(dObuf + ch * (BM * 64)), tmdo, ch * 64, h, q0 + m0, full_do);
+            }
+            return;
+        }
         constexpr int VO = DVO / 8;
         #pragma unroll 1
         for (int j = 0; j < (BM * VO) / kThreads; ++j) {
@@ -777,6 +818,12 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         return sbase + 2u * static_cast<uint32_t>(swz(r, c, dim));
     };
     const uint32_t sK5 = cvta_shared(Ks), sQ5 = cvta_shared(Qbuf), sO5 = cvta_shared(dObuf), sL5 = cvta_shared(Vs);
+    // Q / dO stage element (r, c): CFG<=8 dense swizzled rows; CFG=9 the TMA chunk-major image, where a
+    // 64-column block is BM*128 B apart and a row 128 B (the per-row granule XOR is the same swz key).
+    auto swzt = [&](uint32_t sbase, int r, int c, int dim) -> uint32_t {
+        if constexpr (kTma) return sbase + static_cast<uint32_t>(c >> 6) * static_cast<uint32_t>(BM * 128) + 2u * static_cast<uint32_t>(swz(r, c & 63, 64));
+        else return swzb(sbase, r, c, dim);
+    };
     const int kr5 = sn * 16 + (lane / 16) * 8 + (lane % 8), kcl5 = ((lane / 8) % 2) * 8;   // S: K x4 rows / col lane part
     const int rq5 = sm * RB + (lane % 16), cl5 = (lane / 16) * 8;                          // S/dP: Q, dO x4 rows / col lane part
     const int ra5 = sm * RB + (lane / 4);                                                  // P/dS slab store rows (+8, +16 mm)
@@ -784,8 +831,8 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     #pragma unroll
     for (int j = 0; j < 4; ++j) {
         aK5[j] = swzb(sK5, kr5, 16 * j + kcl5, DQK);     // + 128 B per 64-column block (d >> 2)
-        aQ5[j] = swzb(sQ5, rq5, 16 * j + cl5, DQK);      // + stage, + mm * 16 rows, + 128 B per block
-        aO5[j] = swzb(sO5, rq5, 16 * j + cl5, DVO);
+        aQ5[j] = swzt(sQ5, rq5, 16 * j + cl5, DQK);      // + stage, + mm * 16 rows, + 128 B per block
+        aO5[j] = swzt(sO5, rq5, 16 * j + cl5, DVO);
     }
     #pragma unroll
     for (int nn = 0; nn < 2; ++nn) aP5[nn] = swzb(sL5, ra5, sn * 16 + nn * BM_N + (lane % 4) * 2, BW_BN);   // + slab stage, + dS, + 8/16 rows
@@ -794,16 +841,19 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     #pragma unroll
     for (int kk = 0; kk < KKN; ++kk) aDA5[kk] = swzb(sL5, qm * 32 + (lane % 16), kk * BM_K + cl5, BW_BN); // dS x4 for dQ, + 16 mb rows
     #pragma unroll
-    for (int ddp = 0; ddp < NFV / 2; ++ddp) aVB5[ddp] = swzb(sO5, lane % 16, kn * (DVO / 4) + ddp * 16 + cl5, DVO);   // dO^T x4.trans, + 16 kk rows
+    for (int ddp = 0; ddp < NFV / 2; ++ddp) aVB5[ddp] = swzt(sO5, lane % 16, kn * (DVO / 4) + ddp * 16 + cl5, DVO);   // dO^T x4.trans, + 16 kk rows
     #pragma unroll
-    for (int ddp = 0; ddp < NFK / 2; ++ddp) aKB5[ddp] = swzb(sQ5, lane % 16, kn * (DQK / 4) + ddp * 16 + cl5, DQK);   // Q^T x4.trans
+    for (int ddp = 0; ddp < NFK / 2; ++ddp) aKB5[ddp] = swzt(sQ5, lane % 16, kn * (DQK / 4) + ddp * 16 + cl5, DQK);   // Q^T x4.trans
     #pragma unroll
     for (int j = 0; j < (QNF + 1) / 2; ++j) aDB5[j] = swzb(sK5, lane % 16, qn * DQW + j * 16 + cl5, DQK);            // K^T x4.trans (+ x2.trans tail)
 
     [[maybe_unused]] unsigned long long tdiag[BWD_T_NPHASE] = {};
     [[maybe_unused]] long long tprev = 0;
     auto tstamp = [&](int phase) {   // diag 94 only: charge the cycles since the previous stamp to `phase`
-        if constexpr (kDiagTiming) { const long long t = clock64(); tdiag[phase] += static_cast<unsigned long long>(t - tprev); tprev = t; }
+        // WALL nanoseconds (%globaltimer), not clock64: clock64 stops while every warp of the SM is blocked
+        // (measured: sum of CTA cycles / wall = 2005-2140 MHz under this kernel vs 2730 MHz for any non-blocking load),
+        // so a cycle attribution hides exactly the whole-SM data waits.
+        if constexpr (kDiagTiming) { long long t; asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(t)); tdiag[phase] += static_cast<unsigned long long>(t - tprev); tprev = t; }
     };
     auto tile5 = [&](auto stg, int n) {
         constexpr int S = decltype(stg)::value;
@@ -811,23 +861,46 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         constexpr uint32_t OST = static_cast<uint32_t>((C::NDO == 2) ? S : 0) * static_cast<uint32_t>(BM * DVO * 2);
         constexpr uint32_t LST = static_cast<uint32_t>(2 * S) * static_cast<uint32_t>(BM * BW_BN * 2);           // slab stage (sP)
         constexpr uint32_t DSO = static_cast<uint32_t>(BM * BW_BN * 2);                                          // sdS = sP + one slab
-        constexpr uint32_t QROW16 = static_cast<uint32_t>(16 * DQK * 2), OROW16 = static_cast<uint32_t>(16 * DVO * 2), LROW16 = static_cast<uint32_t>(16 * BW_BN * 2), LROW8 = LROW16 / 2u;
+        constexpr uint32_t KROW16 = static_cast<uint32_t>(16 * DQK * 2);                                           // 16 K rows (dense swizzled rows)
+        constexpr uint32_t QCB5 = kTma ? static_cast<uint32_t>(BM * 128) : 128u, OCB5 = QCB5;                      // one 64-column block of a Q / dO stage
+        constexpr uint32_t QROW16 = kTma ? 2048u : KROW16, OROW16 = kTma ? 2048u : static_cast<uint32_t>(16 * DVO * 2), LROW16 = static_cast<uint32_t>(16 * BW_BN * 2), LROW8 = LROW16 / 2u;
         const int m_start = (mb0 + n) * BM, m_size = min(BM, sq - m_start);
         const float* lseSs = lseS + S * BM;
         const float* deltaSs = deltaS + S * BM;
 
         // [L1] tile n+1 -> stage S^1 one tile ahead (WAR on the empty phase of tile n-1, as CFG=4).
         // kOpt8: moved after B1(n) (see below), where the WAR wait is already satisfied by every warp.
-        if constexpr (kDiagTiming) tprev = clock64();
+        if constexpr (kDiagTiming) { asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(tprev)); }
         if constexpr (!kOpt8) {
             if (n + 1 < nt) {
-                if (n >= 1) bw_mbar_wait(empty_q(S ^ 1), ((n - 1) >> 1) & 1);
+                if (n >= 1 && (!kTma || tid == 0)) bw_mbar_wait(empty_q(S ^ 1), ((n - 1) >> 1) & 1);
                 issue_q(n + 1);
             }
         }
         tstamp(BWD_T_ISSUE);
         // [W1] tile n landed in stage S
         bw_mbar_wait(full_q(S), (n >> 1) & 1);
+        if constexpr (kTma) {
+            // A TMA box is a whole BM-row tile: on a sequence's LAST tile the rows >= m_size hold the next
+            // sequence's tokens (zeros past the tensor end). Restore CFG<=8's zero rows exactly before any
+            // GEMM reads them (CTA-uniform branch, at most one tile per CTA), so no foreign value -- and no
+            // foreign inf/NaN -- can enter this sequence's dK / dV / dQ. (@128: dO has its own barrier.)
+            if (m_size < BM) {
+                if constexpr (C::NDO == 1) bw_mbar_wait(full_do, n & 1);
+                constexpr int GQ = DQK / 8, GO = DVO / 8;
+                __nv_bfloat16* Qz = Qbuf + S * (BM * DQK);
+                __nv_bfloat16* Oz = dObuf + ((C::NDO == 2) ? S : 0) * (BM * DVO);
+                for (int i = tid; i < (BM - m_size) * GQ; i += kThreads) {
+                    const int r = m_size + i / GQ, g = i % GQ;
+                    *reinterpret_cast<int4*>(Qz + (g / 8) * (BM * 64) + r * 64 + (g % 8) * 8) = make_int4(0, 0, 0, 0);
+                }
+                for (int i = tid; i < (BM - m_size) * GO; i += kThreads) {
+                    const int r = m_size + i / GO, g = i % GO;
+                    *reinterpret_cast<int4*>(Oz + (g / 8) * (BM * 64) + r * 64 + (g % 8) * 8) = make_int4(0, 0, 0, 0);
+                }
+                __syncthreads();
+            }
+        }
         tstamp(BWD_T_WAITQ);
 
         // [G1]/[G2] S = scale*Q@K^T and dP = dO@V^T (register-resident V fragments)
@@ -849,8 +922,8 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                 #pragma unroll
                 for (int mm = 0; mm < RM; ++mm) {
                     uint32_t Qd[4], dOd[4];
-                    ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + 128u * static_cast<uint32_t>(d >> 2)));
-                    ldm_x4(dOd, aO5[d & 3] + (OST + static_cast<uint32_t>(mm) * OROW16 + 128u * static_cast<uint32_t>(d >> 2)));
+                    ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + QCB5 * static_cast<uint32_t>(d >> 2)));
+                    ldm_x4(dOd, aO5[d & 3] + (OST + static_cast<uint32_t>(mm) * OROW16 + OCB5 * static_cast<uint32_t>(d >> 2)));
                     bw_mma(Sr[mm][0], Qd, Kd[0], Kd[1]);
                     bw_mma(dPr[mm][0], dOd, Vr[d][0], Vr[d][1]);
                     bw_mma(Sr[mm][1], Qd, Kd[2], Kd[3]);
@@ -864,7 +937,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                 #pragma unroll
                 for (int mm = 0; mm < RM; ++mm) {
                     uint32_t Qd[4];
-                    ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + 128u * static_cast<uint32_t>(d >> 2)));
+                    ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + QCB5 * static_cast<uint32_t>(d >> 2)));
                     bw_mma(Sr[mm][0], Qd, Kd[0], Kd[1]);
                     bw_mma(Sr[mm][1], Qd, Kd[2], Kd[3]);
                 }
@@ -877,7 +950,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             #pragma unroll
             for (int mm = 0; mm < RM; ++mm) {
                 uint32_t Qd[4];
-                ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + 128u * static_cast<uint32_t>(d >> 2)));
+                ldm_x4(Qd, aQ5[d & 3] + (QST + static_cast<uint32_t>(mm) * QROW16 + QCB5 * static_cast<uint32_t>(d >> 2)));
                 bw_mma(Sr[mm][0], Qd, Kd[0], Kd[1]);
                 bw_mma(Sr[mm][1], Qd, Kd[2], Kd[3]);
             }
@@ -890,7 +963,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             #pragma unroll
             for (int mm = 0; mm < RM; ++mm) {
                 uint32_t dOd[4];
-                ldm_x4(dOd, aO5[d & 3] + (OST + static_cast<uint32_t>(mm) * OROW16 + 128u * static_cast<uint32_t>(d >> 2)));
+                ldm_x4(dOd, aO5[d & 3] + (OST + static_cast<uint32_t>(mm) * OROW16 + OCB5 * static_cast<uint32_t>(d >> 2)));
                 bw_mma(dPr[mm][0], dOd, Vr[d][0], Vr[d][1]);
                 bw_mma(dPr[mm][1], dOd, Vr[d][2], Vr[d][3]);
             }
@@ -906,8 +979,13 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             #pragma unroll
             for (int nn = 0; nn < 2; ++nn) {
                 const int c0 = sn * 16 + nn * BM_N + (lane % 4) * 2, gca = c0, gcb = c0 + 1;
-                float p0=__expf(scale*Sr[mm][nn][0]-lsea), p1=__expf(scale*Sr[mm][nn][1]-lsea);
-                float p2=__expf(scale*Sr[mm][nn][2]-lseb), p3=__expf(scale*Sr[mm][nn][3]-lseb);
+                float p0, p1, p2, p3;
+                if constexpr (kDiagNoExp) {   // diag 90 (WRONG results): no exp chain -- what the tile pays for the softmax VJP math
+                    p0 = scale*Sr[mm][nn][0]-lsea; p1 = scale*Sr[mm][nn][1]-lsea; p2 = scale*Sr[mm][nn][2]-lseb; p3 = scale*Sr[mm][nn][3]-lseb;
+                } else {
+                    p0=__expf(scale*Sr[mm][nn][0]-lsea); p1=__expf(scale*Sr[mm][nn][1]-lsea);
+                    p2=__expf(scale*Sr[mm][nn][2]-lseb); p3=__expf(scale*Sr[mm][nn][3]-lseb);
+                }
                 bool va0=(gca<n_size)&&(!kCausal||(n_start+gca)<=(m_start+ra+coff)), va1=(gcb<n_size)&&(!kCausal||(n_start+gcb)<=(m_start+ra+coff));
                 bool vb0=(gca<n_size)&&(!kCausal||(n_start+gca)<=(m_start+rb+coff)), vb1=(gcb<n_size)&&(!kCausal||(n_start+gcb)<=(m_start+rb+coff));
                 p0=(va0&&ra<m_size)?p0:0.f; p1=(va1&&ra<m_size)?p1:0.f; p2=(vb0&&rb<m_size)?p2:0.f; p3=(vb1&&rb<m_size)?p3:0.f;
@@ -922,13 +1000,14 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         }
         tstamp(BWD_T_VJP);
         // [B1] slab RAW across the 8 warps (the only blocking barrier of the tile; also the 2-stage slab WAR)
-        __syncthreads();
+        // (diag 92, WRONG results: the barrier removed, to measure what the tile pays for it)
+        if constexpr (!kDiagNoB1) __syncthreads();
         tstamp(BWD_T_B1);
         if constexpr (kOpt8) {
             // [L1'] Q(n+1) -> stage S^1: after B1(n) every warp has finished dK(n-1) (its last read of that
             // stage), so the empty wait cannot block; the copies land under dV/dK/dQ(n) + reds.
             if (n + 1 < nt) {
-                if (n >= 1) bw_mbar_wait(empty_q(S ^ 1), ((n - 1) >> 1) & 1);
+                if (n >= 1 && (!kTma || tid == 0)) bw_mbar_wait(empty_q(S ^ 1), ((n - 1) >> 1) & 1);
                 issue_q(n + 1);
             }
             tstamp(BWD_T_ISSUE);
@@ -973,7 +1052,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         if constexpr (C::NDO == 1) {
             __syncwarp();
             if (lane == 0) bw_mbar_arrive(empty_do);
-            if (n + 1 < nt) { bw_mbar_wait(empty_do, n & 1); issue_do(n + 1); }
+            if (n + 1 < nt && (!kTma || tid == 0)) { bw_mbar_wait(empty_do, n & 1); issue_do(n + 1); }
         }
         tstamp(BWD_T_DO);
         // [G4] dK += dS^T @ Q
@@ -1031,8 +1110,8 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                 uint32_t Bq[QNF / 2][4];
                 [[maybe_unused]] uint32_t B2[2];
                 #pragma unroll
-                for (int j = 0; j < QNF / 2; ++j) bw_ldm_x4_trans(Bq[j], aDB5[j] + static_cast<uint32_t>(kk) * QROW16);
-                if constexpr (QNF % 2 == 1) ldm_x2_trans(B2, aDB5[QNF / 2] + static_cast<uint32_t>(kk) * QROW16);
+                for (int j = 0; j < QNF / 2; ++j) bw_ldm_x4_trans(Bq[j], aDB5[j] + static_cast<uint32_t>(kk) * KROW16);
+                if constexpr (QNF % 2 == 1) ldm_x2_trans(B2, aDB5[QNF / 2] + static_cast<uint32_t>(kk) * KROW16);
                 #pragma unroll
                 for (int j = 0; j < QNF / 2; ++j) {
                     #pragma unroll
@@ -1049,7 +1128,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             #pragma unroll
             for (int j = 0; j < QNF / 2; ++j) {
                 uint32_t B[4];
-                bw_ldm_x4_trans(B, aDB5[j] + static_cast<uint32_t>(kk) * QROW16);
+                bw_ldm_x4_trans(B, aDB5[j] + static_cast<uint32_t>(kk) * KROW16);
                 #pragma unroll
                 for (int mb = 0; mb < 2; ++mb) {
                     bw_mma(dQp[mb][2 * j],     A[mb], B[0], B[1]);
@@ -1058,7 +1137,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             }
             if constexpr (QNF % 2 == 1) {
                 uint32_t B2[2];
-                ldm_x2_trans(B2, aDB5[QNF / 2] + static_cast<uint32_t>(kk) * QROW16);
+                ldm_x2_trans(B2, aDB5[QNF / 2] + static_cast<uint32_t>(kk) * KROW16);
                 #pragma unroll
                 for (int mb = 0; mb < 2; ++mb) bw_mma(dQp[mb][QNF - 1], A[mb], B2[0], B2[1]);
             }
@@ -1127,6 +1206,9 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             for (int i = 0; i < BWD_T_NPHASE; ++i) atomicAdd(&bw_diag_cycles[i], tdiag[i]);
             atomicAdd(&bw_diag_cycles[BWD_T_TILES], static_cast<unsigned long long>(nt > 0 ? nt : 0));
             atomicAdd(&bw_diag_cycles[BWD_T_WARPS], 1ull);
+            // per-warp-class split of the issue phase: slot 10 = warp 0 (the TMA issuer at CFG=9), slot 11 = warps 4-7
+            if (warp == 0) atomicAdd(&bw_diag_cycles[10], tdiag[BWD_T_ISSUE]);
+            if (warp >= 4) atomicAdd(&bw_diag_cycles[11], tdiag[BWD_T_ISSUE]);
         }
     }
     }   // end of the kAddr arms
@@ -1149,6 +1231,32 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             if (kb < n_size) *reinterpret_cast<__nv_bfloat162*>(dv + (int64_t)(kv0 + n_start + kb) * sv_tok + h * DVO + dc) = __floats2bfloat162_rn(dVr[mb][nf][2], dVr[mb][nf][3]);
         }
     }
+    if constexpr (kDiagTiming) {   // whole-CTA cycles (prologue + mainloop + epilogue), warp 0 only
+        if (tid == 0) {
+            unsigned long long tgt1; asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(tgt1));
+            atomicAdd(&bw_diag_cycles[14], static_cast<unsigned long long>(clock64() - tcta0));
+            atomicAdd(&bw_diag_cycles[15], tgt1 - tgt0);   // wall ns of this CTA (globaltimer)
+        }
+    }
+}
+
+// CFG=9 entry (diag 93 = CFG=9 with the per-phase timing): the CFG=8 tile with the Q / dO tensor maps as
+// __grid_constant__ parameters (cp.async.bulk.tensor reads the descriptor from param space). A separate
+// entry so the CFG<=8 kernel's parameter layout (and SASS) is untouched.
+template <int DQK, int DVO, bool kCausal, int kCfg>
+__global__ void __launch_bounds__(BW4_THREADS)
+fmha_bwd_mma_dkdv_tma_kernel(
+    const __grid_constant__ CUtensorMap tmq, const __grid_constant__ CUtensorMap tmdo,
+    const __nv_bfloat16* __restrict__ q, const __nv_bfloat16* __restrict__ k,
+    const __nv_bfloat16* __restrict__ v, const __nv_bfloat16* __restrict__ d_o,
+    const float* __restrict__ lse, const float* __restrict__ delta,
+    const int* __restrict__ cu_q, const int* __restrict__ cu_kv,
+    __nv_bfloat16* __restrict__ dk, __nv_bfloat16* __restrict__ dv,
+    int num_heads, float scale, float* __restrict__ dq_acc,
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
+    static_assert(kCfg == 9 || kCfg == 93 || kCfg == 92 || kCfg == 91 || kCfg == 90, "fmha_bwd_mma_dkdv_tma_kernel is the CFG=9 entry (and its diags 93 / 92 / 91 / 90) only");
+    fmha_bwd_mma_dkdv_cfg4_body<DQK, DVO, kCausal, 1, (kCfg == 91), true, false, (kCfg == 93), true, true, (kCfg == 92), (kCfg == 90)>(
+        q, k, v, d_o, lse, delta, cu_q, cu_kv, dk, dv, num_heads, scale, dq_acc, &tmq, &tmdo, tile_map);
 }
 
 // ============================================================================
@@ -1176,11 +1284,12 @@ fmha_bwd_mma_dkdv_kernel(
     const int* __restrict__ cu_q, const int* __restrict__ cu_kv,
     __nv_bfloat16* __restrict__ dk, __nv_bfloat16* __restrict__ dv,
     int num_heads, float scale, int max_sq, int max_skv,
-    float* __restrict__ dq_acc) {
+    float* __restrict__ dq_acc,
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
     if constexpr (kCfg >= 4) {
         fmha_bwd_mma_dkdv_cfg4_body<DQK, DVO, kCausal, (kCfg >= 5) ? 1 : 0, (kCfg == 95), (kCfg >= 6 && kCfg != 95),
                                     (kCfg == 7), (kCfg == 94), ((kCfg >= 8 && kCfg != 95) || kCfg == 94)>(q, k, v, d_o, lse, delta, cu_q, cu_kv, dk, dv,
-                                                       num_heads, scale, dq_acc);
+                                                       num_heads, scale, dq_acc, nullptr, nullptr, tile_map);
     } else {
     // BM=32 (query loop) so the cp.async double-buffered Q/dO stages fit the delta-freed
     // smem at both MHA and MLA head dims.
@@ -1195,7 +1304,9 @@ fmha_bwd_mma_dkdv_kernel(
     constexpr int MK = BM / BM_K;        // k16 tiles over BM queries
     constexpr int kThreads = BwCta<kCfg>::kThreads;   // CTA threads: 128 (CFG 0-2) / 256 (CFG=3)
 
-    const int b = blockIdx.z, h = blockIdx.y, nb = blockIdx.x;
+    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h, nb = vc.x;
     if (h >= num_heads) return;
     const int q0 = cu_q[b], q1 = cu_q[b + 1], kv0 = cu_kv[b], kv1 = cu_kv[b + 1];
     const int sq = q1 - q0, skv = kv1 - kv0;
@@ -1788,7 +1899,8 @@ fmha_bwd_mma_dq_kernel(
     const __nv_bfloat16* __restrict__ d_o, const float* __restrict__ lse,
     const float* __restrict__ delta,
     const int* __restrict__ cu_q, const int* __restrict__ cu_kv,
-    __nv_bfloat16* __restrict__ dq, int num_heads, float scale, int max_sq, int max_skv) {
+    __nv_bfloat16* __restrict__ dq, int num_heads, float scale, int max_sq, int max_skv,
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
     // Queries are warp-partitioned (16/warp) -> BM MUST be NW*16 = 64. For MLA the smem is
     // kept under 99KB by shrinking the KV LOOP block (BNB) instead of the query tile.
     constexpr int BM = BW_NW * BM_M;     // 64 queries per CTA (4 warps x 16)
@@ -1801,7 +1913,9 @@ fmha_bwd_mma_dq_kernel(
     constexpr int NN = BNB / BM_N;       // n8 key tiles in a KV block
     constexpr int NK = BNB / BM_K;       // k16 key tiles for dQ contraction
 
-    const int b = blockIdx.z, h = blockIdx.y, mb = blockIdx.x;
+    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h, mb = vc.x;
     if (h >= num_heads) return;
     const int q0 = cu_q[b], q1 = cu_q[b + 1], kv0 = cu_kv[b], kv1 = cu_kv[b + 1];
     const int sq = q1 - q0, skv = kv1 - kv0;
@@ -1974,8 +2088,11 @@ __global__ void fmha_bwd_mma_dq_convert_kernel(const float* __restrict__ acc,
 template <int DQK, int BM, bool kV4 = false>
 __global__ void fmha_bwd_mma_dq_unscramble_kernel(const float* __restrict__ acc,
                                                   __nv_bfloat16* __restrict__ dq,
-                                                  const int* __restrict__ cu_q, int num_heads) {
-    const int b = blockIdx.z, h = blockIdx.y, mb = blockIdx.x;
+                                                  const int* __restrict__ cu_q, int num_heads,
+                                                  const int2* __restrict__ tile_map = nullptr) {
+    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h, mb = vc.x;
     if (h >= num_heads) return;
     const int q0 = cu_q[b], sq = cu_q[b + 1] - q0;
     const int m_start = mb * BM;
@@ -2023,6 +2140,25 @@ __global__ void fmha_bwd_mma_dq_unscramble_kernel(const float* __restrict__ acc,
     }
 }
 
+// ---- Varlen tile-compacted grid: zero ONLY the used blocks of the fragment-order dQ workspace ------------
+// With a fixed-size boundary tensor the closed-form workspace bound carries batch * (BM-1) slack rows (K = 1024
+// boundaries over 16384 tokens: 607 MiB bound, ~150 MiB used; the whole-bound memset was 0.166 ms of a 0.9 ms
+// backward). One CTA per (q-tile map entry, head) clears its own BM x DQK block -- exactly the blocks the main
+// kernel reduces into and the un-scramble kernel reads (same rbase prefix, same h * BM head offset).
+template <int DQK, int BM>
+__global__ void fmha_bwd_mma_dq_zero_kernel(float* __restrict__ acc, const int* __restrict__ cu_q, int num_heads,
+                                            const int2* __restrict__ tile_map) {
+    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;
+    const int b = vc.b, h = vc.h, mb = vc.x;
+    if (h >= num_heads) return;
+    int rbase = 0;
+    for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
+    float4* blk = reinterpret_cast<float4*>(acc + ((int64_t)(rbase + mb * BM) * num_heads + (int64_t)h * BM) * DQK);
+    const float4 z = make_float4(0.f, 0.f, 0.f, 0.f);
+    for (int i = threadIdx.x; i < BM * DQK / 4; i += blockDim.x) blk[i] = z;
+}
+
 // ---- Launchers --------------------------------------------------------------
 // kCfg = FLASH_MLA_SM120_BWD_MMA_CFG: 0 = two-kernel split (byte-identical legacy path);
 // 1 = single-kernel dQ via cp.reduce.async.bulk into the fp32 workspace + convert kernel
@@ -2055,12 +2191,27 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
     // Stream order: memset -> delta -> dKdV+dQ kernel -> convert.
     float* dq_acc = nullptr;
     [[maybe_unused]] int64_t acc_elems = 0;
+    [[maybe_unused]] at::Tensor umap_t;            // varlen tile-compacted q-tile map (CFG>=6 workspace tiles)
+    [[maybe_unused]] const int2* umap = nullptr;
+    [[maybe_unused]] int n_ut = 0;
+    // diag 94: wall-clock split of the launch (memset / delta / main kernel / un-scramble) via stream events.
+    [[maybe_unused]] cudaEvent_t tev[5] = {};
+    [[maybe_unused]] auto tmark = [&](int i) { if constexpr (kCfg == 94 || kCfg == 93) { if (!tev[i]) cudaEventCreate(&tev[i]); cudaEventRecord(tev[i], stream.stream()); } };
+    tmark(0);
     // CFG=6 (kCoalWs): fragment-order workspace, every batch padded to whole BM-row tiles; the
     // capacity needed is bounded by batch * ceil(max_sq/BM) * BM rows (no host sync on cu_seqlens).
     [[maybe_unused]] constexpr bool kCoalWs = (kCfg >= 6 && kCfg != 95);
     [[maybe_unused]] constexpr int BM6 = Bw4<DQK, DVO>::BM;
     if constexpr (kCfg >= 1) {
-        acc_elems = kCoalWs ? (int64_t)batch * (((int64_t)max_sq + BM6 - 1) / BM6) * BM6 * num_heads * DQK
+        // FIXED-SIZE BOUNDARY TENSORS (2026-11-13): the layout is the cumulative tile-padded one (rbase6 = the prefix
+        // of ceil(sq/BM)*BM), so the rows really used are sum_b ceil(sq_b/BM)*BM. Two closed-form bounds hold without
+        // reading cu_seqlens: (1) batch * ceil(max_sq/BM)*BM (exact for a uniform batch), (2) every sequence pads by at
+        // most BM-1 rows and each term is a BM multiple -> floor((total_q + batch*(BM-1)) / BM) * BM. Both are >= the
+        // exact sum; for a uniform batch (1) IS the exact sum, so min(1, 2) == (1) there (memset bytes unchanged);
+        // with zero-length padded boundaries (batch >> documents) (2) is the total-token bound.
+        const int64_t rows_uniform = (int64_t)batch * (((int64_t)max_sq + BM6 - 1) / BM6) * BM6;
+        const int64_t rows_total = (((int64_t)total_q + (int64_t)batch * (BM6 - 1)) / BM6) * BM6;
+        acc_elems = kCoalWs ? std::min(rows_uniform, rows_total) * num_heads * DQK
                             : (int64_t)total_q * num_heads * DQK;
         const int64_t acc_bytes = acc_elems * (int64_t)sizeof(float);
         TORCH_CHECK(workspace_buffer.is_cuda() && workspace_buffer.device() == q.device(),
@@ -2074,11 +2225,25 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         dq_acc = reinterpret_cast<float*>(workspace_buffer.data_ptr());
         TORCH_CHECK((reinterpret_cast<uintptr_t>(dq_acc) & 15) == 0,
                     "flash_mla sm120 bwd CFG=1: workspace_buffer must be 16B-aligned (cp.reduce.async.bulk destination)");
-        C10_CUDA_CHECK(cudaMemsetAsync(dq_acc, 0, acc_bytes, stream.stream()));
+        if constexpr (kCoalWs) {
+            // q-tile map of the fragment-order workspace (BM6 rows per tile over cu_q); n_ut == 0 -> legacy grids
+            umap_t = mma_fwd::make_varlen_tile_map(stream, cu_q, batch, total_q, max_sq, BM6, false, num_heads, n_ut);
+            umap = (n_ut > 0) ? reinterpret_cast<const int2*>(umap_t.data_ptr()) : nullptr;
+        }
+        if (umap != nullptr) {
+            if constexpr (kCoalWs) {
+                fmha_bwd_mma_dq_zero_kernel<DQK, BM6><<<dim3(static_cast<unsigned>(n_ut) * num_heads, 1, 1), dim3(256), 0, stream.stream()>>>(
+                    dq_acc, cq, num_heads, umap);
+                C10_CUDA_CHECK(cudaGetLastError());
+            }
+        } else {
+            C10_CUDA_CHECK(cudaMemsetAsync(dq_acc, 0, acc_bytes, stream.stream()));
+        }
     }
 
     // Preprocess: delta[token,head] = sum_d O*dO. One pass; frees the O smem tile in the
     // two main kernels so they can cp.async-pipeline the looped operand.
+    tmark(1);
     auto delta = at::empty({total_q, num_heads}, q.options().dtype(at::kFloat));
     const auto dp = delta.data_ptr<float>();
     {
@@ -2088,26 +2253,55 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         fmha_bwd_mma_delta_kernel<<<gb, tpb, 0, stream.stream()>>>(op, dop, dp, n_th, DVO);
     }
 
+    tmark(2);
     {   // Kernel A: dK/dV, grid over KV blocks
         const int nblocks = (max_skv + BW_BN - 1) / BW_BN;
         dim3 grid(nblocks, num_heads, batch);
+        // Varlen tile-compacted KV-block grid (env opt-in; mma_fwd::varlen_cta). KV block 0 walks the most queries
+        // under a causal mask, so the ascending order is already longest-first.
+        int n_ct = 0;
+        const at::Tensor tmap_t = mma_fwd::make_varlen_tile_map(stream, cu_kv, batch, k.size(0), max_skv, BW_BN, false, num_heads, n_ct);
+        const int2* tmap = (n_ct > 0) ? reinterpret_cast<const int2*>(tmap_t.data_ptr()) : nullptr;
+        if (n_ct > 0) grid = dim3(static_cast<unsigned>(n_ct) * num_heads, 1, 1);   // x = tile * heads + head
         size_t smem = (BW_BN * DQK + BW_BN * DVO + 2 * BM * DQK + 2 * BM * DVO) * sizeof(__nv_bfloat16) + (2 * BM) * sizeof(float);
         if constexpr (kCfg >= 1) smem += bw_dq_phase_smem<DQK, BM, kCfg>();   // + sDS (+ sDQh at CFG=1)
         if constexpr (kCfg >= 4) smem = bw4_smem<DQK, DVO>();                  // CFG=4: its own map (Bw4<>)
+        if constexpr (kCfg == 9 || (kCfg >= 90 && kCfg <= 93)) {   // CFG=9 and its diags: Q / dO through rank-3 tensor maps (box = one BM-row tile x 64 cols)
+            const CUtensorMap tmq = mma_fwd::fwd_make_kv_tensormap(q, DQK, num_heads, BM6);
+            const CUtensorMap tmdo = mma_fwd::fwd_make_kv_tensormap(d_o, DVO, num_heads, BM6);
+            auto kern = fmha_bwd_mma_dkdv_tma_kernel<DQK, DVO, kCausal, kCfg>;
+            cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+            kern<<<grid, dim3(BW4_THREADS), smem, stream.stream()>>>(tmq, tmdo, qp, kp, vp, dop, lp, dp, cq, ck,
+                reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, dq_acc, tmap);
+        } else {
         auto kern = fmha_bwd_mma_dkdv_kernel<DQK, DVO, kCausal, kCfg>;
         cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
         kern<<<grid, dim3(BwCta<kCfg>::kThreads), smem, stream.stream()>>>(qp, kp, vp, op, dop, lp, dp, cq, ck,
-            reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, max_sq, max_skv, dq_acc);
+            reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, max_sq, max_skv, dq_acc, tmap);
+        }
         if constexpr (kCfg >= 1) C10_CUDA_CHECK(cudaGetLastError());
-        if constexpr (kCfg == 94) {   // timing diag: sync, read the per-phase cycle sums, print, reset
+        tmark(3);
+        if constexpr (kCfg == 94 || kCfg == 93) {   // timing diag: sync, read the per-phase cycle sums, print, reset
             C10_CUDA_CHECK(cudaStreamSynchronize(stream.stream()));
+            { float a = 0, b2 = 0, c2 = 0; cudaEventElapsedTime(&a, tev[0], tev[1]); cudaEventElapsedTime(&b2, tev[1], tev[2]); cudaEventElapsedTime(&c2, tev[2], tev[3]);
+              int clk = 0; cudaDeviceGetAttribute(&clk, cudaDevAttrClockRate, 0);
+              unsigned long long cc[16] = {}; cudaMemcpyFromSymbol(cc, bw_diag_cycles, sizeof(cc));
+              unsigned long long tt = 0; for (int i = 0; i < BWD_T_NPHASE; ++i) tt += cc[i];
+              const double cta_cyc = static_cast<double>(cc[14]), loop_cyc = cc[BWD_T_WARPS] ? static_cast<double>(tt) * 8.0 / static_cast<double>(cc[BWD_T_WARPS]) * (static_cast<double>(cc[BWD_T_WARPS]) / 8.0) / 1.0 : 0.0;
+              int nsm = 0; cudaDeviceGetAttribute(&nsm, cudaDevAttrMultiProcessorCount, 0);
+              fprintf(stderr, "[BWD-WALL kcfg=%d] memset %.3f ms | delta %.3f ms | main %.3f ms (grid %d CTAs) | CTA cycles total %.3e (mainloop share %.1f%%) -> implied clock at 1 CTA/SM full occupancy %.0f MHz | globaltimer: real clock %.0f MHz, SM occupancy %.1f%%\n",
+                      kCfg, a, b2, c2, nblocks * num_heads * batch, cta_cyc, cta_cyc > 0 ? 100.0 * (static_cast<double>(tt) / 8.0) / cta_cyc : 0.0, c2 > 0 ? cta_cyc / nsm / (c2 * 1e-3) / 1e6 : 0.0,
+                      cc[15] ? cta_cyc / static_cast<double>(cc[15]) * 1e3 : 0.0, c2 > 0 ? 100.0 * static_cast<double>(cc[15]) * 1e-6 / nsm / c2 : 0.0);
+              fprintf(stderr, "[BWD-ISSUE] wall ns/tile: warp0 %.0f | warps4-7 avg %.0f | all-warp avg %.0f\n", cc[BWD_T_TILES] ? 8.0 * cc[10] / cc[BWD_T_TILES] : 0.0,
+                      cc[BWD_T_TILES] ? 2.0 * cc[11] / cc[BWD_T_TILES] : 0.0, cc[BWD_T_TILES] ? 1.0 * cc[BWD_T_ISSUE] / cc[BWD_T_TILES] : 0.0);
+              (void)loop_cyc; }
             unsigned long long c[16] = {};
             C10_CUDA_CHECK(cudaMemcpyFromSymbol(c, bw_diag_cycles, sizeof(c)));
             static const char* names[BWD_T_NPHASE] = {"issue(L1)", "wait_full_q", "S+dP", "VJP+slabs", "B1_barrier", "dV", "dO_handoff", "dK", "dQ_gemm", "reds"};
             unsigned long long tot = 0;
             for (int i = 0; i < BWD_T_NPHASE; ++i) tot += c[i];
             const double per_tile_warp = (c[BWD_T_TILES] > 0) ? static_cast<double>(tot) / static_cast<double>(c[BWD_T_TILES]) : 0.0;
-            fprintf(stderr, "[BWD-TIMING DQK=%d causal=%d] warps=%llu tiles/warp=%.1f cycles/tile/warp=%.0f |", DQK, static_cast<int>(kCausal), c[BWD_T_WARPS],
+            fprintf(stderr, "[BWD-TIMING DQK=%d causal=%d] warps=%llu tiles/warp=%.1f wall_ns/tile/warp=%.0f |", DQK, static_cast<int>(kCausal), c[BWD_T_WARPS],
                     c[BWD_T_WARPS] ? static_cast<double>(c[BWD_T_TILES]) / static_cast<double>(c[BWD_T_WARPS]) : 0.0, per_tile_warp);
             for (int i = 0; i < BWD_T_NPHASE; ++i) fprintf(stderr, " %s %.1f%%", names[i], tot ? 100.0 * static_cast<double>(c[i]) / static_cast<double>(tot) : 0.0);
             fprintf(stderr, "%s", "\n");
@@ -2118,9 +2312,10 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
     if constexpr (kCoalWs) {     // CFG=6: un-scramble the fragment-order workspace into bf16 dq
         const int qtiles = (max_sq + BM6 - 1) / BM6;
         dim3 grid(qtiles, num_heads, batch);
-        constexpr bool kV4Ws = ((kCfg >= 8 && kCfg != 95) || kCfg == 94);
+        if (n_ut > 0) grid = dim3(static_cast<unsigned>(n_ut) * num_heads, 1, 1);   // the q-tile map built before the zeroing above
+        constexpr bool kV4Ws = ((kCfg >= 8 && kCfg != 95) || kCfg == 94);   // 9 / 93 included by the first term
         fmha_bwd_mma_dq_unscramble_kernel<DQK, BM6, kV4Ws><<<grid, dim3(256), 0, stream.stream()>>>(
-            dq_acc, reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), cq, num_heads);
+            dq_acc, reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), cq, num_heads, umap);
         C10_CUDA_CHECK(cudaGetLastError());
     } else if constexpr (kCfg >= 1) {   // Convert: bf16 dq = fp32 accumulator. Kernel B is NOT launched.
         const bool vec = (reinterpret_cast<uintptr_t>(dq.data_ptr()) & 15) == 0;   // dq_acc checked above
@@ -2136,11 +2331,15 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         constexpr int BNB = 32;
         const int nblocks = (max_sq + BMB - 1) / BMB;
         dim3 grid(nblocks, num_heads, batch);
+        int n_qt = 0;
+        const at::Tensor qmap_t = mma_fwd::make_varlen_tile_map(stream, cu_q, batch, total_q, max_sq, BMB, false, num_heads, n_qt);
+        const int2* qmap = (n_qt > 0) ? reinterpret_cast<const int2*>(qmap_t.data_ptr()) : nullptr;
+        if (n_qt > 0) grid = dim3(static_cast<unsigned>(n_qt) * num_heads, 1, 1);
         size_t smem = (BMB * DQK + BMB * DVO + 2 * BNB * DQK + 2 * BNB * DVO) * sizeof(__nv_bfloat16) + (2 * BMB) * sizeof(float);
         auto kern = fmha_bwd_mma_dq_kernel<DQK, DVO, kCausal>;
         cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
         kern<<<grid, dim3(BW_THREADS), smem, stream.stream()>>>(qp, kp, vp, op, dop, lp, dp, cq, ck,
-            reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), num_heads, scale, max_sq, max_skv);
+            reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), num_heads, scale, max_sq, max_skv, qmap);
     }
 }
 
