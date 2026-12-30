@@ -23,6 +23,85 @@ namespace flash {
 namespace detail {
 namespace mma_fwd {
 
+// ---- Varlen TILE-COMPACTED launch grid (FLASH_MLA_SM120_VARLEN_GRID=1, default 0 = legacy) -------------------
+// The legacy grid is (ceil(max_seqlen / tile), heads, batch): every sequence gets max_seqlen's tile count and the
+// CTAs past its own length exit at once. With a FIXED-SIZE boundary tensor (a torch.compile caller pads cu_seqlens
+// with zero-length sequences; batch = K >> documents, max_seqlen = the row length) that is K * ceil(T / tile) * heads
+// launches for sum_b ceil(len_b / tile) * heads CTAs of work (measured 2026-11-13, 192/128 H=8 B=4 T=4096, {11, 9}:
+// K 64 -> 1024 costs fwd 0.167 -> 0.444 ms, bwd 0.562 -> 1.645 ms of pure empty-CTA turnover).
+// Compacted grid: (n_tiles, heads, 1) with n_tiles = floor((total_tokens + batch * (tile - 1)) / tile) >= the exact
+// sum (closed form, no host read of cu_seqlens -> CUDA-graph-capture legal), and a device-built map
+// tile_map[x] = (sequence b, local tile) filled by fmha_varlen_tile_map_kernel from the cumulative per-sequence tile
+// counts (prefix sum of ceil(len / tile)); unused entries stay (-1, -1) and exit. It is used only when it is SMALLER
+// than the legacy grid, so a uniform batch (legacy count == the exact sum <= n_tiles) always keeps the legacy grid and
+// the legacy block order. `reverse` keeps the causal forward's longest-first order (last tiles launch first).
+// BLOCK ORDER: the compacted grid is 1-D, x = tile_index * num_heads + head, so the heads of one tile launch together
+// exactly like the legacy (x = tile, y = head, z = sequence) order sweeps a sequence's rows for all heads before the
+// next sequence. A (tiles, heads) grid would sweep the whole q/k/v once PER HEAD (measured: +14% CTA cycles in the
+// CFG=9 backward, the heads being interleaved in memory [token][head][dim]).
+struct VarlenCta { int b; int x; int gx; int h; bool compact; };
+__device__ __forceinline__ VarlenCta varlen_cta(const int2* __restrict__ tile_map, int num_heads) {
+    if (tile_map == nullptr)
+        return VarlenCta{static_cast<int>(blockIdx.z), static_cast<int>(blockIdx.x), static_cast<int>(gridDim.x),
+                         static_cast<int>(blockIdx.y), false};
+    const int flat = static_cast<int>(blockIdx.x);
+    const int2 m = tile_map[flat / num_heads];
+    return VarlenCta{m.x, m.y, 0, flat % num_heads, true};
+}
+
+// (a template only so the definition may live in a header included by the forward AND the backward TU)
+template <int kTag>
+__global__ void fmha_varlen_tile_map_kernel(const int* __restrict__ cu, int batch, int tile,
+                                            int2* __restrict__ tile_map, int n_tiles, int reverse) {
+    const int b = static_cast<int>(blockIdx.x * blockDim.x + threadIdx.x);
+    int prefix = 0, total = 0;
+    for (int bb = 0; bb < batch; ++bb) {
+        const int len = cu[bb + 1] - cu[bb];
+        const int n = len > 0 ? (len + tile - 1) / tile : 0;
+        if (bb < b) prefix += n;
+        total += n;
+    }
+    const int len_b = (b < batch) ? (cu[b + 1] - cu[b]) : 0;   // threads past the batch only mark unused entries
+    const int n_b = len_b > 0 ? (len_b + tile - 1) / tile : 0;
+    for (int t = 0; t < n_b; ++t) {
+        const int idx = reverse ? (total - 1 - (prefix + t)) : (prefix + t);
+        if (idx >= 0 && idx < n_tiles) tile_map[idx] = make_int2(b, t);
+    }
+    // entries [total, n_tiles) are unused: marked (-1, -1) here (stride over the launched threads), so no separate
+    // memset launch is needed and every entry of the map is written exactly once
+    const int nthr = static_cast<int>(gridDim.x * blockDim.x);
+    for (int idx = total + static_cast<int>(blockIdx.x * blockDim.x + threadIdx.x); idx < n_tiles; idx += nthr)
+        tile_map[idx] = make_int2(-1, -1);
+}
+
+inline bool varlen_grid_enabled() {
+    static const bool kOn = []() {
+        const char* e = std::getenv("FLASH_MLA_SM120_VARLEN_GRID");
+        return e != nullptr && e[0] == '1';
+    }();
+    return kOn;
+}
+
+// Returns the map tensor ([n_tiles, 2] int32, kept alive by the caller until its kernels are enqueued; the stream
+// orders any later reuse of the block after them) and sets n_tiles; n_tiles == 0 -> legacy grid (map undefined).
+inline at::Tensor make_varlen_tile_map(const c10::cuda::CUDAStream& stream, const at::Tensor& cu, int batch,
+                                       int64_t total_tokens, int max_len, int tile, bool reverse, int num_heads,
+                                       int& n_tiles) {
+    n_tiles = 0;
+    if (!varlen_grid_enabled() || batch <= 0 || total_tokens <= 0) return at::Tensor();
+    const int64_t n_uniform = static_cast<int64_t>(batch) * ((static_cast<int64_t>(max_len) + tile - 1) / tile);
+    const int64_t n_total = (total_tokens + static_cast<int64_t>(batch) * (tile - 1)) / tile;
+    if (n_total >= n_uniform || n_total <= 0 || n_total * num_heads > 0x7fffffffLL) return at::Tensor();   // 1-D grid = tiles * heads
+    at::Tensor map = at::empty({n_total, 2}, cu.options().dtype(at::kInt));
+    const int tpb = 256;
+    fmha_varlen_tile_map_kernel<0><<<(batch + tpb - 1) / tpb, tpb, 0, stream.stream()>>>(
+        cu.data_ptr<int>(), batch, tile, reinterpret_cast<int2*>(map.data_ptr()), static_cast<int>(n_total),
+        reverse ? 1 : 0);
+    C10_CUDA_CHECK(cudaGetLastError());
+    n_tiles = static_cast<int>(n_total);
+    return map;
+}
+
 constexpr int MMA_M = 16, MMA_N = 8, MMA_K = 16;
 constexpr int FM_NW = 4;                  // warps/block
 constexpr int FM_BQ = 64;                 // Q rows/block (WARP_Q = 16 -> 1 M-tile/warp)
@@ -264,7 +343,8 @@ __device__ __forceinline__ void fmha_fwd_ws_body(
     float* __restrict__ lse,
     int num_heads, float scale, int lse_head_stride,
     const CUtensorMap* __restrict__ tmk,   // rung 10 only (K tensor map, kernel param space)
-    const CUtensorMap* __restrict__ tmv) { // rung 10 only (V tensor map); nullptr otherwise
+    const CUtensorMap* __restrict__ tmv,   // rung 10 only (V tensor map); nullptr otherwise
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
     using C = WsCfg<DQK, DVO, kRung>;
     constexpr int BQ = C::BQ, BKV = C::BKV, kThreads = C::kThreads;
     constexpr int KP = C::KP, VP = C::VP;
@@ -286,10 +366,12 @@ __device__ __forceinline__ void fmha_fwd_ws_body(
     auto emptyK = [&](int s) { return mbar + 32 + 8 * s; };
     auto emptyV = [&](int s) { return mbar + 48 + 8 * s; };
 
-    const int b = blockIdx.z, h = blockIdx.y;
-    // rung-5 reversed q-block order under a causal mask (LPT: the longest CTAs launch first)
-    const int qb = kCausal ? (static_cast<int>(gridDim.x) - 1 - static_cast<int>(blockIdx.x))
-                           : static_cast<int>(blockIdx.x);
+    const VarlenCta vc = varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h;
+    // rung-5 reversed q-block order under a causal mask (LPT: the longest CTAs launch first); the compacted
+    // grid's map already carries the local tile in that order
+    const int qb = vc.compact ? vc.x : (kCausal ? (vc.gx - 1 - vc.x) : vc.x);
     if (h >= num_heads) return;
     const int q0 = cu_q[b], q1 = cu_q[b + 1], kv0 = cu_kv[b], kv1 = cu_kv[b + 1];
     const int sq = q1 - q0, skv = kv1 - kv0;
@@ -781,7 +863,8 @@ fmha_fwd_mma_kernel(
     const int* __restrict__ cu_kv,
     __nv_bfloat16* __restrict__ o,
     float* __restrict__ lse,
-    int num_heads, float scale, int max_sq, int max_skv, int lse_head_stride) {
+    int num_heads, float scale, int max_sq, int max_skv, int lse_head_stride,
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
     // kRung = the mainloop generation; the diagnostic values map onto the generation they
     // measure (99 -> 7, 98 -> 8, 97 -> 11, 96 -> 12). Identical values to the former literal
     // checks for every rung <= 7 instantiation.
@@ -791,7 +874,7 @@ fmha_fwd_mma_kernel(
     if constexpr (kRung >= 8) {
         // rungs 8/9 (+98): self-contained 128-row pipelined body (prologue, mainloop, epilogue)
         fmha_fwd_ws_body<DQK, DVO, kCausal, kRung, kDiagNoSoftmax>(
-            q, k, v, cu_q, cu_kv, o, lse, num_heads, scale, lse_head_stride, nullptr, nullptr);
+            q, k, v, cu_q, cu_kv, o, lse, num_heads, scale, lse_head_stride, nullptr, nullptr, tile_map);
         return;
     }
     constexpr int DK = DQK / MMA_K;     // d-tiles for QK contraction (DQK=192 -> 12)
@@ -814,9 +897,10 @@ fmha_fwd_mma_kernel(
     // launches first"). Under a causal mask the LAST q blocks walk the MOST KV blocks, so
     // issuing them first lets the short early blocks fill the tail (LPT balance). Pure
     // block re-ordering: every CTA computes exactly what it did before.
-    const int b = blockIdx.z, h = blockIdx.y;
-    const int qb = (kCfg >= 5 && kCausal) ? (static_cast<int>(gridDim.x) - 1 - static_cast<int>(blockIdx.x))
-                                           : static_cast<int>(blockIdx.x);
+    const VarlenCta vc = varlen_cta(tile_map, num_heads);
+    if (vc.b < 0) return;   // unused entry of the tile-compacted grid
+    const int b = vc.b, h = vc.h;
+    const int qb = vc.compact ? vc.x : ((kCfg >= 5 && kCausal) ? (vc.gx - 1 - vc.x) : vc.x);
     if (h >= num_heads) return;
     const int q0 = cu_q[b], q1 = cu_q[b + 1], kv0 = cu_kv[b], kv1 = cu_kv[b + 1];
     const int sq = q1 - q0, skv = kv1 - kv0;
@@ -1385,13 +1469,14 @@ fmha_fwd_mma_tma_kernel(
     const int* __restrict__ cu_kv,
     __nv_bfloat16* __restrict__ o,
     float* __restrict__ lse,
-    int num_heads, float scale, int lse_head_stride) {
+    int num_heads, float scale, int lse_head_stride,
+    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
     static_assert(kCfg == 10 || kCfg == 11 || kCfg == 12 || kCfg == 97 || kCfg == 96 || kCfg == 95,
                   "fmha_fwd_mma_tma_kernel is the TMA-loader entry (rungs 10-12 and diags 97/96/95) only");
     constexpr int kRung = (kCfg == 97) ? 11 : (kCfg == 96) ? 12 : (kCfg == 95) ? 11 : kCfg;
     constexpr bool kDiagNoSoftmax = (kCfg == 97 || kCfg == 96);
     fmha_fwd_ws_body<DQK, DVO, kCausal, kRung, kDiagNoSoftmax, (kCfg == 95)>(
-        q, k, v, cu_q, cu_kv, o, lse, num_heads, scale, lse_head_stride, &tmk, &tmv);
+        q, k, v, cu_q, cu_kv, o, lse, num_heads, scale, lse_head_stride, &tmk, &tmv, tile_map);
 }
 
 // Host side of rung 10: cuTensorMapEncodeTiled resolved through the runtime's driver entry
@@ -1445,6 +1530,12 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
     const int batch = cu_q.size(0) - 1, num_heads = q.size(1);
     const int qblocks = (max_sq + kBQ - 1) / kBQ;
     dim3 grid(qblocks, num_heads, batch);
+    // Varlen tile-compacted grid (env opt-in; see varlen_cta): same block order rule as the kernels' legacy mapping.
+    constexpr bool kRevOrder = kWs ? kCausal : (kCfg >= 5 && kCausal);
+    int n_ctiles = 0;
+    const at::Tensor tile_map_t = make_varlen_tile_map(stream, cu_q, batch, q.size(0), max_sq, kBQ, kRevOrder, num_heads, n_ctiles);
+    const int2* tile_map = (n_ctiles > 0) ? reinterpret_cast<const int2*>(tile_map_t.data_ptr()) : nullptr;
+    if (n_ctiles > 0) grid = dim3(static_cast<unsigned>(n_ctiles) * num_heads, 1, 1);   // x = tile * heads + head
     // Q[BQ,DQK] + 2x K[BKV,DQK] + 2x V[BKV,DVO]; rung 1+ overlays the stages on Q.
     const size_t q_bytes  = static_cast<size_t>(FM_BQ * DQK) * sizeof(__nv_bfloat16);
     const size_t kv_bytes = static_cast<size_t>(2 * FM_BKV * DQK + 2 * FM_BKV * DVO) * sizeof(__nv_bfloat16);
@@ -1479,7 +1570,7 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
             reinterpret_cast<const __nv_bfloat16*>(v.data_ptr()),
             cu_q.data_ptr<int>(), cu_kv.data_ptr<int>(),
             reinterpret_cast<__nv_bfloat16*>(o.data_ptr()), lse.data_ptr<float>(),
-            num_heads, scale, static_cast<int>(lse.stride(1)));
+            num_heads, scale, static_cast<int>(lse.stride(1)), tile_map);
         if constexpr (kCfg == 95) {   // timing diag: sync, read the per-phase cycle sums, print, reset
             C10_CUDA_CHECK(cudaStreamSynchronize(stream.stream()));
             unsigned long long c[16] = {};
@@ -1505,7 +1596,7 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
         reinterpret_cast<const __nv_bfloat16*>(v.data_ptr()),
         cu_q.data_ptr<int>(), cu_kv.data_ptr<int>(),
         reinterpret_cast<__nv_bfloat16*>(o.data_ptr()), lse.data_ptr<float>(),
-        num_heads, scale, max_sq, max_skv, lse_head_stride);
+        num_heads, scale, max_sq, max_skv, lse_head_stride, tile_map);
     }
 }
 

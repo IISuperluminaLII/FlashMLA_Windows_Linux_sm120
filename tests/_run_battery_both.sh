@@ -44,4 +44,17 @@ if [ "$HAS_FP8" = "1" ]; then
 else
   echo "[SKIP] FP8 tensor-math tiers: extension built without FLASH_MLA_SM120_FP8_MMA=1"
 fi
+# 4) Dense prefill backward CFG=9 (TMA tensor-map Q/dO loader, 2026-11-13): its own gates on top of the tier
+#    battery above (which stays at BWD_MMA_CFG=8) -- rung liveness + sequence isolation on partial tail tiles,
+#    dK/dV bitwise identity vs CFG=2 with the fp32 reference, and the 44-case accuracy suite at the rung.
+echo "=== Dense backward CFG=9 gates ==="
+export FLASH_MLA_SM120_FWD_MMA=1 FLASH_MLA_SM120_BWD_MMA=1
+bwd9_gate() {   # $1 = "NAME=VALUE" for the gate's own process, $2 = test file
+  local last
+  last="$(env "$1" "$PY" "$2" 2>&1 | grep -E '^\[RESULT\]' | tail -1)"
+  if printf "%s" "$last" | grep -q " 0 failed"; then echo "[OK] bwd cfg9 gate $2: $last"; else echo "[FAILED] bwd cfg9 gate $2: ${last:-<no RESULT line>}"; exit 1; fi
+}
+bwd9_gate "FLASH_MLA_SM120_BWD_MMA_CFG=9" tests/test_bwd_cfg9_tma_tail.py          # (the test sets the rung per worker itself)
+bwd9_gate "FLASH_MLA_BWD_IDENTITY_NEW_CFG=9" tests/test_bwd_cfg4_dkdv_identity.py
+bwd9_gate "FLASH_MLA_SM120_BWD_MMA_CFG=9" tests/test_accuracy_vs_sdpa.py
 echo "BATTERY_BOTH_DONE"

@@ -16,7 +16,11 @@
 #include <cstdlib>
 #include <algorithm>
 
-// FLASH_MLA_SM120_BWD_MMA_CFG for the raw mma.sync backward (read once, clamped to [0, 8]):
+// FLASH_MLA_SM120_BWD_MMA_CFG for the raw mma.sync backward (read once, clamped to [0, 9]):
+//   9 = CFG=8 with the Q / dO tiles loaded by TMA tensor-map boxes issued by ONE thread (chunk-major
+//       SWIZZLE_128B stage image) instead of 4-8 striped cp.async per math thread per tile; only that thread
+//       waits on the EMPTY events. Partial tail tiles are zero-filled exactly as CFG<=8, so dK/dV are bitwise
+//       CFG=8's. Needs 16-B aligned q / dO base pointers (tensor-map rule): otherwise warns once and runs 8.
 //   8 = CFG=6 + (a) Q(n+1) issued right after B1(n) (skew-free stage WAR), (b) red.v4 fragment order (one
 //       16-B reduction per n-frag pair), (c) all fragment loads of a k-step issued before its mma group in
 //       dV/dK/dQ. From the diag-94 per-phase attribution (issue 8-14%, reds 10%, GEMM phases at 37-50%).
@@ -67,7 +71,7 @@ static int fmha_bwd_mma_cfg() {
   static const int kCfg = []() {
     const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_CFG");
     int v = (e == nullptr) ? 0 : std::atoi(e);
-    return v < 0 ? 0 : (v > 8 ? 8 : v);
+    return v < 0 ? 0 : (v > 9 ? 9 : v);
   }();
   return kCfg;
 }
@@ -90,6 +94,42 @@ static void run_fmha_bwd_mma_cfg(const c10::cuda::CUDAStream& stream, at::Tensor
     const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_DIAG_TIMING");
     return e != nullptr && e[0] == '1';
   }();
+  // CFG=9's tensor maps need 16-B aligned base addresses (cuTensorMapEncodeTiled); a misaligned view runs CFG=8.
+  const bool kTmaOk = ((reinterpret_cast<uintptr_t>(q.data_ptr()) | reinterpret_cast<uintptr_t>(d_o.data_ptr())) & 15) == 0;
+  // Diagnostic (WRONG results, timing only): FLASH_MLA_SM120_BWD_MMA_DIAG_NOB1=1 runs the CFG=9 tile without
+  // its per-tile CTA barrier, to measure what the barrier costs.
+  static const bool kDiagNoB1 = []() {
+    const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_DIAG_NOB1");
+    return e != nullptr && e[0] == '1';
+  }();
+  if (kDiagNoRed && fmha_bwd_mma_cfg() == 9 && kTmaOk) {   // diag 91 (WRONG dQ): the CFG=9 tile without the dQ reductions
+    flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 91>(
+        stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
+        max_seqlen_kv, workspace_buffer);
+    return;
+  }
+  static const bool kDiagNoExp = []() {   // diag 90 (WRONG results): the CFG=9 tile without the exp chain
+    const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_DIAG_NOEXP");
+    return e != nullptr && e[0] == '1';
+  }();
+  if (kDiagNoExp && kTmaOk) {
+    flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 90>(
+        stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
+        max_seqlen_kv, workspace_buffer);
+    return;
+  }
+  if (kDiagNoB1 && kTmaOk) {
+    flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 92>(
+        stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
+        max_seqlen_kv, workspace_buffer);
+    return;
+  }
+  if (kDiagTiming && fmha_bwd_mma_cfg() == 9 && kTmaOk) {   // the CFG=9 tile with the same attribution (diag 93)
+    flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 93>(
+        stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
+        max_seqlen_kv, workspace_buffer);
+    return;
+  }
   if (kDiagTiming) {
     flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 94>(
         stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
@@ -141,6 +181,15 @@ static void run_fmha_bwd_mma_cfg(const c10::cuda::CUDAStream& stream, at::Tensor
           stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
           max_seqlen_kv, workspace_buffer);
       break;
+    case 9:   // CFG=8 + single-thread TMA tensor-map loads of Q / dO
+      if (kTmaOk) {
+        flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 9>(
+            stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
+            max_seqlen_kv, workspace_buffer);
+        break;
+      }
+      TORCH_WARN_ONCE("flash_mla sm120 bwd CFG=9: q / dO base pointer is not 16-B aligned (tensor-map rule); running CFG=8");
+      [[fallthrough]];
     case 8:   // CFG=6 + issue-after-B1 + red.v4 fragment order + batched fragment loads
       flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 8>(
           stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
