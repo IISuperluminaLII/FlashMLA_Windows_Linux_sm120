@@ -1,0 +1,36 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:47:30 63999 63195 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2027-01-02T06:47:35 64413 61956 975 975
+2027-01-02T06:47:40 63155 61910 1001 1226
+2027-01-02T06:47:44 63337 62013 1001 1226
+2027-01-02T06:47:49 63559 62114 895 1226
+2027-01-02T06:47:53 63071 62114 882 1226
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+2027-01-02T06:47:58 63741 61926 1124 1278
+2027-01-02T06:48:02 63255 61763 1085 1278
+2027-01-02T06:48:07 63065 62249 940 1278
+2027-01-02T06:48:11 63112 62194 934 1278
+2027-01-02T06:48:16 65759 62234 969 1278
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+[OK] explicit: 44 cases; library sha256 d990f1034c3bc129; internal workspace True; written explicit_fixture.json
+2027-01-02T06:48:19 66144 63144 12 1278

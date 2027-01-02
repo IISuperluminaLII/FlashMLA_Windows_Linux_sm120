@@ -1,0 +1,66 @@
+CHECK None None
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 07:02:36 5418:5418 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:36 5418:5418 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2027-01-02 07:02:36 5418:5418 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:36 5418:5418 SyncActivityProfilerHandler.cpp:59] profiler_stop
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<128, 128, true, 11, false, false, false, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<128, 64, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<128, 128, true, 9, true, false, false>', 'fmha_bwd_mma_dq_unscramble_kernel<128, 64, true, true>']
+HASH 128 a5cd0394e209449ab8b59e6eebfb71de84a0df1db28e9e40030d77078d97c52f 933f538c9c84a045644c4de5ab31aad1b1cdf70fdf2274c403b1fbcd060bf400 59548509139ad6993fd0194489b58017ceac3aca8d40671256483ab9500affe3 1f6f36dd0686ec9a2dffced8a09ddf2d842739aa42a52405cee2001003770801 53402cec7508b3aa5e512850f1bfe0685be20dfb196c8e9963d964c0f7fe4153
+192 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<192, 32, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false>', 'fmha_dq_store_192']
+HASH 192 7abe689963a709666caad9e748b341eaab32574270a01d166e1d55250d4a9454 7183029c65cfeb40ae5c77cc1d577c93943bc340fe47326e498868dfde4d1e56 0c63cd8c87cea74b4e1f1c0dc48208b73e3b8e58d362c57ddace2e607bdad844 28b98c77a01d3dda5c6ed1e8955a92a43696223454180fccf526a1f3e809c3e4 6c0e6fdb86c0045724a0c7f33b1c38aaf0493548375861eb1ae1ea07354dbf95
+
+CHECK 0 0
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 07:02:39 5435:5435 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:39 5435:5435 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2027-01-02 07:02:40 5435:5435 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:40 5435:5435 SyncActivityProfilerHandler.cpp:59] profiler_stop
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_kernel<128, 128, true, 0>', 'fmha_bwd_mma_delta_kernel<false>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_kernel<128, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dq_kernel<128, 128, true>']
+HASH 128 f37aab94ca9acc254302ff90ea70135a995af08f3d6e1dd56d27ca6345f4cf7c 9926600573d95ca60e0fdaece2110e640e5ebf6debeb6e9b6591473dd38f2b71 5257da9c0a01f64df74ffe06243694c2809a9e4a73900e2a8ff0d800f4bb214b 56d35c7fa659181e6159c84eec7afdf55394bf3c26ea0b2e374741a30ea7a0a9 894a82195972a0af91bf76dea45e8418f69c3fa7366714d93225d46b1acf39be
+192 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_kernel<192, 128, true, 0>', 'fmha_bwd_mma_delta_kernel<false>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_kernel<192, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dq_kernel<192, 128, true>']
+HASH 192 b1696b13cf209c1b4c3cb5742e0ba94b255f66d29d463435c0edd1376ba04a0b a8b9138aa36033f0aa1ac1566b9dbb81a3b1bc903e23acb7a831ab661b53f2e5 2a7f61121bf539d36d2b6c8b02dc10c1844adc586b7694f7c09cf225eb6b6a65 f0ff004c606b5c57c2bfce00a9c34963a7a04ef5764b44369297a6470eedec1d a851a0457cb692deafef7fa39402aaa98a0a69f4501713fa3dd9ce814532ef22
+
+CHECK 0 None
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 07:02:43 5475:5475 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:43 5475:5475 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2027-01-02 07:02:43 5475:5475 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:43 5475:5475 SyncActivityProfilerHandler.cpp:59] profiler_stop
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_kernel<128, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<128, 64, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<128, 128, true, 9, true, false, false>', 'fmha_bwd_mma_dq_unscramble_kernel<128, 64, true, true>']
+HASH 128 f37aab94ca9acc254302ff90ea70135a995af08f3d6e1dd56d27ca6345f4cf7c 9926600573d95ca60e0fdaece2110e640e5ebf6debeb6e9b6591473dd38f2b71 44984bb95880c1c359743c0179ec79702089940bd3bc66ce89d1376e5c41d21c 56d35c7fa659181e6159c84eec7afdf55394bf3c26ea0b2e374741a30ea7a0a9 894a82195972a0af91bf76dea45e8418f69c3fa7366714d93225d46b1acf39be
+192 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_kernel<192, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<192, 32, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false>', 'fmha_dq_store_192']
+HASH 192 b1696b13cf209c1b4c3cb5742e0ba94b255f66d29d463435c0edd1376ba04a0b a8b9138aa36033f0aa1ac1566b9dbb81a3b1bc903e23acb7a831ab661b53f2e5 a24c8f6f8292870995e29dee666e1657cbf286a40e9fa038f02e1cfc75f062d7 f0ff004c606b5c57c2bfce00a9c34963a7a04ef5764b44369297a6470eedec1d a851a0457cb692deafef7fa39402aaa98a0a69f4501713fa3dd9ce814532ef22
+
+CHECK None 0
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 07:02:47 5492:5492 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:47 5492:5492 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2027-01-02 07:02:47 5492:5492 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:47 5492:5492 SyncActivityProfilerHandler.cpp:59] profiler_stop
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<128, 128, true, 11, false, false, false, 0>', 'fmha_bwd_mma_delta_kernel<false>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_kernel<128, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dq_kernel<128, 128, true>']
+HASH 128 a5cd0394e209449ab8b59e6eebfb71de84a0df1db28e9e40030d77078d97c52f 933f538c9c84a045644c4de5ab31aad1b1cdf70fdf2274c403b1fbcd060bf400 31adb849e6803eaf60ce967762944fc93c4734ea55021e03239cd8607477d3af 1f6f36dd0686ec9a2dffced8a09ddf2d842739aa42a52405cee2001003770801 53402cec7508b3aa5e512850f1bfe0685be20dfb196c8e9963d964c0f7fe4153
+192 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true, 0>', 'fmha_bwd_mma_delta_kernel<false>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_kernel<192, 128, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dq_kernel<192, 128, true>']
+HASH 192 7abe689963a709666caad9e748b341eaab32574270a01d166e1d55250d4a9454 7183029c65cfeb40ae5c77cc1d577c93943bc340fe47326e498868dfde4d1e56 0c80fb2266a0f771d8e017c80b262ed958b37f0985206527c00f789aa740fa34 28b98c77a01d3dda5c6ed1e8955a92a43696223454180fccf526a1f3e809c3e4 6c0e6fdb86c0045724a0c7f33b1c38aaf0493548375861eb1ae1ea07354dbf95
+
+CHECK 11 9
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 07:02:50 5532:5532 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:50 5532:5532 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2027-01-02 07:02:50 5532:5532 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 07:02:50 5532:5532 SyncActivityProfilerHandler.cpp:59] profiler_stop
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<128, 128, true, 11, false, false, false, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<128, 64, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<128, 128, true, 9, true, false, false>', 'fmha_bwd_mma_dq_unscramble_kernel<128, 64, true, true>']
+HASH 128 a5cd0394e209449ab8b59e6eebfb71de84a0df1db28e9e40030d77078d97c52f 933f538c9c84a045644c4de5ab31aad1b1cdf70fdf2274c403b1fbcd060bf400 59548509139ad6993fd0194489b58017ceac3aca8d40671256483ab9500affe3 1f6f36dd0686ec9a2dffced8a09ddf2d842739aa42a52405cee2001003770801 53402cec7508b3aa5e512850f1bfe0685be20dfb196c8e9963d964c0f7fe4153
+192 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<192, 32, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false>', 'fmha_dq_store_192']
+HASH 192 7abe689963a709666caad9e748b341eaab32574270a01d166e1d55250d4a9454 7183029c65cfeb40ae5c77cc1d577c93943bc340fe47326e498868dfde4d1e56 0c63cd8c87cea74b4e1f1c0dc48208b73e3b8e58d362c57ddace2e607bdad844 28b98c77a01d3dda5c6ed1e8955a92a43696223454180fccf526a1f3e809c3e4 6c0e6fdb86c0045724a0c7f33b1c38aaf0493548375861eb1ae1ea07354dbf95
+
+PASS unset, explicit 0/0, 0/unset, unset/0, 11/9

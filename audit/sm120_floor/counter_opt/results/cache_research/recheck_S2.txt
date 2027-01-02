@@ -1,0 +1,28 @@
+Source hashes verified 9 changed csrc/sm120/prefill/dense/fmha_bwd_mma_sm120.cuh csrc/sm120/prefill/dense/fmha_fwd_mma_sm120.cuh
+Controls and CUTLASS header match V14 manifest
+54 TMA checks, 37 numerical checks, 9 graph replays, 24 unequal FP64 cases and standard suite passed
+automatic f faster pairs vs installed 210 / 210
+automatic fb faster pairs vs installed 210 / 210
+repeat f faster pairs vs installed 210 / 210
+repeat fb faster pairs vs installed 210 / 210
+trial, confirm faster pairs vs V14 617 / 672
+short-4x4096x8-192 time saved by run (%) -0.07 -0.083 median of savings -0.077
+short-8x4096x8-192 time saved by run (%) -1.121 1.112 median of savings -0.004
+gaps, gaps2 faster pairs vs V14 252 / 252
+widegrid faster pairs vs V14 147 / 147
+forward faster pairs vs V14 311 / 336
+short-4x4096x8-192 time saved by run (%) 1.804 median of savings 1.804
+short-8x4096x8-192 time saved by run (%) 4.512 median of savings 4.512
+backward1931, backward5501 faster pairs vs V14 596 / 672
+short-4x4096x8-192 time saved by run (%) 0.075 0.426 median of savings 0.25
+short-8x4096x8-192 time saved by run (%) 0.396 0.357 median of savings 0.377
+prep1973, prep7654, prep4441, prep2173, prep5273 faster pairs vs V14 969 / 1240
+short-4x4096x8-192 time saved by run (%) -0.707 -0.564 -0.07 -0.631 -0.631 median of savings -0.631
+short-8x4096x8-192 time saved by run (%) -0.667 -0.889 -0.78 -0.694 1.083 median of savings -0.694
+ptxas fwd_mma CFG 11 13 TMA functions without spills
+ptxas bwd_mma_dkdv CFG 9 10 TMA functions without spills
+Counter summary 16 main and 20 supporting study rows
+Full model forward backward installed/S2/repeat ms 6.51069 5.33958 6.55565 S2 wins vs installed 13 /13
+Full model fwd bwd installed/S2/repeat ms 6.04205 4.97187 5.94189 S2 wins vs installed 13 /13
+Guard samples 777 minimum free Windows / WSL (MiB) 42204 56469 peak scope MiB 7125
+Counter optimization checks passed

@@ -1,0 +1,76 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_floor_870f366/counter_opt/final/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+b=4, mean_sq=1024, mean_sk=1024, varlen=False, h=22, h_k=22, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+0.146 ms, 202 TFLOP/s, name: fwd
+0.491 ms, 156 TFLOP/s, name: bwd
+RUNNING 1 0
+b=8, mean_sq=4096, mean_sk=4096, varlen=False, h=8, h_k=8, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+0.910 ms, 378 TFLOP/s, name: fwd
+3.181 ms, 281 TFLOP/s, name: bwd
+RUNNING 2 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=True
+5.764 ms, 382 TFLOP/s, name: fwd
+18.191 ms, 302 TFLOP/s, name: bwd
+RUNNING 3 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=True
+2.987 ms, 368 TFLOP/s, name: fwd
+9.737 ms, 282 TFLOP/s, name: bwd
+RUNNING 4 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=True
+7.162 ms, 384 TFLOP/s, name: fwd
+25.022 ms, 286 TFLOP/s, name: bwd
+RUNNING 5 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+3.602 ms, 382 TFLOP/s, name: fwd
+13.571 ms, 263 TFLOP/s, name: bwd
+RUNNING 6 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=True
+6.768 ms, 367 TFLOP/s, name: fwd
+20.466 ms, 303 TFLOP/s, name: bwd
+RUNNING 7 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=True
+4.098 ms, 357 TFLOP/s, name: fwd
+12.627 ms, 289 TFLOP/s, name: bwd
+RUNNING 8 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=True
+8.483 ms, 366 TFLOP/s, name: fwd
+28.709 ms, 281 TFLOP/s, name: bwd
+RUNNING 9 0
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+5.020 ms, 364 TFLOP/s, name: fwd
+17.585 ms, 270 TFLOP/s, name: bwd
+RUNNING 10 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=False
+23.900 ms, 368 TFLOP/s, name: fwd
+70.613 ms, 311 TFLOP/s, name: bwd
+RUNNING 11 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=False
+12.220 ms, 360 TFLOP/s, name: fwd
+37.147 ms, 296 TFLOP/s, name: bwd
+RUNNING 12 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=False
+29.536 ms, 372 TFLOP/s, name: fwd
+97.790 ms, 292 TFLOP/s, name: bwd
+RUNNING 13 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=False
+15.035 ms, 366 TFLOP/s, name: fwd
+55.804 ms, 256 TFLOP/s, name: bwd
+RUNNING 14 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=False
+34.132 ms, 291 TFLOP/s, name: fwd
+84.101 ms, 295 TFLOP/s, name: bwd
+RUNNING 15 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=False
+16.660 ms, 351 TFLOP/s, name: fwd
+49.147 ms, 297 TFLOP/s, name: bwd
+RUNNING 16 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=False
+34.131 ms, 364 TFLOP/s, name: fwd
+117.030 ms, 276 TFLOP/s, name: bwd
+RUNNING 17 0
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=False
+20.437 ms, 358 TFLOP/s, name: fwd
+67.756 ms, 280 TFLOP/s, name: bwd
+RUNNING 18 0
+RESULT 18 0

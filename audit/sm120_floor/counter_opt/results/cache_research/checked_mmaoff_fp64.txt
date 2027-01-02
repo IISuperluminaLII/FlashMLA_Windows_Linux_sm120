@@ -1,0 +1,44 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T07:05:44 45047 62050 8 31
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so e977e7bde6ba7a7cf9a73941937ccba23a3f2168c99972edd555df0b73cd026d
+SETTINGS {'FLASH_MLA_SM120_FWD_MMA': '0', 'FLASH_MLA_SM120_BWD_MMA': '0'}
+PASS packed QKV [3.0, 3.0] expected 3,3
+PASS packed KV [3.0, 3.0] expected 3,3
+PASS fixed d=128 nonfinite rows dQ/dK/dV [0, 0, 0]
+FAIL causal 1:2 d=128 varlen=True dV [0.5, 0.0]
+FAIL causal 1:2 d=128 varlen=False dV [0.5, 0.0]
+PASS fixed d=192 nonfinite rows dQ/dK/dV [0, 0, 0]
+FAIL causal 1:2 d=192 varlen=True dV [0.5, 0.0]
+FAIL causal 1:2 d=192 varlen=False dV [0.5, 0.0]
+PASS GQA 4:2 [0.0, 0.0, 1.0, 1.0]
+Mismatch 128 31 32 [0.0020012842110057384, 0.29038164549023265, 0.29286598826748167, 0.40594057958930224]
+Mismatch 128 32 31 [0.0017132270403806048, inf, inf, inf]
+Mismatch 128 32 33 [0.0018078139555171063, 0.37616347742071954, 0.36114198577485196, 0.3282026596452133]
+Mismatch 128 33 32 [0.001841814265644335, inf, inf, inf]
+Mismatch 128 33 34 [0.001951711190397065, 0.35259350192106076, 0.3473748766315855, 0.4157552062759496]
+Mismatch 128 34 33 [0.0018171242917987506, inf, inf, inf]
+Mismatch 128 63 64 [0.0019843022975226795, 0.30008022499661363, 0.29327452434636836, 0.40379397904364756]
+Mismatch 128 64 63 [0.001877785488997251, inf, inf, inf]
+Mismatch 128 64 65 [0.001967969261025966, 0.26198467939414294, 0.27474592817199006, 0.4809637461080712]
+Mismatch 128 65 64 [0.0017941138615009066, inf, inf, inf]
+Mismatch 128 65 66 [0.0019566730485832623, 0.2628373175337636, 0.27450433535054564, 0.30910651550269735]
+Mismatch 128 66 65 [0.0018854360399516356, inf, inf, inf]
+FAIL FP64 unequal d=128 0 /12 max rel O,dQ,dK,dV [0.0020012842110057384, inf, inf, inf]
+Mismatch 192 31 32 [0.0019479368739709704, 0.40025334106886173, 0.397100050599207, 0.4154168193359767]
+Mismatch 192 32 31 [0.0017840017582389251, inf, inf, inf]
+Mismatch 192 32 33 [nan, nan, nan, 0.4091441312728431]
+Mismatch 192 33 32 [0.0017480482449569459, inf, nan, inf]
+Mismatch 192 33 34 [nan, nan, nan, 0.44248632524481]
+Mismatch 192 34 33 [0.0017472683387982288, inf, nan, inf]
+Mismatch 192 63 64 [0.001991749446800697, 0.34231726720479194, 0.33973685090625494, 0.4173774943137097]
+Mismatch 192 64 63 [0.0018154380108599808, inf, inf, inf]
+Mismatch 192 64 65 [0.0019756615332067874, 0.21173484738442075, 0.2090608109463503, 0.33786340414028904]
+Mismatch 192 65 64 [0.0018298660167017024, inf, nan, inf]
+Mismatch 192 65 66 [0.0019838545967867834, 0.304332072036887, nan, 0.3096653590026402]
+Mismatch 192 66 65 [0.0018186517156375418, inf, nan, inf]
+FAIL FP64 unequal d=192 0 /12 max rel O,dQ,dK,dV [0.001991749446800697, inf, nan, inf]
+FAILED CHECKS 6 ['causal 1:2 d=128 varlen=True', 'causal 1:2 d=128 varlen=False', 'causal 1:2 d=192 varlen=True', 'causal 1:2 d=192 varlen=False', 'FP64 unequal d=128', 'FP64 unequal d=192']
+2027-01-02T07:05:49 44887 60829 1248 1277
+2027-01-02T07:05:50 44298 62035 12 1277

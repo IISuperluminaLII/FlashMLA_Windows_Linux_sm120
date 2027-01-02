@@ -1,0 +1,23 @@
+Dispatch verified in five fresh processes at both widths.
+unset 133 dense, 8 limits, 24 FP64 unequal, 5 layouts. Maximum layout relative L2 by O LSE dQ dK dV 0.001940126 5.617273e-08 0.002572747 0.00256435 0.002309776
+legacy 133 dense, 8 limits, 24 FP64 unequal, 5 layouts. Maximum layout relative L2 by O LSE dQ dK dV 0.001914921 5.375018e-08 0.002572376 0.002566931 0.002309819
+e0 0/0 vs 0/0 on 18321a7 43 / 43 equal
+e0 unset vs explicit 11/9 on 18321a7 24 / 44 equal
+e1 0/0 vs 0/0 on 18321a7 43 / 43 equal
+e1 unset vs explicit 11/9 on 18321a7 24 / 44 equal
+g 0/0 vs 0/0 on 18321a7 43 / 43 equal
+g unset vs explicit 11/9 on 18321a7 24 / 44 equal
+0/0 vs installed unset 38 / 43 equal
+Author runs on 9b14e4e0 and GPU code identity with e977e7bd and 18321a7 verified.
+timing case, paired wins, median ms by build, percent time saved against first build
+v_b2_t16384_docs 21 / 21 {'installed': 2.70672, 'branch': 2.384858, 'checked': 2.386573} 11.828
+v_b2_t16384_short 21 / 21 {'installed': 1.452326, 'branch': 1.002784, 'checked': 0.99817} 31.271
+v_b2_t16384_full 21 / 21 {'installed': 16.806959, 'branch': 16.132256, 'checked': 16.146416} 3.93
+v_b8_t4096_docs 21 / 21 {'installed': 1.895712, 'branch': 1.588397, 'checked': 1.589709} 16.142
+v_b2_t16384_peaky 21 / 21 {'installed': 2.734323, 'branch': 2.413389, 'checked': 2.413677} 11.727
+padding case, paired wins, median ms by build, percent time saved against first build
+padded512 22 / 31 {'branch': 0.03241, 'checked': 0.030445} 6.062
+padded4096 31 / 31 {'branch': 0.139373, 'checked': 0.035808} 74.308
+padded65536 31 / 31 {'branch': 2.039674, 'checked': 0.127872} 93.731
+Samples 120 minimum Windows and WSL MiB free 46113 58499 peak group MiB 3763
+PASS

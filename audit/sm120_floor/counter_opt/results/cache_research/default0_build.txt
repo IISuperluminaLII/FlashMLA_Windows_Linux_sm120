@@ -1,0 +1,38 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:41:27 65913 63243 9 36
+SOURCE csrc/sm120/prefill/dense/fmha_cutlass_fwd_sm120.cu 883273652276c7e9f8fd3bdc2e22b3acc7abf3c53b5c9d47592a6a4943b78d18
+/usr/local/cuda-13.0/bin/nvcc -I/home/shashankm/fmla_tony_18321a7/csrc -I/home/shashankm/fmla_tony_18321a7/csrc/sm90 -I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/include -I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/tools/util/include -I/usr/local/cuda-13.0/include/cccl -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda-13.0/include -I/home/shashankm/miniconda3/envs/150BLLM/include/python3.12 -c -c /home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.cu -o /home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -include cuda_runtime.h -O3 -std=c++17 -DNDEBUG -D_USE_MATH_DEFINES -Wno-deprecated-declarations -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math --ptxas-options=-v,--register-usage-level=10 -DFLASH_MLA_SM120_FP8_MMA -DFLASH_MLA_DISABLE_SM90 -DFLASH_MLA_DISABLE_SM100 -DFLASH_MLA_BUILD_SM120 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 --threads 32 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=cuda_sm120
+SOURCE csrc/sm120/prefill/dense/fmha_cutlass_bwd_sm120.cu f0d8812271a02c725b0be07b999b68408a3fd8b3a62f6cf6d037a6bcf35e3cc0
+/usr/local/cuda-13.0/bin/nvcc -I/home/shashankm/fmla_tony_18321a7/csrc -I/home/shashankm/fmla_tony_18321a7/csrc/sm90 -I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/include -I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/tools/util/include -I/usr/local/cuda-13.0/include/cccl -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda-13.0/include -I/home/shashankm/miniconda3/envs/150BLLM/include/python3.12 -c -c /home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_bwd_sm120.cu -o /home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_bwd_sm120.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -include cuda_runtime.h -O3 -std=c++17 -DNDEBUG -D_USE_MATH_DEFINES -Wno-deprecated-declarations -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math --ptxas-options=-v,--register-usage-level=10 -DFLASH_MLA_SM120_FP8_MMA -DFLASH_MLA_DISABLE_SM90 -DFLASH_MLA_DISABLE_SM100 -DFLASH_MLA_BUILD_SM120 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 --threads 32 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=cuda_sm120
+/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_bwd_sm120.cu:1:10: fatal error: interface.h: No such file or directory
+    1 | #include "interface.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.cu:1:10: fatal error: interface.h: No such file or directory
+    1 | #include "interface.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_bwd_sm120.cu:1:10: fatal error: interface.h: No such file or directory
+    1 | #include "interface.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.cu:1:10: fatal error: interface.h: No such file or directory
+    1 | #include "interface.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/cache_research/relink.py", line 42, in <module>
+    for job in jobs: job.result()
+                     ^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/cuda-13.0/bin/nvcc', '-I/home/shashankm/fmla_tony_18321a7/csrc', '-I/home/shashankm/fmla_tony_18321a7/csrc/sm90', '-I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/include', '-I/home/shashankm/fmla_tony_18321a7/csrc/cutlass/tools/util/include', '-I/usr/local/cuda-13.0/include/cccl', '-I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include', '-I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/torch/csrc/api/include', '-I/usr/local/cuda-13.0/include', '-I/home/shashankm/miniconda3/envs/150BLLM/include/python3.12', '-c', '-c', '/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.cu', '-o', '/home/shashankm/fmla_floor_870f366/counter_opt/default0/fmha_cutlass_fwd_sm120.o', '-D__CUDA_NO_HALF_OPERATORS__', '-D__CUDA_NO_HALF_CONVERSIONS__', '-D__CUDA_NO_BFLOAT16_CONVERSIONS__', '-D__CUDA_NO_HALF2_OPERATORS__', '--expt-relaxed-constexpr', '--compiler-options', "'-fPIC'", '-include', 'cuda_runtime.h', '-O3', '-std=c++17', '-DNDEBUG', '-D_USE_MATH_DEFINES', '-Wno-deprecated-declarations', '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__', '-U__CUDA_NO_BFLOAT16_CONVERSIONS__', '--expt-relaxed-constexpr', '--expt-extended-lambda', '--use_fast_math', '--ptxas-options=-v,--register-usage-level=10', '-DFLASH_MLA_SM120_FP8_MMA', '-DFLASH_MLA_DISABLE_SM90', '-DFLASH_MLA_DISABLE_SM100', '-DFLASH_MLA_BUILD_SM120', '-gencode', 'arch=compute_120,code=sm_120', '-gencode', 'arch=compute_120,code=compute_120', '--threads', '32', '-DTORCH_API_INCLUDE_EXTENSION_H', '-DTORCH_EXTENSION_NAME=cuda_sm120']' returned non-zero exit status 255.
+2027-01-02T06:41:28 65823 63190 27 88

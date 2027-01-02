@@ -1,0 +1,445 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:37:56 61192 63348 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+PROFILE mixed s2.0
+2027-01-02T06:38:01 60658 62393 1067 1068
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+PROFILE uniform qopt3.1
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+2027-01-02T06:38:06 59555 62257 1230 1235
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+2027-01-02T06:38:10 58742 62955 513 1235
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+PROFILE mixed s2.0
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+2027-01-02T06:38:15 PROFILE58299  62266uniform 1224 qopt3.1 
+1235
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+2027-01-02T06:38:19 58470 62585 874 1235
+PROFILE mixed s2.0
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+PROFILE uniform qopt3.1
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2027-01-02T06:38:24 57471 62930 522 1235
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+PROFILE mixed s2.0
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+PROFILE uniform qopt3.1
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+2027-01-02T06:38:28 58451 62259 1225 1235
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+2027-01-02T06:38:33 58629 62629 859 1235
+PROFILE mixed s2.0
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+PROFILE uniform qopt3.1
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+2027-01-02T06:38:38/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ 58597 62954 518 1235
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+LIB s2 /home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+LIB qopt1 /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+LIB qopt2 /home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+LIB qopt3 /home/shashankm/fmla_floor_870f366/counter_opt/qopt3/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 719d3f58362b999b885d792a29d76336e18088503d8cc6ce43329c0e9f81a904
+PROFILE mixed s2.0
+IDENTICAL mixed s2.0
+PROFILE mixed qopt1.1
+IDENTICAL mixed qopt1.1
+PROFILE mixed qopt2.11
+IDENTICAL mixed qopt2.11
+PROFILE mixed qopt2.12
+IDENTICAL mixed qopt2.12
+PROFILE mixed qopt3.1
+IDENTICAL mixed qopt3.1
+PROFILE mixed qopt3.3
+IDENTICAL mixed qopt3.3
+PROFILE mixed qopt3.4
+IDENTICAL mixed qopt3.4
+PROFILE mixed qopt3.7
+IDENTICAL mixed qopt3.7
+PROFILE short s2.0
+IDENTICAL short s2.0
+PROFILE short qopt1.1
+IDENTICAL short qopt1.1
+PROFILE short qopt2.11
+IDENTICAL short qopt2.11
+PROFILE short qopt2.12
+IDENTICAL short qopt2.12
+PROFILE short qopt3.1
+IDENTICAL short qopt3.1
+PROFILE short qopt3.3
+IDENTICAL short qopt3.3
+PROFILE short qopt3.4
+IDENTICAL short qopt3.4
+PROFILE short qopt3.7
+IDENTICAL short qopt3.7
+PROFILE uniform s2.0
+IDENTICAL uniform s2.0
+PROFILE uniform qopt1.1
+IDENTICAL uniform qopt1.1
+PROFILE uniform qopt2.11
+IDENTICAL uniform qopt2.11
+PROFILE uniform qopt2.12
+IDENTICAL uniform qopt2.12
+PROFILE uniform qopt3.1
+IDENTICAL uniform qopt3.1
+PROFILE uniform qopt3.3
+IDENTICAL uniform qopt3.3
+PROFILE uniform qopt3.4
+2027-01-02T06:38:42 57537 62279 1226 1235
+IDENTICAL uniform qopt3.4
+PROFILE uniform qopt3.7
+IDENTICAL uniform qopt3.7
+PROFILE train s2.0
+IDENTICAL train s2.0
+PROFILE train qopt1.1
+IDENTICAL train qopt1.1
+PROFILE train qopt2.11
+IDENTICAL train qopt2.11
+PROFILE train qopt2.12
+IDENTICAL train qopt2.12
+PROFILE train qopt3.1
+IDENTICAL train qopt3.1
+PROFILE train qopt3.3
+IDENTICAL train qopt3.3
+PROFILE train qopt3.4
+IDENTICAL train qopt3.4
+PROFILE train qopt3.7
+IDENTICAL train qopt3.7
+DONE
+2027-01-02T06:38:45 57040 63265 112 1235

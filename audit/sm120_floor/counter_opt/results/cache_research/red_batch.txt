@@ -1,0 +1,19 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:48:32 64346 63250 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/shashankm/fmla_floor_870f366/counter_opt/zero/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so {}
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_dense_limits.py", line 53, in <module>
+    many_sequences(width, n)
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_dense_limits.py", line 23, in many_sequences
+    torch.testing.assert_close(t, torch.zeros_like(t), atol=1e-6, rtol=0)
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1631, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 6386 / 8388480 (0.1%)
+Greatest absolute difference: 3.203749656677246e-06 at index (44996, 0, 59) (up to 1e-06 allowed)
+Greatest relative difference: inf at index (37, 0, 9) (up to 0 allowed)
+2027-01-02T06:48:37 63694 63242 10 866
+2027-01-02T06:48:37 63601 63243 10 866

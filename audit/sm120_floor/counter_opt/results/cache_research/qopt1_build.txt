@@ -1,0 +1,561 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T05:59:53 80836 63415 26 54
+2027-01-02T05:59:58 79234 62507 797 855
+2027-01-02T06:00:02 77675 61421 1901 1901
+2027-01-02T06:00:07 75885 60611 2747 2747
+2027-01-02T06:00:11 76471 60650 2764 2764
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h(89): warning #3306-D: a default bit-field initializer is a C++20 feature
+    bool view_replay_enabled_ : 1 = false;
+                                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h(90): warning #3306-D: a default bit-field initializer is a C++20 feature
+    bool grad_layout_enforcement_enabled_ : 1 = true;
+                                              ^
+
+2027-01-02T06:00:15 76258 61738 1653 2781
+2027-01-02T06:00:20 75391 60403 3046 3046
+2027-01-02T06:00:24 74855 59841 3678 3678
+2027-01-02T06:00:29 74248 62120 1231 3709
+2027-01-02T06:00:33 78565 62864 533 3709
+2027-01-02T06:00:38 78435 62906 543 3709
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h(89): warning #3306-D: a default bit-field initializer is a C++20 feature
+    bool view_replay_enabled_ : 1 = false;
+                                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h(90): warning #3306-D: a default bit-field initializer is a C++20 feature
+    bool grad_layout_enforcement_enabled_ : 1 = true;
+                                              ^
+
+2027-01-02T06:00:42 78006 62878 666 3709
+2027-01-02T06:00:47 77971 62914 691 3709
+ptxas info    : 158 bytes gmem
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 55.085 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 103.825 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 236 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 62.952 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers
+ptxas info    : Compile time = 64.977 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers
+ptxas info    : Compile time = 57.462 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers
+ptxas info    : Compile time = 71.928 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 52.294 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 46.570 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 45.960 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 52.383 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 56.230 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 63.669 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 101.585 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 96.741 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 242 registers, used 1 barriers
+ptxas info    : Compile time = 50.140 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb0ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 212 registers, used 1 barriers
+ptxas info    : Compile time = 56.874 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 139.422 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 105.389 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb0ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 96.300 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 49.386 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 120.802 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 234 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 67.851 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 221 registers, used 1 barriers
+ptxas info    : Compile time = 68.619 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 246 registers, used 1 barriers
+ptxas info    : Compile time = 57.871 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers
+ptxas info    : Compile time = 70.675 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 47.275 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers
+ptxas info    : Compile time = 53.189 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers
+ptxas info    : Compile time = 48.146 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers
+ptxas info    : Compile time = 51.547 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 163 registers, used 1 barriers
+ptxas info    : Compile time = 54.186 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 57.549 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 100.776 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 84.006 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 247 registers, used 1 barriers
+ptxas info    : Compile time = 47.580 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi128ELi128ELb1ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 212 registers, used 1 barriers
+ptxas info    : Compile time = 64.693 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 113.338 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 99.801 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 97.912 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi128ELi128ELb1ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 99.750 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 67.158 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    24 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 24 bytes cumulative stack size
+ptxas info    : Compile time = 143.642 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 248 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 76.360 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers
+ptxas info    : Compile time = 76.180 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers
+ptxas info    : Compile time = 60.777 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 197 registers, used 1 barriers
+ptxas info    : Compile time = 76.837 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 50.753 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 49.634 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 47.174 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 48.102 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 52.140 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers
+ptxas info    : Compile time = 53.331 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 245 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 96.171 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 93.261 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 238 registers, used 1 barriers
+ptxas info    : Compile time = 50.829 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb0ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 199 registers, used 1 barriers
+ptxas info    : Compile time = 64.199 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    32 bytes stack frame, 24 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 32 bytes cumulative stack size
+ptxas info    : Compile time = 139.724 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 114.539 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb0ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 136.572 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi0EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 55.997 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi12ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 138.162 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi10ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 234 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 70.715 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi9EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 238 registers, used 1 barriers
+ptxas info    : Compile time = 69.271 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi8EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 246 registers, used 1 barriers
+ptxas info    : Compile time = 57.368 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi7EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 207 registers, used 1 barriers
+ptxas info    : Compile time = 73.766 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi6EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 176 registers, used 1 barriers
+ptxas info    : Compile time = 57.560 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi5EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 49.525 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi4EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 56.821 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi3EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 55.731 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi2EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers
+ptxas info    : Compile time = 54.353 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi1EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 1 barriers
+ptxas info    : Compile time = 55.673 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi96ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 97.177 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi97ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 92.702 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi98EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 239 registers, used 1 barriers
+ptxas info    : Compile time = 53.466 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd19fmha_fwd_mma_kernelILi192ELi128ELb1ELi99EEEvPK13__nv_bfloat16S5_S5_PKiS7_PS3_PfifiiiPK4int2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 205 registers, used 1 barriers
+ptxas info    : Compile time = 61.732 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi95ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    24 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 24 bytes cumulative stack size
+ptxas info    : Compile time = 139.067 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 114.801 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 105.801 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 105.749 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi4EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 116.524 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 138.345 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 120.964 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 113.477 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi3EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 139.414 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 121.314 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 112.234 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 114.965 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi2EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 137.595 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 109.090 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 103.419 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 105.324 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 247 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 110.372 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi16ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 108.371 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi32ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 110.560 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb1ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 247 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 107.721 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb1ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 251 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 105.974 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 110.917 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0ELb0ELi0ELi0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2iii
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 252 registers, used 1 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 113.715 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail7mma_fwd27fmha_varlen_tile_map_kernelILi0EEEvPKiiiP4int2iii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd27fmha_varlen_tile_map_kernelILi0EEEvPKiiiP4int2iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 6.123 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi128ELi128ELb0EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi128ELi128ELb0EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 42.730 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi128ELi128ELb1EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi128ELi128ELb1EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 44.196 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi192ELi128ELb0EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi192ELi128ELb0EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 43.112 ms
+ptxas info    : Compiling entry function '_ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi192ELi128ELb1EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii' for 'sm_120'
+ptxas info    : Function properties for _ZN5flash6detail25fmha_fwd_sm120_mla_kernelILi192ELi128ELb1EEEvPK13__nv_bfloat16S4_S4_PKiS6_PS2_Pfifiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 43.187 ms
+2027-01-02T06:00:51 77906 62784 828 3709
+2027-01-02T06:00:55 78566 62222 1322 3709
+2027-01-02T06:01:00 78447 61649 1952 3709
+2027-01-02T06:01:04 77866 61510 2131 3709
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h:89:33: warning: default member initializers for bit-fields only available with ‘-std=c++20’ or ‘-std=gnu++20’ [-Wc++20-extensions]
+   89 |   bool view_replay_enabled_ : 1 = false;
+      |                                 ^
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/c10/core/AutogradState.h:90:45: warning: default member initializers for bit-fields only available with ‘-std=c++20’ or ‘-std=gnu++20’ [-Wc++20-extensions]
+   90 |   bool grad_layout_enforcement_enabled_ : 1 = true;
+      |                                             ^
+2027-01-02T06:01:09 80452 63079 358 3709
+BUILD /home/shashankm/fmla_floor_870f366/counter_opt/qopt1
+/usr/local/cuda-13.0/bin/nvcc -I/home/shashankm/fmla_floor_870f366/counter_opt/qopt1 -I/home/shashankm/fmla_floor_870f366/work/csrc -I/home/shashankm/fmla_floor_870f366/work/csrc/sm90 -I/home/shashankm/fmla_floor_870f366/work/csrc/cutlass/include -I/home/shashankm/fmla_floor_870f366/work/csrc/cutlass/tools/util/include -I/usr/local/cuda-13.0/include/cccl -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include -I/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda-13.0/include -I/home/shashankm/miniconda3/envs/150BLLM/include/python3.12 -c -c /home/shashankm/fmla_floor_870f366/work/csrc/sm120/prefill/dense/fmha_cutlass_fwd_sm120.cu -o /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/fmha_cutlass_fwd_sm120.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -include cuda_runtime.h -O3 -std=c++17 -DNDEBUG -D_USE_MATH_DEFINES -Wno-deprecated-declarations -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math --ptxas-options=-v,--register-usage-level=10 -DFLASH_MLA_SM120_FP8_MMA -DFLASH_MLA_DISABLE_SM90 -DFLASH_MLA_DISABLE_SM100 -DFLASH_MLA_BUILD_SM120 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 --threads 4 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=cuda_sm120
+g++ -shared /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/pybind.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/sm120/decode/dense/splitkv_mla.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/sm120/decode/sparse_fp8/splitkv_mla.o /home/shashankm/fmla_floor_870f366/counter_opt/s2/fmha_cutlass_bwd_sm120.o /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/fmha_cutlass_fwd_sm120.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/sm120/prefill/sparse/bwd.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/sm120/prefill/sparse/fwd.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/smxx/get_mla_metadata.o /home/shashankm/fmla_floor_870f366/work/build/temp.linux-x86_64-cpython-312/csrc/smxx/mla_combine.o -L/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda-13.0/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /home/shashankm/fmla_floor_870f366/counter_opt/qopt1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+BUILT /home/shashankm/fmla_floor_870f366/counter_opt/qopt1 38760cfd61a17b2a5d58e070a1ed7dc608024034213fe47edd949d70da0d9113
+2027-01-02T06:01:09 80142 63040 356 3709

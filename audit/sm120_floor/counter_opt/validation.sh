@@ -27,6 +27,7 @@ guarded() {
 for phase in "$@"; do
     case "$phase" in
         events) guarded events env PYTHONPYCACHEPREFIX="$PYTHONPATH/events-cache" "$PY" -u "$U/model_events.py" ;;
+        defaults) guarded defaults "$PY" -u tests/sm120_tier_defaults.py ;;
         shared) guarded shared "$PY" -u "$U/check_paths.py" --shared ;;
         uniform_repeat)
             guarded uniform_repeat "$PY" -u "$R/uniform_forward.py"

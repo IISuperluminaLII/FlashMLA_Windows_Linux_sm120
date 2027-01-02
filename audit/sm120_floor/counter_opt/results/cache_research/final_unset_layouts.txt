@@ -1,0 +1,17 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:57:44 57359 60633 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) {}
+/home/shashankm/fmla_floor_870f366/counter_opt/final/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 9b14e4e027021e358216e3aa216e1a5c7a0771d9c883c066bdbc75bb80301251
+/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/cache_research/layouts.py:49: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return float((a.double()-b.double()).norm()/b.double().norm().clamp_min(1.e-15))
+MATCH l_strided_192 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019401256645669672, 5.310991962155106e-08, 0.0025006018190140717, 0.002492772761053544, 0.002267678233804977]
+MATCH l_misaligned_192 align mod16 [2, 2, 2] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.001938567296260365, 5.283717247814159e-08, 0.0025271420674060794, 0.002511819925777119, 0.0022687636974610026]
+MATCH l_strided_128 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019333400585293493, 5.6172726074806226e-08, 0.002552366573535349, 0.002534199355106408, 0.002286828212597414]
+MATCH l_qkvpacked_128 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.001934084292117289, 5.5300958305590985e-08, 0.002567995951646745, 0.002540157699466425, 0.0023097755264492505]
+MATCH l_kvpacked_192 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019372153519127207, 5.3751864685789664e-08, 0.0025727467856850967, 0.0025643500713648255, 0.002286336263509022]
+PASS layouts 5
+2027-01-02T06:57:49 56446 61237 1159 1164
+2027-01-02T06:57:50 56436 61962 11 1164

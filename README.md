@@ -181,6 +181,28 @@ This kernel implements the standard dense Multi-Head Attention (MHA) forward and
 
 The usage is similar to the `flash_attn` package. See `tests/test_fmha_sm100.py` for a complete example.
 
+#### SM120 dense training tiers
+
+On SM120, BF16 dense attention defaults to **forward 11 and backward 9** for 128/128 and 192/128 head dimensions. These are the optimized tiers used by Vapor. Backward tier 9 reduces FP32 contributions from multiple thread blocks, so the last BF16 bits of dQ can vary between runs.
+
+For repeatable dQ, select the two-kernel backward at tier 0. To reproduce the legacy equal-head configuration, set both tiers to 0. In WSL, use
+
+```bash
+export FLASH_MLA_SM120_FWD_MMA_CFG=0
+export FLASH_MLA_SM120_BWD_MMA_CFG=0
+```
+
+In PowerShell, use
+
+```powershell
+$env:FLASH_MLA_SM120_FWD_MMA_CFG = "0"
+$env:FLASH_MLA_SM120_BWD_MMA_CFG = "0"
+```
+
+Each direction reads its setting once. Restart the process to change tiers, and check whether your launcher supplies explicit settings. Leave the separate `FLASH_MLA_SM120_FWD_MMA` and `FLASH_MLA_SM120_BWD_MMA` switches enabled. Unset both tier variables to restore 11/9.
+
+Grouped-query forward uses tier 11 to address physical KV heads. Dense backward requires equal head counts. Tensors above the 32-bit element indexing limit require the TMA paths. See the [SM120 measurements and dispatch checks](audit/sm120_floor/counter_opt/cache_research/README.md).
+
 ## Windows Compilation
 
 This repository includes Windows support with MSVC for NVIDIA Blackwell GPUs (SM100a/SM120).

@@ -1,0 +1,37 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:57:51 56461 61786 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2027-01-02T06:57:56 57080 60072 576 850
+2027-01-02T06:58:00 57064 59185 884 1225
+2027-01-02T06:58:05 57020 58617 987 1226
+2027-01-02T06:58:09 54563 60921 992 1226
+2027-01-02T06:58:14 56226 61858 745 1226
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+2027-01-02T06:58:19 55319 61104 1054 1278
+2027-01-02T06:58:23 54547 61301 1071 1278
+2027-01-02T06:58:28 54432 61509 1055 1278
+2027-01-02T06:58:32 56537 61917 764 1278
+2027-01-02T06:58:37 56171 61367 780 1278
+2027-01-02T06:58:41 55932 60797 964 1278
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+[OK] unset: 44 cases; library sha256 9b14e4e027021e35; internal workspace True; written final_unset_fixture.json
+2027-01-02T06:58:44 56489 61394 11 1278

@@ -1,0 +1,14 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:59:11 55420 60817 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) {'FLASH_MLA_SM120_FWD_MMA_CFG': '0', 'FLASH_MLA_SM120_BWD_MMA_CFG': '0'}
+/home/shashankm/fmla_floor_870f366/counter_opt/final/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 9b14e4e027021e358216e3aa216e1a5c7a0771d9c883c066bdbc75bb80301251
+MATCH l_strided_192 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.00191492148235326, 5.3306160879836534e-08, 0.0024994220761790638, 0.0024927898773141276, 0.002267659767750272]
+MATCH l_misaligned_192 align mod16 [2, 2, 2] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019133977462142105, 5.348570681766001e-08, 0.0025263606748271695, 0.0025109367795282662, 0.002268759460611706]
+MATCH l_strided_128 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019100228821112243, 4.7134206393059654e-08, 0.002551667518732961, 0.0025329917903875654, 0.0022868111979205906]
+MATCH l_qkvpacked_128 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019096081381297144, 4.686842612831906e-08, 0.0025661473302570977, 0.002539179104930955, 0.0023098190169199254]
+MATCH l_kvpacked_192 align mod16 [0, 0, 0] vs contiguous dQ 0.0 vs FP64 O LSE dQ dK dV [0.0019121256730445188, 5.375018141624167e-08, 0.0025723758709337093, 0.002566930752342594, 0.002286284833197692]
+PASS layouts 5
+2027-01-02T06:59:16 54714 59300 1158 1163
+2027-01-02T06:59:17 54601 60317 10 1163

@@ -1,0 +1,60 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:07:35 68067 45740 8 31
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) f 4371 17
+/home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 0a6a6f18fdc07fdbcf5d53fe8d1348ded485c4f3677f19553e428f34bb68003b
+/home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 49cdf8473ea603895a41e6a7042bb93b4ebfc51c98acc0415d33419651d43bc7
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) L2 bytes 134217728
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/cache_research/pair.py", line 19, in <module>
+    exec(compile(src, str(p/"bench.py"), "exec"), {"__name__":"__main__"})
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/bench.py", line 149, in <module>
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/bench.py", line 92, in trial
+    graphs={key:capture(key) for key in order}
+                ^^^^^^^^^^^^
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/bench.py", line 74, in capture
+    for _ in range(4): run()
+                       ^^^^^
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/bench.py", line 60, in fwd
+    return fi.flash_attn_varlen_func(q,k,v,cq,ck,sq,sk,causal=name!='noncausal')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/fmla_floor_870f366/counter_opt/qopt2/flash_mla/flash_mla_interface.py", line 676, in flash_attn_varlen_func
+    return _varlen_fwd_op(
+           ^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 863, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_ops.py", line 875, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_library/autograd.py", line 121, in autograd_impl
+    result = Generated.apply(*args, Metadata(keyset, keyword_only_args))  # type: ignore[attr-defined]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/function.py", line 625, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_library/autograd.py", line 51, in forward
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_ops.py", line 882, in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 441, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_compile.py", line 47, in inner
+    import torch._dynamo
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import (
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_dynamo/aot_compile.py", line 17, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 28, in <module>
+    import cProfile
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/cProfile.py", line 12, in <module>
+    import profile as _pyprofile
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/cache_research/profile.py", line 20, in <module>
+    path, = (Path(os.environ["P"])/stage/"flash_mla").glob("cuda_sm120.*so")
+    ^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+2027-01-02T06:07:38 69500 44776 12 427

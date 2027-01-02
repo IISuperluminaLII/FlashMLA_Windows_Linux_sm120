@@ -1,0 +1,6 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T07:05:32 45662 61890 8 31
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[OK] mmaoff: 4 cases; library sha256 e977e7bde6ba7a7c; internal workspace True; written checked_mmaoff.json
+2027-01-02T07:05:37 45329 62106 10 704

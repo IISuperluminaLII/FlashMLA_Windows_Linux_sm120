@@ -2468,11 +2468,11 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
                 make_int4(int(k.stride(0)), int(k.stride(1)), int(v.stride(0)), int(v.stride(1))), pitch_tiles);
         } else {
         auto kern = fmha_bwd_mma_dkdv_kernel<DQK, DVO, kCausal, kCfg>;
-        cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+        C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem));
         kern<<<grid, dim3(BwCta<kCfg>::kThreads), smem, stream.stream()>>>(qp, kp, vp, op, dop, lp, dp, cq, ck,
             reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, max_sq, max_skv, dq_acc, tmap);
         }
-        if constexpr (kCfg >= 1) C10_CUDA_CHECK(cudaGetLastError());
+        C10_CUDA_CHECK(cudaGetLastError());
         tmark(3);
         if constexpr (kCfg == 94 || kCfg == 93) {   // timing diag: sync, read the per-phase cycle sums, print, reset
             C10_CUDA_CHECK(cudaStreamSynchronize(stream.stream()));
@@ -2536,9 +2536,10 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         if (n_qt > 0) grid = dim3(static_cast<unsigned>(n_qt) * num_heads, 1, 1);
         size_t smem = (BMB * DQK + BMB * DVO + 2 * BNB * DQK + 2 * BNB * DVO) * sizeof(__nv_bfloat16) + (2 * BMB) * sizeof(float);
         auto kern = fmha_bwd_mma_dq_kernel<DQK, DVO, kCausal>;
-        cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+        C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem));
         kern<<<grid, dim3(BW_THREADS), smem, stream.stream()>>>(qp, kp, vp, op, dop, lp, dp, cq, ck,
             reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), num_heads, scale, max_sq, max_skv, qmap);
+        C10_CUDA_CHECK(cudaGetLastError());
     }
 }
 

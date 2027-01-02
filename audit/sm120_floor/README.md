@@ -1,5 +1,7 @@
 # SM120 dense attention on the RTX PRO 6000 Blackwell
 
+**Follow-up** — [11/9 defaults, dQ repeatability, packed inputs and L2 experiments](counter_opt/cache_research/README.md) covers the later WSL checks, including the two SM120 boundary fixes since S2.
+
 **Current working tree, 2 January 2027.** The [S2 counter-guided results](counter_opt/README.md) supersede the V14 timing and resource figures below. On the same WSL card the two updated SM120 headers recovered the 128-head forward loss. S2 saved 4.07–4.18% there and 20.26–21.52% on mixed-document forward plus backward compared with the installed control. The compiled MLA layer saved 8.37%. Full-model speed remains unresolved. The live installation remains unchanged.
 
 ## Earlier V14 results

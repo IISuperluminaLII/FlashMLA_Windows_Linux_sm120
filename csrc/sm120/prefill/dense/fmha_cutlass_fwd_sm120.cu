@@ -113,14 +113,28 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
         return v < 0 ? 0 : (v > 12 ? 12 : v);
       }();
 
-      const bool tma_ok = o.is_contiguous() && lse.stride(0) == 1 &&
-                          !(reinterpret_cast<uintptr_t>(o.data_ptr()) & 15);
-      const bool strided = tma_ok && kUseMmaFwd && (mma_128 || mma_192) && (kFwdCfg >= 10 || !mma_mha);
+      const bool use_mma = kUseMmaFwd && (mma_128 || mma_192);
+      const bool strided = use_mma && (kFwdCfg >= 10 || !mma_mha);
       flash::detail::check_dense_index_range(q, k, strided);
       flash::detail::normalize_dense_input(q, strided);
       flash::detail::normalize_dense_input(k, strided);
       flash::detail::normalize_dense_input(v, strided);
-      if (kUseMmaFwd && (mma_mha || tma_ok) && (mma_128 || mma_192)) {
+      if (use_mma) {
+        // All MMA tiers write packed O and sequence-contiguous LSE. The
+        // public wrapper supplies these layouts. Stage only custom views.
+        TORCH_CHECK(o.device() == q.device() && o.dim() == 3 && o.size(0) == q.size(0) &&
+                    o.size(1) == q.size(1) && o.size(2) == head_dim_vo &&
+                    lse.device() == q.device() && lse.scalar_type() == at::kFloat && lse.dim() == 2 &&
+                    lse.size(0) == q.size(0) && lse.size(1) == q.size(1), "invalid SM120 O/LSE buffers");
+        at::Tensor out_view, lse_view;
+        if (!o.is_contiguous() || (reinterpret_cast<uintptr_t>(o.data_ptr()) & 15)) {
+          out_view = o;
+          o = at::empty(o.sizes(), o.options());
+        }
+        if (lse.stride(0) != 1 || lse.stride(1) != q.size(0)) {
+          lse_view = lse;
+          lse = at::empty({q.size(1), q.size(0)}, lse.options()).transpose(0, 1);
+        }
         const auto stream = c10::cuda::getCurrentCUDAStream();
         const bool causal = (mask_mode == MaskMode::kCausal);
         // Diagnostic rungs (softmax skipped, WRONG numerics): a separate env so the CFG ladder
@@ -173,7 +187,7 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
             flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 96>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv);
             return;
           }
-          switch ((!tma_ok && kFwdCfg >= 9) ? 8 : kFwdCfg) {
+          switch (kFwdCfg) {
             case 1: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 1>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
             case 2: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 2>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
             case 3: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 3>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
@@ -196,6 +210,8 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
           if (causal) run(std::integral_constant<int, 128>{}, std::true_type{});
           else        run(std::integral_constant<int, 128>{}, std::false_type{});
         }
+        if (out_view.defined()) out_view.copy_(o);
+        if (lse_view.defined()) lse_view.copy_(lse);
         return;
       }
     }

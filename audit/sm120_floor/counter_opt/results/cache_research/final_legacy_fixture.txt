@@ -1,0 +1,38 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:59:18 54380 60338 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2027-01-02T06:59:22 54266 59575 618 851
+2027-01-02T06:59:27 54078 61348 998 1223
+2027-01-02T06:59:32 55048 60033 1120 1223
+2027-01-02T06:59:36 55554 58926 1051 1223
+2027-01-02T06:59:41 53985 58547 875 1223
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+2027-01-02T06:59:45 53423 61136 798 1261
+2027-01-02T06:59:50 54029 61439 1053 1261
+2027-01-02T06:59:55 55057 61585 1040 1261
+2027-01-02T06:59:59 55803 61792 852 1261
+2027-01-02T07:00:04 54499 61692 1096 1261
+2027-01-02T07:00:09 61804 61856 787 1261
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+[OK] legacy: 44 cases; library sha256 9b14e4e027021e35; internal workspace True; written final_legacy_fixture.json
+2027-01-02T07:00:13 63589 62509 11 1261
+2027-01-02T07:00:14 63855 62526 11 1261

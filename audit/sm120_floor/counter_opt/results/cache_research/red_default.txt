@@ -1,0 +1,24 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:40:43 60856 62544 8 36
+CHECK None None
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+USDT:2027-01-02 06:40:47 1432:1432 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 06:40:47 1432:1432 SyncActivityProfilerHandler.cpp:59] profiler_stop
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_tier_defaults.py", line 58, in <module>
+    run_case(*map(int, sys.argv[1:]))
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_tier_defaults.py", line 45, in run_case
+    assert any(k.startswith(f"{name}<{width}, 128, true, {tier}>") or
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('fmha_fwd_mma_kernel', 0)
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /home/shashankm/fmla_tony_18321a7/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+128 kernels ['fmha_varlen_tile_map_kernel<0>', 'fmha_fwd_mma_tma_kernel<128, 128, true, 11, false, false, false, 0>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_delta_kernel<true>', 'fmha_bwd_mma_dq_zero_kernel<128, 64, true>', 'fmha_varlen_tile_map_kernel<0>', 'fmha_bwd_mma_dkdv_tma_kernel<128, 128, true, 9, true, false, false>', 'fmha_bwd_mma_dq_unscramble_kernel<128, 64, true, true>']
+
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_tier_defaults.py", line 70, in <module>
+    process.check_returncode()
+  File "/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/home/shashankm/miniconda3/envs/150BLLM/bin/python', '-u', '/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/tests/sm120_tier_defaults.py', '0', '0']' returned non-zero exit status 1.
+2027-01-02T06:40:48 59043 62293 18 566

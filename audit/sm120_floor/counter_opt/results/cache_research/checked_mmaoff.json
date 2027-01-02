@@ -1,0 +1,172 @@
+{
+ "cases": {
+  "d_b1_q1_k1": {
+   "e0": {
+    "lse": "b0879cb6aafd3676792d1fb100204cd6bf8f4449ba602bd648f56081cc66bfe4",
+    "out": "1c72f5fcb05ff47d049b6c90756efc012e3ab7cf8a31460d05364065d533e692"
+   },
+   "e1": {
+    "lse": "b0879cb6aafd3676792d1fb100204cd6bf8f4449ba602bd648f56081cc66bfe4",
+    "out": "1c72f5fcb05ff47d049b6c90756efc012e3ab7cf8a31460d05364065d533e692"
+   },
+   "g": {
+    "lse": "b0879cb6aafd3676792d1fb100204cd6bf8f4449ba602bd648f56081cc66bfe4",
+    "out": "58c7699a8ecaf00307373aee96f4aebf222968b4c133d7c47017ef143ce94a2c"
+   },
+   "nonfinite": {
+    "lse": 0,
+    "out": 0
+   },
+   "peak_mib_over_inputs": 0.0,
+   "warnings": []
+  },
+  "d_b1_q1_k2": {
+   "e0": {
+    "lse": "df66f479f067f19e997704f40c577dbe640feef702cf230907448b396227dd6c",
+    "out": "6a639d822e0d2535ee632fc9632c6c3a4040c25532801b704873a5ab1ffbee3c"
+   },
+   "e1": {
+    "lse": "df66f479f067f19e997704f40c577dbe640feef702cf230907448b396227dd6c",
+    "out": "6a639d822e0d2535ee632fc9632c6c3a4040c25532801b704873a5ab1ffbee3c"
+   },
+   "g": {
+    "lse": "df66f479f067f19e997704f40c577dbe640feef702cf230907448b396227dd6c",
+    "out": "a3aeb6173e02cb2a30c301aed8db3d819385f23f627037f54315ff04fd5d3011"
+   },
+   "nonfinite": {
+    "lse": 0,
+    "out": 0
+   },
+   "peak_mib_over_inputs": 0.0,
+   "warnings": []
+  },
+  "e_b1_s1": {
+   "e0": {
+    "grad0": "5cdc9b8dfee10c41c9345d327d31d5302bf3c9244636fe00f3a41ed38a26a652",
+    "grad1": "49a58e8736995d6c06414fc1c148ff1431b4ca308307d9ace9725460e3a0d40a",
+    "grad2": "983c279e38d86050c3da7ce01da1681c3434c3e4a043a756a12baa3c5a469385",
+    "lse": "e7bec61bf9d72ac2680d68d16f81e9d6faa8c55c16c823318950003e0377790c",
+    "out": "335a35d84badc2830a2b652c13e65334ae70c02376bc87b7b3b2419e68c6928f"
+   },
+   "e1": {
+    "grad0": "5cdc9b8dfee10c41c9345d327d31d5302bf3c9244636fe00f3a41ed38a26a652",
+    "grad1": "49a58e8736995d6c06414fc1c148ff1431b4ca308307d9ace9725460e3a0d40a",
+    "grad2": "983c279e38d86050c3da7ce01da1681c3434c3e4a043a756a12baa3c5a469385",
+    "lse": "e7bec61bf9d72ac2680d68d16f81e9d6faa8c55c16c823318950003e0377790c",
+    "out": "335a35d84badc2830a2b652c13e65334ae70c02376bc87b7b3b2419e68c6928f"
+   },
+   "g": {
+    "grad0": "d4bc6906360da5c55d56c8c449282677320d10be9d4cbde6741910e5154d0381",
+    "grad1": "c6e3c7d62c5bf4b0c86b0b43db75532a92b5141b079630ab2770ed85fba7f56f",
+    "grad2": "983c279e38d86050c3da7ce01da1681c3434c3e4a043a756a12baa3c5a469385",
+    "lse": "e7bec61bf9d72ac2680d68d16f81e9d6faa8c55c16c823318950003e0377790c",
+    "out": "563ba7e52ecdf1e9090758a1f872e3395351c2064438e109dcf6bf815738c06a"
+   },
+   "nonfinite": {
+    "grad0": 0,
+    "grad1": 0,
+    "grad2": 0,
+    "lse": 0,
+    "out": 0
+   },
+   "peak_mib_over_inputs": 0.0,
+   "warnings": []
+  },
+  "x_midzero": {
+   "e0": {
+    "grad0": "0347d8e373f4f9b6213cb302e9e809f13f1badf04781e1c8375ccaf550b997e1",
+    "grad1": "128b1519b97495d83e513d787d10e2e61eb5e59f75d6f0fe3f31df7c0708638b",
+    "grad2": "0e6b95d6f7eb118ac7ecc060a9ff865a707a9d6743c424b0e4948723544921ad",
+    "lse": "e371a686581a280818994e3407260c62b4466330321bae00f323564facc44354",
+    "out": "5f7bd2a0d75f44bb9f81c737fa05342a16255bf960c2a9db08eb4dc6deac3be4"
+   },
+   "e1": {
+    "grad0": "828dc8badd6fa15027aa45bf853e323c2f00b71036574ffac11866dff73c46c3",
+    "grad1": "14dce32a259efa25103c25188b04bf6c5beeb42da4db2fc5f297530bf01a7500",
+    "grad2": "0e6b95d6f7eb118ac7ecc060a9ff865a707a9d6743c424b0e4948723544921ad",
+    "lse": "e371a686581a280818994e3407260c62b4466330321bae00f323564facc44354",
+    "out": "b83e57c58e6cf7dea2e86613433f6405017950abbf0a3883db297ac0a98f4c4c"
+   },
+   "g": {
+    "grad0": "8a507b0625a8c9b6f1a05bd14b7106e737254660c6da14969133801872cd1f40",
+    "grad1": "b0265c23979c6d9dacf5a4abc99c108fca5b64efcccae3cca7aa6e554fd5324d",
+    "grad2": "0e6b95d6f7eb118ac7ecc060a9ff865a707a9d6743c424b0e4948723544921ad",
+    "lse": "e371a686581a280818994e3407260c62b4466330321bae00f323564facc44354",
+    "out": "75a9059205d2bbe01343cfa3342a068e3172ed67da41fe7c60d31f0df145e30e"
+   },
+   "nonfinite": {
+    "grad0": 0,
+    "grad1": 0,
+    "grad2": 0,
+    "lse": 0,
+    "out": 0
+   },
+   "peak_mib_over_inputs": 12.8,
+   "warnings": []
+  }
+ },
+ "ident": {
+  "card": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "env": {
+   "FLASH_MLA_SM120_BWD_MMA": "0",
+   "FLASH_MLA_SM120_FWD_MMA": "0"
+  },
+  "fp8_mma": true,
+  "interface_sha256": "db1eb57901e2fac30765078402972f66d2f7e3d99462229b78e3093ecbc3ceee",
+  "internal_workspace": true,
+  "label": "mmaoff",
+  "library": "~/fmla_floor_870f366/counter_opt/checked/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so",
+  "library_sha256": "e977e7bde6ba7a7cf9a73941937ccba23a3f2168c99972edd555df0b73cd026d",
+  "native_stats": true,
+  "package": "~/fmla_floor_870f366/counter_opt/checked/flash_mla",
+  "torch": "2.13.0+cu130",
+  "variant": "sm120"
+ },
+ "meta": {
+  "d_b1_q1_k1": {
+   "K": null,
+   "bwd": false,
+   "causal": true,
+   "dqk": 192,
+   "dv": 128,
+   "group": "D",
+   "h": 8,
+   "runs": 1,
+   "tokens_q": 1
+  },
+  "d_b1_q1_k2": {
+   "K": null,
+   "bwd": false,
+   "causal": true,
+   "dqk": 192,
+   "dv": 128,
+   "group": "D",
+   "h": 8,
+   "runs": 1,
+   "tokens_q": 1
+  },
+  "e_b1_s1": {
+   "K": null,
+   "bwd": true,
+   "causal": true,
+   "dqk": 192,
+   "dv": 128,
+   "group": "E",
+   "h": 8,
+   "runs": 1,
+   "tokens_q": 1
+  },
+  "x_midzero": {
+   "K": null,
+   "bwd": true,
+   "causal": true,
+   "dqk": 192,
+   "dv": 128,
+   "group": "X",
+   "h": 8,
+   "runs": 6,
+   "tokens_q": 450
+  }
+ },
+ "timing": false
+}

@@ -50,6 +50,8 @@ hardware)
 esac
 case "${3:-all}" in
 checks|all)
+    run_test limits "$PY" -u tests/sm120_dense_limits.py
+    run_test limits_legacy env FLASH_MLA_SM120_FWD_MMA_CFG=0 FLASH_MLA_SM120_BWD_MMA_CFG=0 "$PY" -u tests/sm120_dense_limits.py
     run_test suite "$PY" -u tests/sm120_dense_regressions.py
     run_test green_views "$PY" -u tests/sm120_dense_regressions.py views
     run_test empty "$PY" -u "$R/empty.py"

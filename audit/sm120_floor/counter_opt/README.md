@@ -1,5 +1,7 @@
 # Counter-guided SM120 dense training on the RTX PRO 6000
 
+The [follow-up measurements](cache_research/README.md) cover 11/9 dispatch, the installed control's fixed-length failure, dQ repeatability and the cache experiments. The S2 hashes below identify the original run before the later SM120 launch and buffer fixes.
+
 **2 January 2027 • Ubuntu WSL • BF16.** The S2 kernels in this checkout recovered the uniform 128-head forward loss and cut mixed-document training time again. The measurements support these changes on this machine. They do not prove a hardware minimum or performance parity with another architecture.
 
 ## What changed
@@ -156,7 +158,7 @@ To build the current checkout in an isolated WSL directory and repeat the standa
 bash audit/sm120_floor/replay.sh checks offsets bench rotate wide model author sanitizers hazards other
 ```
 
-The following commands recompute the recorded evidence without running a GPU workload. The source check expects the original checkout line endings.
+The following commands recompute the recorded evidence without running a GPU workload. The S2 source check uses the retained 18321a7 snapshot with the original line endings.
 
 ```bash
 source env_sm120.sh
@@ -169,7 +171,7 @@ T="$U/results"
 "$PY" "$U/counters.py" "$T/step" s2 step
 "$PY" "$R/uniform_summary.py" "$T/s2_uniform_guard.txt"
 "$PY" "$U/short_control.py" "$T/s2_short_guard.txt"
-"$PY" "$U/verify_results.py"
+"$PY" "$U/verify_results.py" --source "$HOME/fmla_tony_18321a7"
 ```
 
 The extra profiling scripts require the retained private V14 and S2 builds under `$HOME/fmla_floor_870f366`. For fresh measurements use a new results directory so the original data is preserved.

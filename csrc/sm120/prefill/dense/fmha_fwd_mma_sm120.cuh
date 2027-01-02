@@ -112,20 +112,28 @@ inline at::Tensor make_varlen_tile_map(const c10::cuda::CUDAStream& stream, cons
                                        int64_t total_tokens, int max_len, int tile, bool reverse, int num_heads,
                                        int& n_tiles, int skip = 0) {
     n_tiles = 0;
-    if (!varlen_grid_enabled() || batch <= 0 || total_tokens <= 0) return at::Tensor();
+    if (batch <= 0 || total_tokens <= 0) return at::Tensor();
+    const bool need_map = batch > 65535;  // A rectangular launch uses grid.z for batch.
+    if (!varlen_grid_enabled()) {
+        TORCH_CHECK(!need_map, "SM120 requires compact grids for more than 65535 sequences");
+        return at::Tensor();
+    }
     const int64_t n_uniform = static_cast<int64_t>(batch) * ((static_cast<int64_t>(max_len) + tile - 1) / tile);
     // Removing at least one leading tile absorbs each sequence's padding.
     // Keep one sentinel block when all rows are direct writes.
     const int64_t n_total = skip > 0 ? std::max<int64_t>(1, total_tokens / tile) :
         (total_tokens + static_cast<int64_t>(batch) * (tile - 1)) / tile;
-    if (n_total >= n_uniform || n_total <= 0 || n_total * num_heads > 0x7fffffffLL) return at::Tensor();   // 1-D grid = tiles * heads
-    at::Tensor map = at::empty({n_total, 2}, cu.options().dtype(at::kInt));
+    if (!need_map && n_total >= n_uniform) return at::Tensor();
+    // A nonempty tile accounts for at least one token, even for singleton documents.
+    const int64_t capacity = std::min(n_total, total_tokens);
+    TORCH_CHECK(capacity * num_heads <= 0x7fffffffLL, "SM120 compact grid exceeds the index range");
+    at::Tensor map = at::empty({capacity, 2}, cu.options().dtype(at::kInt));
     const int tpb = batch >= 1024 ? 1024 : ((batch + 31) / 32) * 32;
     fmha_varlen_tile_map_kernel<0><<<1, tpb, 0, stream.stream()>>>(
-        cu.data_ptr<int>(), batch, tile, reinterpret_cast<int2*>(map.data_ptr()), static_cast<int>(n_total),
+        cu.data_ptr<int>(), batch, tile, reinterpret_cast<int2*>(map.data_ptr()), static_cast<int>(capacity),
         reverse ? 1 : 0, skip);
     C10_CUDA_CHECK(cudaGetLastError());
-    n_tiles = static_cast<int>(n_total);
+    n_tiles = static_cast<int>(capacity);
     return map;
 }
 
@@ -1705,6 +1713,7 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
             reinterpret_cast<__nv_bfloat16*>(o.data_ptr()), lse.data_ptr<float>(),
             num_heads, scale, static_cast<int>(lse.stride(1)), tile_map, num_heads / kv_heads,
             static_cast<int>(q.stride(0)), static_cast<int>(q.stride(1)));
+        C10_CUDA_CHECK(cudaGetLastError());
         if constexpr (kCfg == 95) {   // timing diag: sync, read the per-phase cycle sums, print, reset
             C10_CUDA_CHECK(cudaStreamSynchronize(stream.stream()));
             unsigned long long c[16] = {};
@@ -1722,7 +1731,7 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
         }
     } else {   // (else-branch so the generic kernel is not instantiated for the TMA rung)
     auto kern = fmha_fwd_mma_kernel<DQK, DVO, kCausal, kCfg>;
-    cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+    C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem));
     const int lse_head_stride = static_cast<int>(lse.stride(1));
     kern<<<grid, dim3(kThreads), smem, stream.stream()>>>(
         reinterpret_cast<const __nv_bfloat16*>(q.data_ptr()),
@@ -1731,6 +1740,7 @@ void launch_fmha_fwd_mma(const c10::cuda::CUDAStream& stream,
         cu_q.data_ptr<int>(), cu_kv.data_ptr<int>(),
         reinterpret_cast<__nv_bfloat16*>(o.data_ptr()), lse.data_ptr<float>(),
         num_heads, scale, max_sq, max_skv, lse_head_stride, tile_map);
+    C10_CUDA_CHECK(cudaGetLastError());
     }
 }
 

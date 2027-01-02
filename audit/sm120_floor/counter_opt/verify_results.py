@@ -1,4 +1,5 @@
 """Validate S2's recorded counter-optimization runs, independent of PyTorch and CUDA."""
+import argparse
 import ast
 import hashlib
 import json
@@ -7,6 +8,9 @@ import re
 from statistics import median
 
 root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source", type=Path, default=root.parents[2], help="Checkout for the historical S2 source hashes")
+source = parser.parse_args().source
 results = root / "results"
 case = results / "s2"
 uuid = "8458a740-0aea-740f-c13c-18b24003ad3b"
@@ -50,7 +54,7 @@ assert old.keys() == new.keys()
 changed = [p for p in old if old[p] != new[p]]
 assert sorted(changed) == [f"csrc/sm120/prefill/dense/fmha_{k}_mma_sm120.cuh" for k in ("bwd", "fwd")]
 for p, digest in new.items():
-    assert hashlib.sha256((root.parents[2] / p).read_bytes()).hexdigest() == digest, p
+    assert hashlib.sha256((source / p).read_bytes()).hexdigest() == digest, p
 print("Source hashes verified", len(new), "changed", *changed)
 bins = manifest(case / "binaries.txt")
 prior = manifest(root.parent / "results/v14/binaries.txt")

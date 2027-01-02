@@ -1,0 +1,37 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T06:46:18 65002 63304 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2027-01-02T06:46:23 64899 62248 572 850
+2027-01-02T06:46:27 64143 61959 902 1223
+2027-01-02T06:46:32 63689 61430 1012 1223
+2027-01-02T06:46:36 63461 61678 876 1224
+2027-01-02T06:46:41 63578 61386 958 1224
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+2027-01-02T06:46:45 63441 61605 864 1261
+2027-01-02T06:46:50 63667 61354 882 1261
+2027-01-02T06:46:55 63671 61369 1043 1261
+2027-01-02T06:46:59 63564 61634 916 1261
+2027-01-02T06:47:04 63034 61842 771 1261
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+No kernel instantiated for head_dim_qk=64 head_dim_vo=64
+[OK] unset: 44 cases; library sha256 d990f1034c3bc129; internal workspace True; written unset_fixture.json
+2027-01-02T06:47:08 62453 61959 748 1261
+2027-01-02T06:47:09 63266 62722 12 1261
