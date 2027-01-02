@@ -1,0 +1,8 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[INFO] NVIDIA RTX PRO 6000 Blackwell Workstation Edition fwd_cfg=11 bwd_cfg=9
+  7b_lowvram   BWD ONLY: OURS    0.766 ms | SDPA    1.667 ms | ours is  2.18x   (fwd only: OURS   0.237 ms | SDPA   0.142 ms)
+  7b_lowvram   b=4 S=1024 H=22 192/128: OURS    1.003 ms | SDPA    1.808 ms | ours is  1.80x | out cos 0.999999
+  numbat2.2b   BWD ONLY: OURS    4.003 ms | SDPA   18.684 ms | ours is  4.67x   (fwd only: OURS   0.561 ms | SDPA   2.818 ms)
+  numbat2.2b   b=8 S=4096 H=8 192/128: OURS    4.564 ms | SDPA   21.503 ms | ours is  4.71x | out cos 0.999999
+MODEL_SHAPES_DONE

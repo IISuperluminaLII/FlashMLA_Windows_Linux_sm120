@@ -1,0 +1,46 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/counter_opt/s1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+CASE 4 4096 8 mixed
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:59] profiler_stop
+1.568 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [384, 1, 1] 29 128
+128.864 us fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true, 0> [4072, 1, 1] [256, 1, 1] 247 99392
+0.704 us array<char*, 1ul> > [128, 1, 1] [128, 1, 1] 16 0
+2.016 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [384, 1, 1] 29 128
+34.2 us fmha_bwd_mma_dq_zero_kernel<192, 32, true> [4096, 1, 1] [256, 1, 1] 22 0
+43.221 us fmha_bwd_mma_delta_kernel<true> [16384, 1, 1] [256, 1, 1] 38 0
+2.72 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [384, 1, 1] 29 128
+347.369 us fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false> [5072, 1, 1] [256, 1, 1] 244 82464
+52.243 us fmha_dq_store_192 [4096, 1, 1] [256, 1, 1] 40 12288
+CASE 8 4096 8 short
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:59] profiler_stop
+1.504 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [768, 1, 1] 29 128
+198.522 us fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true, 0> [8144, 1, 1] [256, 1, 1] 247 99392
+0.96 us array<char*, 1ul> > [256, 1, 1] [128, 1, 1] 16 0
+1.695 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [768, 1, 1] 29 128
+4.543 us fmha_bwd_mma_dq_zero_kernel<192, 32, true> [8192, 1, 1] [256, 1, 1] 22 0
+59.029 us fmha_bwd_mma_delta_kernel<true> [32768, 1, 1] [256, 1, 1] 38 0
+1.728 us fmha_varlen_tile_map_kernel<0> [1, 1, 1] [768, 1, 1] 29 128
+400.851 us fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false> [10144, 1, 1] [256, 1, 1] 244 82464
+7.294 us fmha_dq_store_192 [8192, 1, 1] [256, 1, 1] 40 12288
+CASE 8 4096 8 uniform
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 05:04:43 2169:2169 SyncActivityProfilerHandler.cpp:59] profiler_stop
+973.099 us fmha_fwd_mma_tma_kernel<192, 128, true, 11, true, false, false, 0> [8, 32, 8] [256, 1, 1] 253 99392
+0.992 us array<char*, 1ul> > [256, 1, 1] [128, 1, 1] 16 0
+90.654 us Memset  None None None None
+101.277 us fmha_bwd_mma_delta_kernel<true> [32768, 1, 1] [256, 1, 1] 38 0
+2961.246 us fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, false, true> [8, 64, 8] [256, 1, 1] 236 82464
+176.284 us fmha_dq_store_192 [128, 8, 8] [256, 1, 1] 40 12288
+CASE 4 1024 22 uniform
+USDT:2027-01-02 05:04:44 2169:2169 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2027-01-02 05:04:44 2169:2169 SyncActivityProfilerHandler.cpp:59] profiler_stop
+112.235 us fmha_fwd_mma_tma_kernel<192, 128, true, 11, true, false, false, 0> [22, 8, 4] [256, 1, 1] 253 99392
+0.704 us array<char*, 1ul> > [88, 1, 1] [128, 1, 1] 16 0
+15.718 us Memset  None None None None
+25.417 us fmha_bwd_mma_delta_kernel<true> [11264, 1, 1] [256, 1, 1] 38 0
+307.828 us fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, false, true> [11, 16, 8] [256, 1, 1] 236 82464
+35.31 us fmha_dq_store_192 [32, 22, 4] [256, 1, 1] 40 12288
+DONE

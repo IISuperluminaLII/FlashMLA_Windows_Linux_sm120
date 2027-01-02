@@ -1,0 +1,6 @@
+Testing /home/shashankm/fmla_floor_870f366/counter_opt/s2 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/results/s2
+2027-01-02T05:09:58-05:00 initcheck WSL_available_MiB=63309 device_used_MiB=0
+========= ERROR SUMMARY: 0 errors
+2027-01-02T05:10:03-05:00 racecheck WSL_available_MiB=63288 device_used_MiB=0
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+Finished hazards

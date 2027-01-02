@@ -1,0 +1,133 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[INFO] variant: sm120 dev: NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+[OK]   ALIGN Dqk=128 Sq=1 Skv=31 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=32 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=33 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=63 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=64 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=65 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=96 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=97 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=128 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=129 causal=True
+[OK]   ALIGN Dqk=128 Sq=2 Skv=63 causal=True
+[OK]   ALIGN Dqk=128 Sq=2 Skv=64 causal=True
+[OK]   ALIGN Dqk=128 Sq=4 Skv=128 causal=True
+[OK]   ALIGN Dqk=128 Sq=16 Skv=200 causal=True
+[OK]   ALIGN Dqk=128 Sq=33 Skv=64 causal=True
+[OK]   ALIGN Dqk=128 Sq=63 Skv=64 causal=True
+[OK]   ALIGN Dqk=128 Sq=65 Skv=128 causal=True
+[OK]   ALIGN Dqk=128 Sq=62 Skv=96 causal=True
+[OK]   ALIGN Dqk=128 Sq=63 Skv=96 causal=True
+[OK]   ALIGN Dqk=128 Sq=64 Skv=96 causal=True
+[OK]   ALIGN Dqk=128 Sq=31 Skv=32 causal=True
+[OK]   ALIGN Dqk=128 Sq=32 Skv=32 causal=True
+[OK]   ALIGN Dqk=128 Sq=64 Skv=64 causal=True
+[OK]   ALIGN Dqk=128 Sq=96 Skv=96 causal=True
+[OK]   ALIGN Dqk=128 Sq=200 Skv=200 causal=True
+[OK]   ALIGN Dqk=128 Sq=1 Skv=512 causal=True
+[OK]   ALIGN Dqk=128 Sq=8 Skv=512 causal=True
+[OK]   ALIGN Dqk=128 Sq=128 Skv=256 causal=True
+[OK]   ALIGN Dqk=128 Sq=64 Skv=64 causal=False
+[OK]   ALIGN Dqk=128 Sq=200 Skv=200 causal=False
+[OK]   ALIGN Dqk=128 Sq=33 Skv=200 causal=False
+[OK]   NUMERIC Dqk=128 normal causal=False
+[OK]   NUMERIC Dqk=128 normal causal=True
+[OK]   NUMERIC Dqk=128 big_qk causal=False
+[OK]   NUMERIC Dqk=128 big_qk causal=True
+[OK]   NUMERIC Dqk=128 onehot causal=False
+[OK]   NUMERIC Dqk=128 onehot causal=True
+[OK]   NUMERIC Dqk=128 equal_keys causal=False
+[OK]   NUMERIC Dqk=128 equal_keys causal=True
+[OK]   NUMERIC Dqk=128 zeros causal=False
+[OK]   NUMERIC Dqk=128 zeros causal=True
+[OK]   NUMERIC Dqk=128 alt_v causal=False
+[OK]   NUMERIC Dqk=128 alt_v causal=True
+[OK]   NUMERIC Dqk=128 big_v causal=False
+[OK]   NUMERIC Dqk=128 big_v causal=True
+[OK]   VARLEN Dqk=128 ragged causal=False
+[OK]   VARLEN Dqk=128 ragged_causal causal=True
+[OK]   VARLEN Dqk=128 zero_len_mid causal=True
+[OK]   VARLEN Dqk=128 mixed_pf_dec causal=True
+[OK]   VARLEN Dqk=128 many_decode causal=True
+[OK]   VARLEN Dqk=128 singletons causal=True
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:408.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[OK]   BWD Dqk=128 S=31 causal=False
+[OK]   BWD Dqk=128 S=31 causal=True
+[OK]   BWD Dqk=128 S=33 causal=False
+[OK]   BWD Dqk=128 S=33 causal=True
+[OK]   BWD Dqk=128 S=65 causal=False
+[OK]   BWD Dqk=128 S=65 causal=True
+[OK]   BWD Dqk=128 S=100 causal=False
+[OK]   BWD Dqk=128 S=100 causal=True
+[OK]   BWD Dqk=128 S=200 causal=False
+[OK]   BWD Dqk=128 S=200 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=31 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=32 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=33 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=63 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=64 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=65 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=96 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=97 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=128 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=129 causal=True
+[OK]   ALIGN Dqk=192 Sq=2 Skv=63 causal=True
+[OK]   ALIGN Dqk=192 Sq=2 Skv=64 causal=True
+[OK]   ALIGN Dqk=192 Sq=4 Skv=128 causal=True
+[OK]   ALIGN Dqk=192 Sq=16 Skv=200 causal=True
+[OK]   ALIGN Dqk=192 Sq=33 Skv=64 causal=True
+[OK]   ALIGN Dqk=192 Sq=63 Skv=64 causal=True
+[OK]   ALIGN Dqk=192 Sq=65 Skv=128 causal=True
+[OK]   ALIGN Dqk=192 Sq=62 Skv=96 causal=True
+[OK]   ALIGN Dqk=192 Sq=63 Skv=96 causal=True
+[OK]   ALIGN Dqk=192 Sq=64 Skv=96 causal=True
+[OK]   ALIGN Dqk=192 Sq=31 Skv=32 causal=True
+[OK]   ALIGN Dqk=192 Sq=32 Skv=32 causal=True
+[OK]   ALIGN Dqk=192 Sq=64 Skv=64 causal=True
+[OK]   ALIGN Dqk=192 Sq=96 Skv=96 causal=True
+[OK]   ALIGN Dqk=192 Sq=200 Skv=200 causal=True
+[OK]   ALIGN Dqk=192 Sq=1 Skv=512 causal=True
+[OK]   ALIGN Dqk=192 Sq=8 Skv=512 causal=True
+[OK]   ALIGN Dqk=192 Sq=128 Skv=256 causal=True
+[OK]   ALIGN Dqk=192 Sq=64 Skv=64 causal=False
+[OK]   ALIGN Dqk=192 Sq=200 Skv=200 causal=False
+[OK]   ALIGN Dqk=192 Sq=33 Skv=200 causal=False
+[OK]   NUMERIC Dqk=192 normal causal=False
+[OK]   NUMERIC Dqk=192 normal causal=True
+[OK]   NUMERIC Dqk=192 big_qk causal=False
+[OK]   NUMERIC Dqk=192 big_qk causal=True
+[OK]   NUMERIC Dqk=192 onehot causal=False
+[OK]   NUMERIC Dqk=192 onehot causal=True
+[OK]   NUMERIC Dqk=192 equal_keys causal=False
+[OK]   NUMERIC Dqk=192 equal_keys causal=True
+[OK]   NUMERIC Dqk=192 zeros causal=False
+[OK]   NUMERIC Dqk=192 zeros causal=True
+[OK]   NUMERIC Dqk=192 alt_v causal=False
+[OK]   NUMERIC Dqk=192 alt_v causal=True
+[OK]   NUMERIC Dqk=192 big_v causal=False
+[OK]   NUMERIC Dqk=192 big_v causal=True
+[OK]   VARLEN Dqk=192 ragged causal=False
+[OK]   VARLEN Dqk=192 ragged_causal causal=True
+[OK]   VARLEN Dqk=192 zero_len_mid causal=True
+[OK]   VARLEN Dqk=192 mixed_pf_dec causal=True
+[OK]   VARLEN Dqk=192 many_decode causal=True
+[OK]   VARLEN Dqk=192 singletons causal=True
+[OK]   BWD Dqk=192 S=31 causal=False
+[OK]   BWD Dqk=192 S=31 causal=True
+[OK]   BWD Dqk=192 S=33 causal=False
+[OK]   BWD Dqk=192 S=33 causal=True
+[OK]   BWD Dqk=192 S=65 causal=False
+[OK]   BWD Dqk=192 S=65 causal=True
+[OK]   BWD Dqk=192 S=100 causal=False
+[OK]   BWD Dqk=192 S=100 causal=True
+[OK]   BWD Dqk=192 S=200 causal=False
+[OK]   BWD Dqk=192 S=200 causal=True
+[OK]   SCALE 0.001
+[OK]   SCALE 1.0
+[OK]   FULLY_MASKED
+[OK]   CROSS_SEQ_ISO
+
+[RESULT] 126 passed, 0 failed

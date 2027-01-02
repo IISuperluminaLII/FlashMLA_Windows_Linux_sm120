@@ -1,0 +1,12 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T05:01:44 54426 63169 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/counter_opt/s1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+2027-01-02T05:01:49 54996 62683 578 579
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:408.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+REPLAY 128 3 3/3
+REPLAY 192 3 3/3
+PASS numerical 23 graph replays 6
+2027-01-02T05:01:53 56186 63192 19 1206

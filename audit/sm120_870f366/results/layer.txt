@@ -1,0 +1,39 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+[NVTX] Deferred NVTX initialized (fullgraph compatible via buffering)
+[NVTX] Operations buffered during compilation, flushed after forward/backward
+flash-attn 2.8.3 is installed but could not be imported and will not be used: /home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZN3c104cuda29c10_cuda_check_implementationEiPKcS2_ib
+DeepEP not available. Install from https://github.com/deepseek-ai/DeepEP
+EXT /home/shashankm/fmla_audit_870f366/v1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB)
+[WARN] FlashMLA opt-in: kernel not production-ready (operator 2026-11-01)
+[OPENMP] Configured: OMP_NUM_THREADS=16, torch.get_num_threads()=16, torch.get_num_interop_threads()=2
+[2026-12-29 23:28:14,686] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+INFO:_numbat_twu:[STRICT CONFIG] training keys consumed by the trainer (not the model): ['cuda_memory_debug', 'cuda_memory_dump_interval', 'device', 'gradient_accumulation_steps', 'lr_decay_type', 'lr_preset', 'memory_efficient_attention', 'use_activation_memory_budget']
+[WARN] strict_config_passthrough: model.mla.num_kv_heads=8 is INERT: MLAAttention computes it but never forwards it to DeepseekV3Attention (MLA shares one latent K/V across all heads); value is inert
+WARNING:_numbat_twu:[STRICT CONFIG] model.mla.num_kv_heads=8 is INERT: MLAAttention computes it but never forwards it to DeepseekV3Attention (MLA shares one latent K/V across all heads); value is inert
+[WARN] strict_config_passthrough: model.mla.use_rope=True is INERT: no consumer (DeepseekV3Attention always applies decoupled RoPE)
+WARNING:_numbat_twu:[STRICT CONFIG] model.mla.use_rope=True is INERT: no consumer (DeepseekV3Attention always applies decoupled RoPE)
+[WARN] strict_config_passthrough: fusions keys with NO consumer in the model path (stored, INERT): ['activation_fusion_backend', 'cuda_graph_capture_attention', 'cuda_graph_capture_experts', 'cuda_graph_capture_moe_router', 'cuda_graph_pool_size_mb', 'cuda_graph_warmup_iterations', 'fp8_buffer_pool_size_mb', 'fused_softmax_in_fp32', 'group_topk_groups_per_token', 'group_topk_num_groups', 'rope_fusion_backend', 'use_async_all_gather', 'use_fp8_buffer_reuse', 'use_fused_a2a', 'use_fused_activations', 'use_fused_expert_ffn', 'use_fused_gelu', 'use_fused_grad_accumulation', 'use_fused_permute', 'use_fused_rope', 'use_fused_softmax', 'use_group_limited_topk', 'use_multi_tensor_grad_clip', 'use_shared_expert_overlap', 'use_static_cuda_graph_buffers', 'use_te_fused_permute', 'use_te_fused_topk']
+WARNING:_numbat_twu:[STRICT CONFIG] fusions keys with NO consumer in the model path (stored, INERT): ['activation_fusion_backend', 'cuda_graph_capture_attention', 'cuda_graph_capture_experts', 'cuda_graph_capture_moe_router', 'cuda_graph_pool_size_mb', 'cuda_graph_warmup_iterations', 'fp8_buffer_pool_size_mb', 'fused_softmax_in_fp32', 'group_topk_groups_per_token', 'group_topk_num_groups', 'rope_fusion_backend', 'use_async_all_gather', 'use_fp8_buffer_reuse', 'use_fused_a2a', 'use_fused_activations', 'use_fused_expert_ffn', 'use_fused_gelu', 'use_fused_grad_accumulation', 'use_fused_permute', 'use_fused_rope', 'use_fused_softmax', 'use_group_limited_topk', 'use_multi_tensor_grad_clip', 'use_shared_expert_overlap', 'use_static_cuda_graph_buffers', 'use_te_fused_permute', 'use_te_fused_topk']
+Warning: d_latent (128) is < 1/4 of d_model (1024). This may degrade quality.
+INFO:_numbat_twu:[FUSIONS] Configuration: grad_clip=True, cross_entropy=True, liger_flce=True, softmax=True
+INFO:_numbat_twu:[MODEL] Layer pattern: first_k_dense=0, interval=None, dense=0, MoE=2
+INFO:_numbat_twu:[MODEL] Numbat layout: 0:GDN+DENSE 1:MLA+DENSE
+WARNING:src.model.embedding_fix:Vocabulary sizes don't sum to vocab_size: 129280 != 131072. Adjusting reserved size.
+[FlashMLA] sm120 kernel tiers applied: FLASH_MLA_SM120_FWD_MMA_CFG=11, FLASH_MLA_SM120_BWD_MMA_CFG=9
+[FlashMLA] sm120 kernel tiers applied: FLASH_MLA_SM120_VARLEN_GRID=1
+INFO:src.moe.static_buffer_registry:[CausalMaskRegistry] Initialized with max_seq_len=4096, on-demand generation (no pre-allocation)
+INFO:src.model.deepseek_v3_model:[FUSIONS] FusedCrossEntropyLoss enabled for loss computation
+INFO:src.model.deepseek_v3_model:[FUSIONS] TritonFusedLinearCrossEntropyLoss enabled (verified 100%% accuracy, fullgraph compatible)
+INFO:src.model.deepseek_v3_model:[FUSIONS] TritonRMSNorm enabled (casting_mode=llama, replaced 9 layers)
+DIRECT True True
+CHECK 0 [0.0, 1.126510710491857e-06, 0.00015067307685967535, 2.449493513267953e-05, 1.9942195649491623e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+CHECK 5 [0.0, 9.479086884311982e-07, 0.0001468709233449772, 0.0, 4.176437869318761e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+CHECK 22 [0.0, 1.0240834171781898e-06, 0.0001439002517145127, 0.0, 3.5104425478493795e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+DATA {"old": [2.305094337463379, 2.1483232498168947, 2.404220771789551, 2.183545684814453, 2.302639961242676, 2.215884780883789, 2.278473663330078, 2.138080024719238, 2.156924819946289, 2.156719970703125, 2.2936256408691404, 2.183344078063965, 2.2481632232666016, 2.2085344314575197, 2.211187171936035, 2.1540607452392577, 2.520649528503418, 2.1423839569091796, 2.1665504455566404, 2.142995262145996, 2.1765695571899415], "scan": [2.2273759841918945, 2.073673629760742, 2.3270111083984375, 2.1112543106079102, 2.2214239120483397, 2.140537643432617, 2.203004837036133, 2.0655807495117187, 2.082368087768555, 2.081964874267578, 2.2167295455932616, 2.1034719467163088, 2.1724863052368164, 2.1350112915039063, 2.1331647872924804, 2.0817472457885744, 2.439740753173828, 2.0674272537231446, 2.0925695419311525, 2.066707229614258, 2.1020383834838867]}
+MEDIAN 2.183545684814453 2.1112543106079102 wins 21
+DONE

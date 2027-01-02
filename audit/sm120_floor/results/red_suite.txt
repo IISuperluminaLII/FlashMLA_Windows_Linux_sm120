@@ -1,0 +1,46 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_author_870f366/auto/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:408.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+FAIL isolate (128, 8, 8, False, 15) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, False, 64) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, False, 65) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, False, 127) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, False, 193) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, False, 15) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, False, 64) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, False, 65) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, False, 127) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, False, 193) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, True, 15) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, True, 64) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, True, 65) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, True, 127) cross-document contamination in tensor 0
+FAIL isolate (128, 8, 8, True, 193) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, True, 15) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, True, 64) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, True, 65) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, True, 127) cross-document contamination in tensor 0
+FAIL isolate (128, 6, 2, True, 193) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, False, 15) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, False, 64) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, False, 65) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, False, 127) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, False, 193) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, False, 15) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, False, 64) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, False, 65) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, False, 127) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, False, 193) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, True, 15) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, True, 64) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, True, 65) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, True, 127) cross-document contamination in tensor 0
+FAIL isolate (192, 8, 8, True, 193) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, True, 15) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, True, 64) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, True, 65) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, True, 127) cross-document contamination in tensor 0
+FAIL isolate (192, 6, 2, True, 193) cross-document contamination in tensor 0
+RESULT 53 passed 40 failed

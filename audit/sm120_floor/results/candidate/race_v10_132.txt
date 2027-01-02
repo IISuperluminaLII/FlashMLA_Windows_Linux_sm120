@@ -1,0 +1,14 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:08:52 59418 63117 9 36
+========= COMPUTE-SANITIZER
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+HW _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/v10/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+2027-01-02T03:08:57 58025 60337 3139 3139
+PASS 484 2 192
+PASS 256 8 192
+2027-01-02T03:09:01 56394 58700 4691 4839
+PASS 255 2 128
+DONE
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+2027-01-02T03:09:04 56840 63097 311 4839

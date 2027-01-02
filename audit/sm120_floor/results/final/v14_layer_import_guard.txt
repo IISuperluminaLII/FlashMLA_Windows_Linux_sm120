@@ -1,0 +1,16 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:25:56 56242 63370 9 36
+Testing /home/shashankm/fmla_floor_870f366/v14 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/v14
+2027-01-02T03:25:56-05:00 layer WSL_available_MiB=63369 device_used_MiB=0
+2027-01-02T03:26:00 55630 63030 383 383
+2027-01-02T03:26:05 58225 62926 519 520
+2027-01-02T03:26:09 57012 62801 1009 1009
+    from .triton_moe_kernels import (
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+PermissionError: [Errno 13] Permission denied: '/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/moe/triton_moe_kernels.py'
+2027-01-02T03:26:12 58182 63330 519 1072

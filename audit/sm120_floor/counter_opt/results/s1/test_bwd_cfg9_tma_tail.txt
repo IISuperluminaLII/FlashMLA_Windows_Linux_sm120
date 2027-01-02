@@ -1,0 +1,21 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[OK] CFG=9 dispatches the TMA entry (timing diag reports kcfg=93)
+[OK] tail6_nan Dqk=128 causal=False seg=[70, 90] poison=seq1:nan
+[OK] tail1_inf Dqk=128 causal=False seg=[129, 64] poison=seq1:inf
+[OK] tail63_nan Dqk=128 causal=False seg=[63, 200] poison=seq1:nan
+[OK] mid_poison Dqk=128 causal=False seg=[77, 33, 150] poison=seq1:nan
+[OK] tail6_nan Dqk=128 causal=True seg=[70, 90] poison=seq1:nan
+[OK] tail1_inf Dqk=128 causal=True seg=[129, 64] poison=seq1:inf
+[OK] tail63_nan Dqk=128 causal=True seg=[63, 200] poison=seq1:nan
+[OK] mid_poison Dqk=128 causal=True seg=[77, 33, 150] poison=seq1:nan
+[OK] tail6_nan Dqk=192 causal=False seg=[70, 90] poison=seq1:nan
+[OK] tail1_inf Dqk=192 causal=False seg=[129, 64] poison=seq1:inf
+[OK] tail63_nan Dqk=192 causal=False seg=[63, 200] poison=seq1:nan
+[OK] mid_poison Dqk=192 causal=False seg=[77, 33, 150] poison=seq1:nan
+[OK] tail6_nan Dqk=192 causal=True seg=[70, 90] poison=seq1:nan
+[OK] tail1_inf Dqk=192 causal=True seg=[129, 64] poison=seq1:inf
+[OK] tail63_nan Dqk=192 causal=True seg=[63, 200] poison=seq1:nan
+[OK] mid_poison Dqk=192 causal=True seg=[77, 33, 150] poison=seq1:nan
+
+[RESULT] 17 passed, 0 failed

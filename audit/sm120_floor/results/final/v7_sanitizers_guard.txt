@@ -1,0 +1,11 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T02:42:53 60161 63286 9 36
+Testing /home/shashankm/fmla_floor_870f366/v7 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/jan02
+2027-01-02T02:42:53-05:00 memcheck WSL_available_MiB=63286 device_used_MiB=0
+2027-01-02T02:42:58 60768 62407 905 906
+========= ERROR SUMMARY: 0 errors
+2027-01-02T02:42:59-05:00 synccheck WSL_available_MiB=63200 device_used_MiB=0
+2027-01-02T02:43:02 60773 62686 583 906
+========= ERROR SUMMARY: 0 errors
+Finished sanitizers
+2027-01-02T02:43:06 60172 63216 46 906

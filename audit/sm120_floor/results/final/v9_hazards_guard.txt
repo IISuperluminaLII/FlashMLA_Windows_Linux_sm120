@@ -1,0 +1,17 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:02:03 63421 63331 9 36
+Testing /home/shashankm/fmla_floor_870f366/v9 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/candidate
+2027-01-02T03:02:03-05:00 initcheck WSL_available_MiB=63330 device_used_MiB=0
+2027-01-02T03:02:08 63111 62450 885 889
+========= ERROR SUMMARY: 0 errors
+2027-01-02T03:02:08-05:00 racecheck WSL_available_MiB=63272 device_used_MiB=0
+2027-01-02T03:02:12 60542 60413 2890 2890
+=========     and Read access at void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<(int)128, (int)128, (bool)1, (int)11, (bool)0, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat
+=========     and Read access at void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<(int)128, (int)128, (bool)1, (int)11, (bool)0, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat
+=========     and Read access at void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<(int)128, (int)128, (bool)1, (int)11, (bool)0, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat
+=========     and Read access at void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<(int)128, (int)128, (bool)1, (int)11, (bool)0, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat
+========= 
+PASS 255 2 128
+DONE
+========= RACECHECK SUMMARY: 20 hazards displayed (23 errors, 0 warnings)
+2027-01-02T03:02:16 59888 63241 12 3129

@@ -1,0 +1,226 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[ENV] CFG=6 ext=/home/shashankm/fmla_floor_870f366/counter_opt/s2/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so __sm120_fp8_mma__=True
+[CASE] TestParam(b=1, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.529e-04  kernel-vs-B 3.226e-04  kernel-vs-A 3.244e-04
+  rms|kernel-B| 2.307e-04  max|d|/bound 0.118
+  scale dev vs A per group: kernel -6.53e-05 +1.24e-04 -5.67e-04 +2.10e-04 | B -4.91e-04 -6.85e-06 -6.41e-04 -1.23e-04
+  lse max|d| vs A: kernel 2.432e-04  B 2.437e-04
+[OK] TestParam(b=1, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.773e-04  kernel-vs-B 5.382e-04  kernel-vs-A 1.974e-04
+  rms|kernel-B| 2.794e-04  max|d|/bound 0.120
+  scale dev vs A per group: kernel +7.50e-04 +3.44e-04 +2.26e-04 +2.78e-04 | B -1.13e-04 +2.02e-04 -4.96e-04 -2.13e-04
+  lse max|d| vs A: kernel 2.389e-04  B 2.389e-04
+[OK] TestParam(b=1, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.058e-04  kernel-vs-B 3.763e-04  kernel-vs-A 3.842e-04
+  rms|kernel-B| 2.356e-04  max|d|/bound 0.118
+  scale dev vs A per group: kernel +1.06e-04 -4.44e-04 -2.74e-04 -5.10e-04 | B -8.96e-05 -1.31e-05 -3.95e-04 -5.32e-04
+  lse max|d| vs A: kernel 2.594e-04  B 2.594e-04
+[OK] TestParam(b=1, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.058e-04  kernel-vs-B 5.778e-04  kernel-vs-A 2.044e-04
+  rms|kernel-B| 2.920e-04  max|d|/bound 0.126
+  scale dev vs A per group: kernel +3.83e-04 +4.86e-04 +8.34e-04 +1.20e-04 | B -8.96e-05 -1.31e-05 -3.95e-04 -5.32e-04
+  lse max|d| vs A: kernel 2.589e-04  B 2.594e-04
+[OK] TestParam(b=1, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.638e-04  kernel-vs-B 3.488e-04  kernel-vs-A 3.397e-04
+  rms|kernel-B| 2.376e-04  max|d|/bound 0.105
+  scale dev vs A per group: kernel -1.24e-04 -6.81e-04 -1.83e-04 -2.29e-04 | B -1.25e-03 -2.96e-04 +2.45e-06 -5.65e-04
+  lse max|d| vs A: kernel 2.942e-04  B 2.942e-04
+[OK] TestParam(b=1, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.997e-04  kernel-vs-B 6.971e-04  kernel-vs-A 3.335e-04
+  rms|kernel-B| 8.399e-05  max|d|/bound 0.035
+  scale dev vs A per group: kernel -1.59e-04 -1.31e-04 -1.16e-04 +6.19e-05 | B -7.89e-04 -7.48e-04 -4.85e-04 -3.83e-04
+  lse max|d| vs A: kernel 6.628e-05  B 6.580e-05
+[OK] TestParam(b=1, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.040e-04  kernel-vs-B 3.823e-04  kernel-vs-A 3.762e-04
+  rms|kernel-B| 2.367e-04  max|d|/bound 0.119
+  scale dev vs A per group: kernel -1.46e-04 +1.03e-05 -7.12e-04 +5.19e-05 | B -3.73e-04 -1.68e-04 -7.37e-04 +1.81e-04
+  lse max|d| vs A: kernel 3.004e-04  B 3.004e-04
+[OK] TestParam(b=1, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.068e-04  kernel-vs-B 7.137e-04  kernel-vs-A 3.376e-04
+  rms|kernel-B| 8.448e-05  max|d|/bound 0.037
+  scale dev vs A per group: kernel +4.62e-04 +6.14e-05 -5.74e-04 +1.45e-04 | B -3.58e-04 -3.91e-04 -1.13e-03 -1.02e-03
+  lse max|d| vs A: kernel 6.676e-05  B 6.580e-05
+[OK] TestParam(b=1, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.561e-04  kernel-vs-B 3.354e-04  kernel-vs-A 3.344e-04
+  rms|kernel-B| 2.341e-04  max|d|/bound 0.122
+  scale dev vs A per group: kernel -1.06e-04 +1.90e-04 -3.12e-05 -7.77e-05 | B -3.44e-04 -2.01e-04 -2.93e-04 -1.87e-04
+  lse max|d| vs A: kernel 2.732e-04  B 2.728e-04
+[OK] TestParam(b=1, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.764e-04  kernel-vs-B 5.436e-04  kernel-vs-A 1.969e-04
+  rms|kernel-B| 2.807e-04  max|d|/bound 0.120
+  scale dev vs A per group: kernel +6.16e-04 +5.72e-04 +4.46e-04 +2.81e-04 | B -2.07e-04 +8.39e-06 -1.57e-04 -4.13e-04
+  lse max|d| vs A: kernel 2.389e-04  B 2.389e-04
+[OK] TestParam(b=1, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.064e-04  kernel-vs-B 3.822e-04  kernel-vs-A 3.869e-04
+  rms|kernel-B| 2.374e-04  max|d|/bound 0.118
+  scale dev vs A per group: kernel +2.18e-04 -2.77e-04 +1.86e-04 -5.84e-04 | B -9.84e-05 -8.13e-05 -6.58e-05 -5.69e-04
+  lse max|d| vs A: kernel 2.851e-04  B 2.851e-04
+[OK] TestParam(b=1, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.064e-04  kernel-vs-B 5.738e-04  kernel-vs-A 2.041e-04
+  rms|kernel-B| 2.909e-04  max|d|/bound 0.127
+  scale dev vs A per group: kernel +5.08e-04 +3.16e-04 +6.83e-04 +2.24e-04 | B -9.84e-05 -8.13e-05 -6.58e-05 -5.69e-04
+  lse max|d| vs A: kernel 2.851e-04  B 2.851e-04
+[OK] TestParam(b=1, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.691e-04  kernel-vs-B 3.485e-04  kernel-vs-A 3.442e-04
+  rms|kernel-B| 2.346e-04  max|d|/bound 0.117
+  scale dev vs A per group: kernel -9.64e-05 -5.21e-04 -2.12e-04 -2.53e-04 | B -5.48e-04 -5.93e-04 -2.65e-04 -3.52e-04
+  lse max|d| vs A: kernel 2.942e-04  B 2.942e-04
+[OK] TestParam(b=1, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.279e-04  kernel-vs-B 7.517e-04  kernel-vs-A 3.604e-04
+  rms|kernel-B| 8.423e-05  max|d|/bound 0.036
+  scale dev vs A per group: kernel -2.94e-04 -1.86e-04 -1.54e-04 -7.04e-05 | B -9.58e-04 -6.70e-04 -4.45e-04 -6.44e-04
+  lse max|d| vs A: kernel 7.820e-05  B 7.772e-05
+[OK] TestParam(b=1, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.909e-04  kernel-vs-B 3.740e-04  kernel-vs-A 3.662e-04
+  rms|kernel-B| 2.360e-04  max|d|/bound 0.125
+  scale dev vs A per group: kernel -8.70e-05 +3.94e-05 -6.39e-04 +1.65e-05 | B -2.98e-04 -1.47e-04 -8.77e-04 +1.52e-05
+  lse max|d| vs A: kernel 3.004e-04  B 3.004e-04
+[OK] TestParam(b=1, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=1, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.995e-04  kernel-vs-B 7.012e-04  kernel-vs-A 3.347e-04
+  rms|kernel-B| 8.448e-05  max|d|/bound 0.037
+  scale dev vs A per group: kernel +9.72e-05 -1.60e-04 -4.21e-04 -8.17e-05 | B -4.45e-04 -3.65e-04 -1.07e-03 -6.74e-04
+  lse max|d| vs A: kernel 6.676e-05  B 6.580e-05
+[OK] TestParam(b=1, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.615e-04  kernel-vs-B 3.358e-04  kernel-vs-A 3.384e-04
+  rms|kernel-B| 2.319e-04  max|d|/bound 0.123
+  scale dev vs A per group: kernel -1.87e-04 -1.44e-04 -2.74e-04 -1.13e-04 | B -2.24e-04 -3.81e-04 -2.30e-04 -2.81e-04
+  lse max|d| vs A: kernel 2.694e-04  B 2.694e-04
+[OK] TestParam(b=8, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.660e-04  kernel-vs-B 5.576e-04  kernel-vs-A 2.517e-04
+  rms|kernel-B| 2.845e-04  max|d|/bound 0.139
+  scale dev vs A per group: kernel -1.11e-04 +1.05e-04 +1.01e-04 +2.93e-04 | B -2.85e-04 -3.79e-04 -2.84e-04 -2.29e-04
+  lse max|d| vs A: kernel 2.842e-04  B 2.847e-04
+[OK] TestParam(b=8, s_q=1, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.573e-04  kernel-vs-B 3.017e-04  kernel-vs-A 3.252e-04
+  rms|kernel-B| 2.673e-04  max|d|/bound 0.169
+  scale dev vs A per group: kernel -2.18e-04 -3.34e-05 -5.45e-05 -1.15e-04 | B -4.86e-04 -2.94e-04 -3.98e-04 -2.65e-04
+  lse max|d| vs A: kernel 4.101e-04  B 4.106e-04
+[OK] TestParam(b=8, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.549e-04  kernel-vs-B 5.049e-04  kernel-vs-A 2.050e-04
+  rms|kernel-B| 3.308e-04  max|d|/bound 0.220
+  scale dev vs A per group: kernel -7.71e-05 +5.74e-05 +2.27e-04 -3.61e-05 | B -5.78e-04 -2.98e-04 -3.52e-04 -2.86e-04
+  lse max|d| vs A: kernel 4.101e-04  B 4.106e-04
+[OK] TestParam(b=8, s_q=1, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.764e-04  kernel-vs-B 3.510e-04  kernel-vs-A 3.506e-04
+  rms|kernel-B| 2.342e-04  max|d|/bound 0.144
+  scale dev vs A per group: kernel -1.59e-04 -1.33e-04 -9.45e-05 -1.65e-04 | B -6.13e-05 -4.28e-04 -2.74e-04 -4.61e-04
+  lse max|d| vs A: kernel 3.195e-04  B 3.200e-04
+[OK] TestParam(b=8, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.061e-04  kernel-vs-B 7.005e-04  kernel-vs-A 3.698e-04
+  rms|kernel-B| 8.321e-05  max|d|/bound 0.039
+  scale dev vs A per group: kernel -3.34e-04 -2.25e-04 -2.36e-04 -4.30e-04 | B -7.60e-04 -7.62e-04 -9.89e-04 -8.73e-04
+  lse max|d| vs A: kernel 8.774e-05  B 8.678e-05
+[OK] TestParam(b=8, s_q=1, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.806e-04  kernel-vs-B 3.564e-04  kernel-vs-A 3.583e-04
+  rms|kernel-B| 2.335e-04  max|d|/bound 0.125
+  scale dev vs A per group: kernel -4.54e-05 -1.63e-04 -1.98e-04 -1.76e-04 | B -7.02e-05 -1.61e-04 -2.74e-04 -3.04e-04
+  lse max|d| vs A: kernel 3.219e-04  B 3.219e-04
+[OK] TestParam(b=8, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.942e-04  kernel-vs-B 6.788e-04  kernel-vs-A 3.534e-04
+  rms|kernel-B| 9.023e-05  max|d|/bound 0.050
+  scale dev vs A per group: kernel -2.89e-04 -1.73e-04 -1.92e-04 -1.05e-04 | B -8.25e-04 -7.28e-04 -5.56e-04 -7.57e-04
+  lse max|d| vs A: kernel 1.073e-04  B 1.078e-04
+[OK] TestParam(b=8, s_q=1, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.636e-04  kernel-vs-B 1.774e-04  kernel-vs-A 3.521e-04
+  rms|kernel-B| 1.675e-04  max|d|/bound 0.128
+  scale dev vs A per group: kernel -2.70e-05 -1.86e-04 -1.40e-04 -1.58e-04 | B -4.98e-05 -2.45e-04 -1.82e-04 -1.43e-04
+  lse max|d| vs A: kernel 3.190e-04  B 3.185e-04
+[OK] TestParam(b=8, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.673e-04  kernel-vs-B 5.485e-04  kernel-vs-A 2.710e-04
+  rms|kernel-B| 2.809e-04  max|d|/bound 0.150
+  scale dev vs A per group: kernel +7.10e-05 +8.49e-05 +8.92e-05 +8.89e-05 | B -2.23e-05 -3.15e-04 -2.30e-04 -2.11e-04
+  lse max|d| vs A: kernel 3.152e-04  B 3.147e-04
+[OK] TestParam(b=8, s_q=2, s_k=140, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.398e-04  kernel-vs-B 1.645e-04  kernel-vs-A 3.267e-04
+  rms|kernel-B| 2.001e-04  max|d|/bound 0.216
+  scale dev vs A per group: kernel -5.37e-06 +1.01e-04 -1.90e-04 +1.87e-04 | B -3.24e-05 +1.55e-04 -1.54e-04 +1.06e-04
+  lse max|d| vs A: kernel 5.875e-04  B 5.877e-04
+[OK] TestParam(b=8, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.412e-04  kernel-vs-B 4.853e-04  kernel-vs-A 2.283e-04
+  rms|kernel-B| 3.272e-04  max|d|/bound 0.253
+  scale dev vs A per group: kernel +3.37e-05 +2.55e-04 +3.65e-04 +1.15e-04 | B +1.19e-05 +1.97e-04 -2.25e-04 +7.94e-05
+  lse max|d| vs A: kernel 5.872e-04  B 5.877e-04
+[OK] TestParam(b=8, s_q=2, s_k=140, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.719e-04  kernel-vs-B 1.978e-04  kernel-vs-A 3.588e-04
+  rms|kernel-B| 1.755e-04  max|d|/bound 0.122
+  scale dev vs A per group: kernel -2.75e-04 -2.72e-04 -3.43e-04 -1.62e-04 | B -3.21e-04 -2.46e-04 -3.79e-04 -1.76e-04
+  lse max|d| vs A: kernel 3.209e-04  B 3.209e-04
+[OK] TestParam(b=8, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.942e-04  kernel-vs-B 6.625e-04  kernel-vs-A 3.682e-04
+  rms|kernel-B| 8.226e-05  max|d|/bound 0.041
+  scale dev vs A per group: kernel -2.30e-04 -2.70e-04 -3.15e-04 -2.91e-04 | B -8.82e-04 -8.54e-04 -7.29e-04 -8.02e-04
+  lse max|d| vs A: kernel 8.488e-05  B 8.488e-05
+[OK] TestParam(b=8, s_q=2, s_k=4096, is_varlen=False, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.701e-04  kernel-vs-B 1.781e-04  kernel-vs-A 3.601e-04
+  rms|kernel-B| 1.671e-04  max|d|/bound 0.134
+  scale dev vs A per group: kernel -3.25e-04 -3.01e-04 -2.11e-04 -1.32e-04 | B -2.98e-04 -3.14e-04 -2.61e-04 -2.18e-04
+  lse max|d| vs A: kernel 3.171e-04  B 3.171e-04
+[OK] TestParam(b=8, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=8, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 4.045e-04  kernel-vs-B 6.740e-04  kernel-vs-A 3.725e-04
+  rms|kernel-B| 8.882e-05  max|d|/bound 0.059
+  scale dev vs A per group: kernel -2.74e-04 -3.12e-04 -2.42e-04 -6.93e-05 | B -8.61e-04 -8.67e-04 -9.41e-04 -6.64e-04
+  lse max|d| vs A: kernel 1.321e-04  B 1.316e-04
+[OK] TestParam(b=8, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=128, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=True, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 0.000e+00  kernel-vs-B 0.000e+00  kernel-vs-A 0.000e+00
+  rms|kernel-B| 0.000e+00  max|d|/bound 0.000
+  scale dev vs A per group: kernel +0.00e+00 +0.00e+00 +0.00e+00 +0.00e+00 | B +0.00e+00 +0.00e+00 +0.00e+00 +0.00e+00
+[OK] TestParam(b=128, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=True, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=128, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=True, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 1.963e-04  kernel-vs-B 9.145e-05  kernel-vs-A 1.603e-04
+  rms|kernel-B| 1.413e-04  max|d|/bound 0.379
+  scale dev vs A per group: kernel -8.68e-05 -2.64e-05 -3.62e-05 +2.14e-04 | B +7.70e-05 +1.60e-04 -8.89e-06 +2.49e-04
+  lse max|d| vs A: kernel 2.234e-03  B 2.234e-03
+[OK] TestParam(b=128, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=True, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=64, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=96, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 1.286e-04  kernel-vs-B 8.839e-05  kernel-vs-A 5.262e-05
+  rms|kernel-B| 2.122e-04  max|d|/bound 0.452
+  scale dev vs A per group: kernel +1.40e-06 -3.99e-04 +2.06e-05 +9.68e-05 | B +1.53e-04 -5.80e-05 -3.93e-04 +1.06e-03
+  lse max|d| vs A: kernel 2.460e-03  B 2.460e-03
+[OK] TestParam(b=64, s_q=2, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=96, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=64, s_q=4, s_k=20, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 2.471e-04  kernel-vs-B 1.005e-04  kernel-vs-A 2.248e-04
+  rms|kernel-B| 3.991e-04  max|d|/bound 0.608
+  scale dev vs A per group: kernel +9.20e-05 +1.52e-04 +4.00e-04 +2.80e-04 | B +3.36e-05 +1.12e-04 +3.66e-04 +2.90e-04
+  lse max|d| vs A: kernel 2.167e-03  B 2.167e-03
+[OK] TestParam(b=64, s_q=4, s_k=20, is_varlen=True, is_causal=False, is_fp8=True, topk=128, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+[CASE] TestParam(b=6, s_q=4, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+  cos_diff  B-vs-A 3.930e-04  kernel-vs-B 6.324e-04  kernel-vs-A 3.659e-04
+  rms|kernel-B| 8.800e-05  max|d|/bound 0.057
+  scale dev vs A per group: kernel -1.90e-04 -2.03e-04 -3.88e-04 -3.84e-04 | B -6.29e-04 -7.65e-04 -9.00e-04 -7.91e-04
+  lse max|d| vs A: kernel 1.211e-04  B 1.206e-04
+[OK] TestParam(b=6, s_q=4, s_k=4096, is_varlen=True, is_causal=False, is_fp8=True, topk=2048, test_performance=False, is_all_indices_invalid=False, have_zero_seqlen_k=False, block_size=64, h_q=128, h_kv=1, d=576, dv=512, seed=0)
+
+[RESULT] 37 passed, 0 failed of 37

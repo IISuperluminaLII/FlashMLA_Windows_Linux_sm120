@@ -1,0 +1,86 @@
+/home/shashankm/fmla_floor_870f366/v9/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+fmha_bwd_mma_dkdv_tma_kernel<192,128,1,9,1,0,1> reported writers ['0x1510', '0x1650', '0x5980', '0x5a80', '0x9600', '0x9700'] unique readers 8
+  static 014f0 LDGSTS.E [R217+0x14000], desc[UR52][R4.64], P0
+  static 01630 LDGSTS.E [R217+0x14080], desc[UR52][R4.64], !P0
+  static 01660 ARRIVES.LDGSTSBAR.64.ARVCNT [UR45+0x14200]
+  static 03f30 @!P0 LDS R21, [R149+0x14000]
+  static 03f40 @!P0 LDS R3, [R149+0x14100]
+  static 03f70 @!P0 LDS R20, [R149+0x14020]
+  static 03f80 @!P0 LDS R0, [R149+0x14120]
+  static 05920 LDGSTS.E [R217+0x14080], desc[UR52][R6.64], P0
+  static 05a20 LDGSTS.E [R217+0x14100], desc[UR52][R6.64], !P0
+  static 05a70 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x14208]
+  static 07d00 @!P0 LDS R21, [R149+0x14080]
+  static 07d10 @!P0 LDS R3, [R149+0x14180]
+  static 07d40 @!P0 LDS R20, [R149+0x140a0]
+  static 07d50 @!P0 LDS R0, [R149+0x141a0]
+  static 096a0 LDGSTS.E [R217+0x14000], desc[UR52][R6.64], P0
+  static 097a0 LDGSTS.E [R217+0x14080], desc[UR52][R6.64], !P0
+  static 097f0 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x14200]
+fmha_bwd_mma_dkdv_tma_kernel<192,128,1,9,1,1,0> reported writers ['0x13c0', '0x1500', '0x5880', '0x5980', '0x9a80', '0x9b80'] unique readers 8
+  static 013a0 LDGSTS.E [R29+0x14000], desc[UR52][R4.64], P0
+  static 014e0 LDGSTS.E [R29+0x14080], desc[UR52][R4.64], !P0
+  static 01510 ARRIVES.LDGSTSBAR.64.ARVCNT [UR45+0x14200]
+  static 03e30 @!P0 LDS R180, [R199+0x14000]
+  static 03e40 @!P0 LDS R20, [R199+0x14100]
+  static 03e70 @!P0 LDS R21, [R199+0x14020]
+  static 03e80 @!P0 LDS R3, [R199+0x14120]
+  static 05820 LDGSTS.E [R9+0x14080], desc[UR52][R6.64], P0
+  static 05920 LDGSTS.E [R9+0x14100], desc[UR52][R6.64], !P0
+  static 05980 @!P0 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x14208]
+  static 08080 @!P0 LDS R180, [R199+0x14080]
+  static 08090 @!P0 LDS R20, [R199+0x14180]
+  static 080c0 @!P0 LDS R21, [R199+0x140a0]
+  static 080d0 @!P0 LDS R3, [R199+0x141a0]
+  static 09ae0 LDGSTS.E [R9+0x14000], desc[UR52][R6.64], P0
+  static 09be0 LDGSTS.E [R9+0x14080], desc[UR52][R6.64], !P0
+  static 09c40 @!P0 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x14200]
+fmha_bwd_mma_dkdv_tma_kernel<128,128,1,9,1,0,0> reported writers ['0x1410', '0x1550', '0x5ed0', '0x5fd0', '0xa900', '0xaa00'] unique readers 16
+  static 013f0 LDGSTS.E [R205+0x18000], desc[UR48][R4.64], P0
+  static 01530 LDGSTS.E [R205+0x18100], desc[UR48][R4.64], !P0
+  static 01570 ARRIVES.LDGSTSBAR.64.ARVCNT [UR45+0x18400]
+  static 04780 @!P1 LDS R3, [R184+0x18000]
+  static 04790 @!P0 LDS R21, [R184+0x18020]
+  static 047a0 @!P1 LDS R20, [R184+0x18200]
+  static 047b0 @!P0 LDS R0, [R184+0x18220]
+  static 05160 @!P4 LDS R20, [R184+0x18040]
+  static 05170 @!P5 LDS R149, [R184+0x18060]
+  static 051a0 @!P5 LDS R3, [R184+0x18260]
+  static 051c0 @!P4 LDS R0, [R184+0x18240]
+  static 05f00 LDGSTS.E [R205+0x18100], desc[UR48][R6.64], P0
+  static 06000 LDGSTS.E [R205+0x18200], desc[UR48][R6.64], !P0
+  static 06050 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x18408]
+  static 09430 @!P1 LDS R3, [R184+0x18100]
+  static 09440 @!P0 LDS R21, [R184+0x18120]
+  static 09450 @!P1 LDS R20, [R184+0x18300]
+  static 09460 @!P0 LDS R0, [R184+0x18320]
+  static 09e20 @!P4 LDS R20, [R184+0x18140]
+  static 09e30 @!P5 LDS R21, [R184+0x18160]
+  static 09e70 @!P5 LDS R3, [R184+0x18360]
+  static 09ea0 @!P4 LDS R0, [R184+0x18340]
+  static 0ab90 LDGSTS.E [R205+0x18000], desc[UR48][R6.64], P0
+  static 0ac90 LDGSTS.E [R205+0x18100], desc[UR48][R6.64], !P0
+  static 0ace0 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x18400]
+fmha_fwd_mma_tma_kernel<128,128,1,11,0,0,0> reported writers ['0x6540', '0x6570', '0x65b0', '0x65c0'] unique readers 32
+  static 00d20 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 01040 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 06970 STS.128 [R12+0x8000], RZ
+  static 069a0 STS.128 [R20+0x8000], RZ
+  static 069e0 STS.128 [R14+0x8000], RZ
+  static 069f0 STS.128 [R60+0x8000], RZ
+  static 06bb0 STS.128 [R3+0x8000], RZ
+  static 06bc0 STS.128 [R5+0x8000], RZ
+  static 06c50 @!P0 STS.128 [R6+0x8000], RZ
+  static 06c70 BAR.SYNC.DEFER_BLOCKING 0x0
+fmha_fwd_mma_tma_kernel<192,128,1,11,0,0,1> reported writers ['0x8020'] unique readers 8
+  static 00ed0 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 01300 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 07e40 STS.128 [R21+0xc000], RZ
+  static 07e60 STS.128 [R169+0xc000], RZ
+  static 07e70 STS.128 [R173+0xc000], RZ
+  static 07e80 STS.128 [R171+0xc000], RZ
+  static 08000 STS.128 [R15+0xc000], RZ
+  static 08010 STS.128 [R13+0xc000], RZ
+  static 080a0 @!P0 STS.128 [R13+0xc000], RZ
+  static 080c0 BAR.SYNC.DEFER_BLOCKING 0x0
+Kernel matches 5 without assuming equality of instrumented and on-disk PCs

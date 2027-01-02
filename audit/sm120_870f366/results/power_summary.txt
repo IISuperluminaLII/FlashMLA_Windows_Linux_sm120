@@ -1,0 +1,4 @@
+4x1024x22_uniform _fb n 20 medians W,limit,MHz,util%,C [599.375, 600.0, 2426.0, 95.0, 54.0]
+4x1024x22_uniform _f n 21 medians W,limit,MHz,util%,C [536.47, 600.0, 2610.0, 86.0, 57.0]
+8x4096x8_uniform _fb n 22 medians W,limit,MHz,util%,C [599.98, 600.0, 2171.0, 100.0, 60.6]
+8x4096x8_uniform _f n 21 medians W,limit,MHz,util%,C [599.96, 600.0, 2235.0, 98.0, 63.4]

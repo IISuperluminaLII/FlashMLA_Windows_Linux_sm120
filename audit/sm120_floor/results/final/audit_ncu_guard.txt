@@ -1,0 +1,38 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T04:20:49 81295 63222 27 54
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 398 (/home/shashankm/miniconda3/envs/150BLLM/bin/python3.12)
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/v14/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+CASE 4 4096 8 mixed
+2027-01-02T04:20:53 80099 62680 1891 1891
+==PROF== Profiling "fmha_fwd_mma_tma_kernel": 0%....50%....100% - 9 passes
+==PROF== Profiling "fmha_bwd_mma_dkdv_tma_kernel": 0%....50%....100% - 9 passes
+DONE
+==PROF== Disconnected from process 398
+[398] python3.12@127.0.0.1
+  void mma_fwd::fmha_fwd_mma_tma_kernel<192, 128, 1, 11, 0, 0, 1>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, const int *, __nv_bfloat16 *, float *, int, float, int, const int2 *, int, int, int) (4072, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    -------------------------------------------------- ----------- ------------
+    Metric Name                                        Metric Unit Metric Value
+    -------------------------------------------------- ----------- ------------
+    dram__throughput.avg.pct_of_peak_sustained_elapsed           %        55.95
+    sm__throughput.avg.pct_of_peak_sustained_elapsed             %        43.08
+    sm__warps_active.avg.pct_of_peak_sustained_active            %        14.92
+    -------------------------------------------------- ----------- ------------
+
+  void mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<192, 128, 1, 9, 1, 1, 0>(CUtensorMap_st, CUtensorMap_st, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, const int *, const int *, __nv_bfloat16 *, __nv_bfloat16 *, int, float, float *, const int2 *, int, __nv_bfloat16 *, int4) (5072, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    -------------------------------------------------- ----------- ------------
+    Metric Name                                        Metric Unit Metric Value
+    -------------------------------------------------- ----------- ------------
+    dram__throughput.avg.pct_of_peak_sustained_elapsed           %        63.97
+    sm__throughput.avg.pct_of_peak_sustained_elapsed             %        48.69
+    sm__warps_active.avg.pct_of_peak_sustained_active            %        14.99
+    -------------------------------------------------- ----------- ------------
+
+2027-01-02T04:20:57 77529 63190 1441 2466

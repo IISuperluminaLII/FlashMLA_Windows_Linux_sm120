@@ -1,0 +1,78 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+CONTROL /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so AUTO /home/shashankm/fmla_floor_870f366/v9/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+[NVTX] Deferred NVTX initialized (fullgraph compatible via buffering)
+[NVTX] Operations buffered during compilation, flushed after forward/backward
+flash-attn 2.8.3 is installed but could not be imported and will not be used: /home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZN3c104cuda29c10_cuda_check_implementationEiPKcS2_ib
+DeepEP not available. Install from https://github.com/deepseek-ai/DeepEP
+EXT /home/shashankm/fmla_floor_870f366/v9/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB)
+[WARN] FlashMLA opt-in: kernel not production-ready (operator 2026-11-01)
+[OPENMP] Configured: OMP_NUM_THREADS=4, torch.get_num_threads()=4, torch.get_num_interop_threads()=2
+[2027-01-02 02:59:34,859] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+INFO:_numbat_twu:[STRICT CONFIG] training keys consumed by the trainer (not the model): ['cuda_memory_debug', 'cuda_memory_dump_interval', 'device', 'gradient_accumulation_steps', 'lr_decay_type', 'lr_preset', 'memory_efficient_attention', 'use_activation_memory_budget']
+[WARN] strict_config_passthrough: model.mla.num_kv_heads=8 is INERT: MLAAttention computes it but never forwards it to DeepseekV3Attention (MLA shares one latent K/V across all heads); value is inert
+WARNING:_numbat_twu:[STRICT CONFIG] model.mla.num_kv_heads=8 is INERT: MLAAttention computes it but never forwards it to DeepseekV3Attention (MLA shares one latent K/V across all heads); value is inert
+[WARN] strict_config_passthrough: model.mla.use_rope=True is INERT: no consumer (DeepseekV3Attention always applies decoupled RoPE)
+WARNING:_numbat_twu:[STRICT CONFIG] model.mla.use_rope=True is INERT: no consumer (DeepseekV3Attention always applies decoupled RoPE)
+[WARN] strict_config_passthrough: fusions keys with NO consumer in the model path (stored, INERT): ['activation_fusion_backend', 'cuda_graph_capture_attention', 'cuda_graph_capture_experts', 'cuda_graph_capture_moe_router', 'cuda_graph_pool_size_mb', 'cuda_graph_warmup_iterations', 'fp8_buffer_pool_size_mb', 'fused_softmax_in_fp32', 'group_topk_groups_per_token', 'group_topk_num_groups', 'rope_fusion_backend', 'use_async_all_gather', 'use_fp8_buffer_reuse', 'use_fused_a2a', 'use_fused_activations', 'use_fused_expert_ffn', 'use_fused_gelu', 'use_fused_grad_accumulation', 'use_fused_permute', 'use_fused_rope', 'use_fused_softmax', 'use_group_limited_topk', 'use_multi_tensor_grad_clip', 'use_shared_expert_overlap', 'use_static_cuda_graph_buffers', 'use_te_fused_permute', 'use_te_fused_topk']
+WARNING:_numbat_twu:[STRICT CONFIG] fusions keys with NO consumer in the model path (stored, INERT): ['activation_fusion_backend', 'cuda_graph_capture_attention', 'cuda_graph_capture_experts', 'cuda_graph_capture_moe_router', 'cuda_graph_pool_size_mb', 'cuda_graph_warmup_iterations', 'fp8_buffer_pool_size_mb', 'fused_softmax_in_fp32', 'group_topk_groups_per_token', 'group_topk_num_groups', 'rope_fusion_backend', 'use_async_all_gather', 'use_fp8_buffer_reuse', 'use_fused_a2a', 'use_fused_activations', 'use_fused_expert_ffn', 'use_fused_gelu', 'use_fused_grad_accumulation', 'use_fused_permute', 'use_fused_rope', 'use_fused_softmax', 'use_group_limited_topk', 'use_multi_tensor_grad_clip', 'use_shared_expert_overlap', 'use_static_cuda_graph_buffers', 'use_te_fused_permute', 'use_te_fused_topk']
+Warning: d_latent (128) is < 1/4 of d_model (1024). This may degrade quality.
+INFO:_numbat_twu:[FUSIONS] Configuration: grad_clip=True, cross_entropy=True, liger_flce=True, softmax=True
+INFO:_numbat_twu:[MODEL] Layer pattern: first_k_dense=0, interval=None, dense=0, MoE=24
+INFO:_numbat_twu:[MODEL] Numbat layout: 0:GDN+DENSE 1:GDN+DENSE 2:GDN+MOE 3:MLA+MOE 4:GDN+MOE 5:GDN+MOE 6:GDN+MOE 7:MLA+MOE 8:GDN+MOE 9:GDN+MOE 10:GDN+MOE 11:MLA+MOE 12:GDN+MOE 13:GDN+MOE 14:GDN+MOE 15:MLA+MOE 16:GDN+MOE 17:GDN+MOE 18:GDN+MOE 19:MLA+MOE 20:GDN+MOE 21:GDN+MOE 22:GDN+MOE 23:MLA+DENSE
+WARNING:src.model.embedding_fix:Vocabulary sizes don't sum to vocab_size: 129280 != 131072. Adjusting reserved size.
+[FlashMLA] sm120 kernel tiers applied: FLASH_MLA_SM120_FWD_MMA_CFG=11, FLASH_MLA_SM120_BWD_MMA_CFG=9
+[FlashMLA] sm120 kernel tiers applied: FLASH_MLA_SM120_VARLEN_GRID=1
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.deepseek_moe:[MOE] Using Triton experts (Megatron-LM pattern) - original experts deleted
+INFO:src.moe.static_buffer_registry:[CausalMaskRegistry] Initialized with max_seq_len=4096, on-demand generation (no pre-allocation)
+INFO:src.model.deepseek_v3_model:[FUSIONS] FusedCrossEntropyLoss enabled for loss computation
+INFO:src.model.deepseek_v3_model:[FUSIONS] TritonFusedLinearCrossEntropyLoss enabled (verified 100%% accuracy, fullgraph compatible)
+INFO:src.model.deepseek_v3_model:[FUSIONS] TritonRMSNorm enabled (casting_mode=llama, replaced 53 layers)
+INIT_PEAK_MiB 17035.3505859375
+PARAMS 2192825296
+[FlashMLA] sm120 kernel ENGAGED (packed/varlen, cu_seqlens; direct token-major operands): q_head_dim=192 v_head_dim=128 heads=8
+0 {'auto': 11107.572263000066, 'old': 962.2826789998271, 'repeat': 887.5855390001561} losses [12.980451583862305, 12.980451583862305, 12.980451583862305] relative grad diff {'repeat': 0.009301505982875824, 'auto': 0.01001321617513895}
+1 {'repeat': 889.4281759999103, 'old': 866.5709130000323, 'auto': 852.0292959999551} losses [12.983783721923828, 12.983783721923828, 12.983783721923828] relative grad diff {'repeat': 0.009896723553538322, 'auto': 0.008255994878709316}
+2 {'auto': 828.4042099999169, 'old': 919.2230690000542, 'repeat': 871.1825649997991} losses [12.984304428100586, 12.984304428100586, 12.984304428100586] relative grad diff {'repeat': 0.00922798179090023, 'auto': 0.008691555820405483}
+3 {'old': 870.8481570001823, 'repeat': 858.8782099998298, 'auto': 855.9832189998815} losses [12.980992317199707, 12.980992317199707, 12.980992317199707] relative grad diff {'repeat': 0.010140986181795597, 'auto': 0.009947126731276512}
+4 {'repeat': 898.4674210000776, 'auto': 889.2433979999623, 'old': 877.4511359999906} losses [12.981317520141602, 12.981317520141602, 12.981317520141602] relative grad diff {'repeat': 0.009558957070112228, 'auto': 0.00806585792452097}
+5 {'old': 874.4669109998995, 'auto': 883.7393700000575, 'repeat': 868.8423580001654} losses [12.983818054199219, 12.983818054199219, 12.983818054199219] relative grad diff {'repeat': 0.009358104318380356, 'auto': 0.009834297932684422}
+6 {'old': 917.6609179999105, 'auto': 859.1656549999698, 'repeat': 833.6420739999539} losses [12.983219146728516, 12.983219146728516, 12.983219146728516] relative grad diff {'repeat': 0.010999307967722416, 'auto': 0.011028477922081947}
+7 {'old': 852.0250680001027, 'auto': 892.556710000008, 'repeat': 865.1288210000985} losses [12.981317520141602, 12.981317520141602, 12.981317520141602] relative grad diff {'repeat': 0.011120880022644997, 'auto': 0.01105403807014227}
+8 {'repeat': 841.4491579999321, 'auto': 860.241176000045, 'old': 891.9624249999742} losses [12.979560852050781, 12.979560852050781, 12.979560852050781] relative grad diff {'repeat': 0.00976161565631628, 'auto': 0.010280673392117023}
+9 {'old': 1064.122032999876, 'auto': 1012.8853620001337, 'repeat': 942.0684239998991} losses [12.979582786560059, 12.979582786560059, 12.979582786560059] relative grad diff {'repeat': 0.009238126687705517, 'auto': 0.010850434191524982}
+10 {'old': 894.6205999998256, 'repeat': 986.646114999985, 'auto': 890.3906289999668} losses [12.984206199645996, 12.984206199645996, 12.984206199645996] relative grad diff {'repeat': 0.008105206303298473, 'auto': 0.007520454470068216}
+11 {'repeat': 839.1924659999859, 'auto': 854.8317170000246, 'old': 865.6345449999208} losses [12.980939865112305, 12.980939865112305, 12.980939865112305] relative grad diff {'repeat': 0.009241708554327488, 'auto': 0.006863053422421217}
+12 {'repeat': 888.362356000016, 'old': 915.2403470000081, 'auto': 960.8398960001523} losses [12.983098030090332, 12.983098030090332, 12.983098030090332] relative grad diff {'repeat': 0.00945346150547266, 'auto': 0.009442225098609924}
+13 {'auto': 857.0342269999855, 'old': 857.9391169998871, 'repeat': 890.4075909999847} losses [12.981719970703125, 12.981719970703125, 12.981719970703125] relative grad diff {'repeat': 0.008824892342090607, 'auto': 0.00829711277037859}
+14 {'repeat': 852.3643799999263, 'auto': 950.978096999961, 'old': 927.9154480000216} losses [12.983792304992676, 12.983792304992676, 12.983792304992676] relative grad diff {'repeat': 0.007685929536819458, 'auto': 0.007966771721839905}
+15 {'old': 898.1510359999447, 'auto': 872.7479630001653, 'repeat': 841.2542290000147} losses [12.981553077697754, 12.981553077697754, 12.981553077697754] relative grad diff {'repeat': 0.009542113170027733, 'auto': 0.010139375925064087}
+GRAD repeat median 0.009405782911926508 max 0.011120880022644997 over 1% 3
+GRAD auto median 0.009638261515647173 max 0.01105403807014227 over 1% 6
+MEDIANS [891.9624249999742, 883.7393700000575, 865.1288210000985] wins 8 median paired savings ms 4.229970999858779 baseline jitter 32.46847400009756
+PEAK_MiB 49358.6240234375
+DONE

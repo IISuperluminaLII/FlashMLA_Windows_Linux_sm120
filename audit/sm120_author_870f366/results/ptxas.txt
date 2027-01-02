@@ -1,0 +1,11 @@
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb1ELb0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2i
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11ELb0ELb0EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2i
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for _ZN5flash6detail7mma_bwd28fmha_bwd_mma_dkdv_tma_kernelILi192ELi128ELb1ELi9ELb1EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_S6_PKfS8_PKiSA_PS4_SB_ifPfPK4int2i
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 232 registers, used 1 barriers, 8 bytes cumulative stack size

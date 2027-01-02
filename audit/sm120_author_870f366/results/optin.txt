@@ -1,0 +1,4 @@
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, before request, dynamic bytes=49152
+After request, dynamic bytes=101376
+PASS wrote all 101376 bytes in one block, verified final byte
+101377 bytes attribute request returned cudaErrorInvalidValue

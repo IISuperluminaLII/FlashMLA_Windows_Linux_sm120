@@ -1,0 +1,116 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=32, h_k=4, d=128, dv=128, causal=False, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.008020494133234024: pos [7469, 17, 37], -0.00482177734375 vs 0.0031987163238227367
+max rel err: 3660.0849609375: pos [3173, 5, 122], -0.003662109375 vs -5.529727786779404e-10
+16575411 out of 33554432 passed (49.50%)
+Cosine diff: 0.7816311386003452 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 1
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=32, h_k=4, d=128, dv=128, causal=True, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.4541015625: pos [4096, 19, 59], 0.1767578125 vs -0.27734375
+max rel err: 26245.1171875: pos [4097, 11, 108], -0.0262451171875 vs 0.0
+14165977 out of 33554432 passed (42.25%)
+Cosine diff: 0.7641350523704211 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 2
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=32, h_k=4, d=192, dv=128, causal=False, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.007752303499728441: pos [7592, 26, 61], 0.00469970703125 vs -0.0030525964684784412
+max rel err: 4821.41748046875: pos [5432, 15, 121], -0.004852294921875 vs -6.402842700481415e-09
+16879435 out of 33554432 passed (50.50%)
+Cosine diff: 0.8044092903785328 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 3
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=32, h_k=4, d=192, dv=128, causal=True, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.4609375: pos [4096, 2, 4], -0.2373046875 vs 0.2236328125
+max rel err: 115234.375: pos [1, 28, 39], 0.115234375 vs 0.0
+14194058 out of 33554432 passed (42.50%)
+Cosine diff: 0.761305021713318 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 4
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=32, h_k=4, d=128, dv=128, causal=False, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.008284533396363258: pos [3870, 21, 37], -0.004913330078125 vs 0.003371202852576971
+max rel err: 2848.16943359375: pos [309, 28, 65], 0.0028533935546875 vs 1.8335413187742233e-09
+16860358 out of 32280576 passed (52.25%)
+Cosine diff: 0.763747433539278 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 5
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=32, h_k=4, d=128, dv=128, causal=True, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.435546875: pos [3719, 1, 34], 0.158203125 vs -0.27734375
+max rel err: 113843.7109375: pos [0, 21, 113], -0.12353515625 vs -8.512870408594608e-08
+11891535 out of 32280576 passed (36.75%)
+Cosine diff: 0.8185966021340217 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 6
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=32, h_k=4, d=192, dv=128, causal=False, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.007722458802163601: pos [598, 29, 51], 0.0038299560546875 vs -0.003892502747476101
+max rel err: 3838.8837890625: pos [2933, 17, 107], -0.00469970703125 vs -2.2417953005060554e-07
+17298701 out of 32280576 passed (53.50%)
+Cosine diff: 0.7686034019277774 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 7
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=32, h_k=4, d=192, dv=128, causal=True, has_bwd=False, check_correctness=True
+`out` mismatch
+max abs err: 0.515625: pos [3719, 3, 93], -0.2265625 vs 0.2890625
+max rel err: 159079.6875: pos [0, 2, 68], 0.1953125 vs -2.2776657715439796e-07
+11835489 out of 32280576 passed (36.75%)
+Cosine diff: 0.8160811250630803 (threshold: 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/gqa.py", line 18, in <module>
+    t.test_flash_attention(2,s,s,varlen,32,4,d,128,causal,0,False,True)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 126, in test_flash_attention
+    assert check_is_allclose("out", out_flash, out_torch, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 8
+RESULT 0 8

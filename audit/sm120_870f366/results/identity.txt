@@ -1,0 +1,15 @@
+4d1a950a7518eef76baefcdcfa7bec37b57b51b167ed56d48d10ddd245ec0ff8  flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+1648057f329e74bc5a2bb8ec8a465a3c2f2089bc45d06c7365c4a6974bc328be  /home/shashankm/fmla_audit_870f366/v1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+aca55cab276068e7eeffc00c22da6cbf93bfcc1bd8b1c888cc74b7ff5be7d322  /home/shashankm/fmla_audit_870f366/base/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+f8449309a84e01ebf5361ecebbd2508c97e3a839fb89307a104ee5085df31e57  /home/shashankm/fmla_audit_870f366/installed.sass
+f8449309a84e01ebf5361ecebbd2508c97e3a839fb89307a104ee5085df31e57  /home/shashankm/fmla_audit_870f366/v1.sass
+		Function : _ZN5flash6detail7mma_bwd28fmha_bwd_mma_dkdv_tma_kernelILi192ELi128ELb1ELi9EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_S6_PKfS8_PKiSA_PS4_SB_ifPfPK4int2
+		Function : _ZN5flash6detail7mma_fwd23fmha_fwd_mma_tma_kernelILi192ELi128ELb1ELi11EEEv14CUtensorMap_stS3_PK13__nv_bfloat16S6_S6_PKiS8_PS4_PfifiPK4int2
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+Tue Dec 29 23:31:05 EST 2026
+name, uuid, driver_version, power.limit [W]
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, GPU-8458a740-0aea-740f-c13c-18b24003ad3b, 621.40, 600.00 W

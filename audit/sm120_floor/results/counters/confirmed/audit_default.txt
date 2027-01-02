@@ -1,0 +1,25 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T04:32:09 59101 63363 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/v14/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so e79562c892411fe4e23c40d73f10ff54e6795f1ca5fd178cf3e502b8bb433e33
+SETTINGS {}
+PASS packed QKV [3.0, 3.0] expected 3,3
+PASS packed KV [3.0, 3.0] expected 3,3
+PASS fixed d=128 nonfinite rows dQ/dK/dV [0, 0, 0]
+PASS causal 1:2 d=128 varlen=True dV [0.5, 0.5]
+PASS causal 1:2 d=128 varlen=False dV [0.5, 0.5]
+PASS fixed d=192 nonfinite rows dQ/dK/dV [0, 0, 0]
+PASS causal 1:2 d=192 varlen=True dV [0.5, 0.5]
+PASS causal 1:2 d=192 varlen=False dV [0.5, 0.5]
+PASS GQA 4:2 [0.0, 0.0, 1.0, 1.0]
+2027-01-02T04:32:13 57245 62237 1121 1151
+PASS FP64 unequal d=128 12 /12 max rel O,dQ,dK,dV [0.0020012842110057384, 0.0027998087407651987, 0.0028082014424754527, 0.0025250045574871974]
+PASS FP64 unequal d=192 12 /12 max rel O,dQ,dK,dV [0.0019972097533302725, 0.002915716091758094, 0.0029994240137754943, 0.0024864803896579705]
+PASS dense decode empty output
+FAIL dense decode empty LSE actual 1.0000000150474662e+30
+PASS sparse all-invalid output
+FAIL sparse all-invalid max actual -1.4426950497748728e+30
+sparse all-invalid LSE -inf
+FAILED CHECKS 2 ['dense decode empty LSE', 'sparse all-invalid max']
+2027-01-02T04:32:15 56312 63357 10 1151

@@ -1,0 +1,15 @@
+[INFO] fwd11_bwd9_grid compact: 20 boundaries, backward peak extra memory 233.0 MiB
+[INFO] fwd11_bwd9_grid padded: 257 boundaries, backward peak extra memory 321.4 MiB
+[TIER] replay ok=28 failed=0 known_preexisting=0
+[RESULT] 28/28 passed (0 [KNOWN] cases: kernels already wrong on compact boundaries, not counted)
+PASSED
+v1_test_varlen_fixed_boundaries replay exit status 0
+[KNOWN] aten_fallback d128 causal=1 tail_pad | padded==compact bits(o,lse,dk,dv)=False dq_ulp=True finite=False | vs fp32 ref o 1.58e-03 lse 4.77e-07 dq 3.32e-03 dk nan dv nan | COMPACT boundaries alone vs fp32 ref: ALREADY WRONG (finite=False o 1.6e-03 dq 3.3e-03 dk nan dv nan)
+[KNOWN] aten_fallback d128 causal=1 interior_zero | padded==compact bits(o,lse,dk,dv)=False dq_ulp=True finite=False | vs fp32 ref o 2.15e-03 lse 4.77e-07 dq 3.65e-03 dk nan dv nan | COMPACT boundaries alone vs fp32 ref: ALREADY WRONG (finite=False o 2.1e-03 dq 3.6e-03 dk nan dv nan)
+[KNOWN] aten_fallback d128 causal=1 tiny_segments | padded==compact bits(o,lse,dk,dv)=False dq_ulp=False finite=False | vs fp32 ref o 2.03e-03 lse 4.77e-07 dq 3.00e-03 dk nan dv nan | COMPACT boundaries alone vs fp32 ref: ALREADY WRONG (finite=False o 2.0e-03 dq nan dk nan dv nan)
+[FAILED] aten_fallback d128 causal=1 one_doc_pad64 | padded==compact bits(o,lse,dk,dv)=False dq_ulp=True finite=False | vs fp32 ref o 2.31e-03 lse 4.77e-07 dq 3.42e-03 dk nan dv 3.24e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[KNOWN] aten_fallback d128 causal=0 tiny_segments | padded==compact bits(o,lse,dk,dv)=False dq_ulp=True finite=False | vs fp32 ref o 2.08e-03 lse 4.77e-07 dq 3.29e-03 dk nan dv 1.98e-03 | COMPACT boundaries alone vs fp32 ref: ALREADY WRONG (finite=False o 2.1e-03 dq 3.3e-03 dk nan dv 2.0e-03)
+[TIER] replay ok=19 failed=1 known_preexisting=4
+[RESULT] 19/20 passed (4 [KNOWN] cases: kernels already wrong on compact boundaries, not counted)
+FAILED
+fallback1 replay exit status 1

@@ -1,0 +1,10 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T04:57:06 54255 62704 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/counter_opt/p1/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so 15bb23607f447e23d06606db1eb9cc0b362c5ae7066f18e45ebb4b7ff179fe4c
+settings {}
+PROFILE scattered max 4096 4096 tokens 16384 16384 heads 8
+2027-01-02T04:57:10 54188 61661 978 978
+DONE
+2027-01-02T04:57:13 54893 62681 11 1135

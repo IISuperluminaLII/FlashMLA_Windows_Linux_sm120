@@ -1,0 +1,44 @@
+--- a/csrc/sm120/prefill/dense/fmha_bwd_mma_sm120.cuh
++++ b/csrc/sm120/prefill/dense/fmha_bwd_mma_sm120.cuh
+@@ -444,7 +444,14 @@
+     // CFG=6: padded row base of this batch in the fragment-order dQ workspace (see kCoal above).
+     [[maybe_unused]] int rbase6 = 0;
+     if constexpr (kCoal) {
+-        for (int bb = 0; bb < b; ++bb) rbase6 += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
++        // In compact mode each warp sums disjoint sequence lengths.
++        if (vc.compact) {
++            int local = 0;
++            for (int bb = lane; bb < b; bb += 32)
++                local += (cu_q[bb+1] - cu_q[bb] + BM - 1) / BM;
++            rbase6 = __reduce_add_sync(0xffffffff, local) * BM;
++        } else
++            for (int bb = 0; bb < b; ++bb) rbase6 += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
+     }
+     const int sm = warp & 1, sn = warp >> 1;            // S/dP: q half x 16-key quarter
+     const int km = warp & 1, kn = warp >> 1;            // dK/dV: 32-key half x d quarter
+@@ -2098,7 +2105,10 @@
+     const int m_start = mb * BM;
+     if (m_start >= sq) return;
+     int rbase = 0;
+-    for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
++    // The non-reversed Q map already encodes the padded global Q-tile index.
++    if (vc.compact) rbase = (int(blockIdx.x) / num_heads - mb) * BM;
++    else
++        for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
+     const float* blk = acc + ((int64_t)(rbase + m_start) * num_heads + (int64_t)h * BM) * DQK;   // head block = h*BM rows in
+     constexpr int DQW = (DQK == 128) ? 32 : 24, QNF = DQW / 8;
+     constexpr int NCH = 8 * 2 * QNF * 2;          // 64-float chunks per block: (warp, m-tile, n-frag, half)
+@@ -2150,11 +2160,8 @@
+                                             const int2* __restrict__ tile_map) {
+     const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+     if (vc.b < 0) return;
+-    const int b = vc.b, h = vc.h, mb = vc.x;
+-    if (h >= num_heads) return;
+-    int rbase = 0;
+-    for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
+-    float4* blk = reinterpret_cast<float4*>(acc + ((int64_t)(rbase + mb * BM) * num_heads + (int64_t)h * BM) * DQK);
++    // Q map uses tile-major, head-minor order. One block per contiguous slab.
++    float4* blk = reinterpret_cast<float4*>(acc + (int64_t)blockIdx.x * BM * DQK);
+     const float4 z = make_float4(0.f, 0.f, 0.f, 0.f);
+     for (int i = threadIdx.x; i < BM * DQK / 4; i += blockDim.x) blk[i] = z;
+ }

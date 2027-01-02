@@ -1,0 +1,12 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:23:40 59128 63037 9 36
+Testing /home/shashankm/fmla_floor_870f366/v14 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/v14
+2027-01-02T03:23:40-05:00 initcheck WSL_available_MiB=63037 device_used_MiB=0
+========= ERROR SUMMARY: 0 errors
+2027-01-02T03:23:45-05:00 racecheck WSL_available_MiB=62959 device_used_MiB=0
+2027-01-02T03:23:45 59131 62868 104 888
+2027-01-02T03:23:49 55942 59058 4043 4240
+2027-01-02T03:23:54 55802 58847 4299 4340
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+Finished hazards
+2027-01-02T03:23:58 55220 63000 12 4340

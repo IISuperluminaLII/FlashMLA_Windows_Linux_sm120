@@ -1,0 +1,18 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_author_870f366/auto/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+CASE 4 4096 8 mixed
+[FWD-TIMING DQK=192 causal=1] warps=9216 tiles/warp=3.0 cycles/tile/warp=12789 | wait_K 14.2% QK 45.9% issue_K 1.2% mask+softmax 10.1% wait_V 2.0% PV 25.7% issue_V 0.8%
+[BWD-WALL kcfg=93] memset 0.121 ms | delta 0.733 ms | main 0.721 ms (grid 196608 CTAs) | CTA cycles total 3.478e+08 (mainloop share 21.6%) -> implied clock at 1 CTA/SM full occupancy 2565 MHz | globaltimer: real clock 2843 MHz, SM occupancy 90.2%
+[BWD-ISSUE] wall ns/tile: warp0 360 | warps4-7 avg 158 | all-warp avg 176
+[BWD-TIMING DQK=192 causal=1] warps=17408 tiles/warp=10.4 wall_ns/tile/warp=3321 | issue(L1) 5.3% wait_full_q 48.7% S+dP 14.4% VJP+slabs 2.4% B1_barrier 0.1% dV 6.3% dO_handoff 0.1% dK 8.6% dQ_gemm 7.8% reds 6.2%
+DONE
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_author_870f366/auto/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+CASE 4 4096 8 uniform
+[FWD-TIMING DQK=192 causal=1] warps=8192 tiles/warp=16.5 cycles/tile/warp=11754 | wait_K 9.1% QK 49.2% issue_K 1.3% mask+softmax 9.7% wait_V 2.1% PV 27.7% issue_V 0.9%
+[BWD-WALL kcfg=93] memset 0.192 ms | delta 31.413 ms | main 1.592 ms (grid 2048 CTAs) | CTA cycles total 6.684e+08 (mainloop share 39.0%) -> implied clock at 1 CTA/SM full occupancy 2233 MHz | globaltimer: real clock 2433 MHz, SM occupancy 91.8%
+[BWD-ISSUE] wall ns/tile: warp0 419 | warps4-7 avg 384 | all-warp avg 340
+[BWD-TIMING DQK=192 causal=1] warps=16384 tiles/warp=65.0 wall_ns/tile/warp=1960 | issue(L1) 17.4% wait_full_q 2.0% S+dP 25.0% VJP+slabs 4.7% B1_barrier 0.2% dV 12.3% dO_handoff 0.3% dK 18.2% dQ_gemm 14.9% reds 5.0%
+DONE

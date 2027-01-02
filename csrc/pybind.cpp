@@ -1217,6 +1217,10 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("sparse_prefill_fwd", &sparse_prefill_fwd);
     m.def("sparse_prefill_bwd", &sparse_prefill_bwd);
     m.attr("__flash_mla_variant__") = kFlashMlaVariantName;
+#ifdef FLASH_MLA_BUILD_SM120
+    m.attr("__sm120_native_stats__") = true;
+    m.attr("__sm120_internal_workspace__") = true;
+#endif
     // Build opt-in visibility: tests/benches assert the FP8 tensor-math tiers (SPARSE_DECODE_CFG
     // 5/6) are really compiled in rather than silently running the bf16-math fallback.
 #ifdef FLASH_MLA_SM120_FP8_MMA

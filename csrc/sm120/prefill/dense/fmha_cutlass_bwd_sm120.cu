@@ -1,4 +1,5 @@
 #include "interface.h"
+#include "sm120/prefill/dense/sm120_dense_layout.h"
 
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAStream.h>
@@ -70,7 +71,7 @@
 static int fmha_bwd_mma_cfg() {
   static const int kCfg = []() {
     const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_CFG");
-    int v = (e == nullptr) ? 0 : std::atoi(e);
+    int v = (e == nullptr) ? 9 : std::atoi(e);
     return v < 0 ? 0 : (v > 9 ? 9 : v);
   }();
   return kCfg;
@@ -102,6 +103,8 @@ static void run_fmha_bwd_mma_cfg(const c10::cuda::CUDAStream& stream, at::Tensor
     const char* e = std::getenv("FLASH_MLA_SM120_BWD_MMA_DIAG_NOB1");
     return e != nullptr && e[0] == '1';
   }();
+  if (fmha_bwd_mma_cfg() != 9 || !kTmaOk || kDiagNoRed || kDiagNoB1 || kDiagTiming)
+    lse = lse.contiguous();
   if (kDiagNoRed && fmha_bwd_mma_cfg() == 9 && kTmaOk) {   // diag 91 (WRONG dQ): the CFG=9 tile without the dQ reductions
     flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 91>(
         stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
@@ -113,6 +116,7 @@ static void run_fmha_bwd_mma_cfg(const c10::cuda::CUDAStream& stream, at::Tensor
     return e != nullptr && e[0] == '1';
   }();
   if (kDiagNoExp && kTmaOk) {
+    lse = lse.contiguous();
     flash::detail::mma_bwd::launch_fmha_bwd_mma<DQK, 128, kCausal, 90>(
         stream, d_o, q, k, v, o, lse, cu_q, cu_kv, dq, dk, dv, softmax_scale, max_seqlen_q,
         max_seqlen_kv, workspace_buffer);
@@ -210,7 +214,7 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
                   at::Tensor v, at::Tensor o, at::Tensor lse,
                   at::Tensor cumulative_seqlen_q, at::Tensor cumulative_seqlen_kv,
                   at::Tensor dq, at::Tensor dk, at::Tensor dv,
-  float softmax_scale, int max_seqlen_q, int total_seqlen_kv) {
+  float softmax_scale, int max_seqlen_q, int max_seqlen_kv) {
   static constexpr bool IsVarlen = std::is_same_v<Varlen, true_type>;
   static constexpr bool IsMla = std::is_same_v<Mla, true_type>;
   static constexpr bool IsCausal =
@@ -232,25 +236,36 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
 
   const auto stream = c10::cuda::getCurrentCUDAStream();
 
+  // Use the forward's sequence-contiguous LSE layout only on MMA. Normalize
+  // again at tier selection if a pointer forces the aligned TMA path to fall back.
+  const char* mma = std::getenv("FLASH_MLA_SM120_BWD_MMA");
+  if (!((!mma || mma[0] != '0') &&
+        lse.dim() == 2 && lse.stride(0) == 1 && lse.stride(1) == q.size(0)))
+    lse = lse.contiguous();
+
   // Check head dimensions for WMMA kernel compatibility
   const int head_dim = q.size(-1);
   const int num_heads = q.size(1);
-  const int batch_size = cumulative_seqlen_q.size(0) - 1;
+  TORCH_CHECK(k.size(1) == num_heads && v.size(1) == num_heads,
+              "SM120 dense backward requires equal Q, K and V head counts");
+  if (q.size(0) == 0 || k.size(0) == 0) {
+    dq.zero_();
+    dk.zero_();
+    dv.zero_();
+    return;
+  }
+  // Both API modes supply the maximum length of ONE KV sequence. Dividing
+  // by batch size here drops entire KV tiles on fixed-length batches.
 
   // WMMA kernel supports both varlen and non-varlen modes
   // Requirements: head_dim == 128, bf16, non-MLA
   bool can_use_wmma = !IsMla &&
                       head_dim == 128 &&
                       max_seqlen_q > 0 &&
-                      total_seqlen_kv > 0 &&
+                      max_seqlen_kv > 0 &&
                       q.scalar_type() == at::ScalarType::BFloat16;
 
   if (can_use_wmma) {
-    // CUDA-graph-safe max_seqlen_kv: total_seqlen_kv already carries Python's max_seqlen_kv (the
-    // per-seq max). Reading cu_seqlens on the host (device->host copy + sync) is ILLEGAL during
-    // CUDA-graph capture (max-autotune uses CUDA graphs), so use the passed value directly.
-    int max_seqlen_kv = IsVarlen ? total_seqlen_kv : (total_seqlen_kv / batch_size);
-
     // raw mma.sync two-kernel-split backward (DEFAULT ON; opt out FLASH_MLA_SM120_BWD_MMA=0).
     // Atomic-free -> writes bf16 dq/dk/dv DIRECTLY (no fp32 scratch, no .to() copy).
     {
@@ -270,6 +285,7 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
       }
     }
 
+    lse = lse.contiguous();
     // WMMA fallback path uses fp32 atomic accumulation (dq) + fp32->bf16 cast.
     auto dq_float = at::zeros_like(dq, dq.options().dtype(at::kFloat));
     auto dk_float = at::zeros_like(dk, dk.options().dtype(at::kFloat));
@@ -337,9 +353,6 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
       }();
       if (kUseMmaBwd && head_dim == 192 && v.size(-1) == 128 &&
           q.scalar_type() == at::ScalarType::BFloat16) {
-        // CUDA-graph-safe: total_seqlen_kv == Python's max_seqlen_kv; a device->host copy of
-        // cu_seqlens is illegal during CUDA-graph capture (max-autotune).
-        int max_seqlen_kv = IsVarlen ? total_seqlen_kv : (total_seqlen_kv / batch_size);
         // FLASH_MLA_SM120_BWD_MMA_CFG: 0 = two-kernel split, 1 = single-kernel dQ via
         // cp.reduce.async.bulk, 2 = single-kernel dQ via red.v2, 3 = CFG=2 with the 8-warp
         // CTA, 4 = FROST-structured 8-math-warp kernel (see fmha_bwd_mma_cfg() above for the
@@ -351,15 +364,13 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
       }
     }
 
+    lse = lse.contiguous();
     static const bool kUseFusedMlaBwd = []() {
       const char* e = std::getenv("FLASH_MLA_SM120_FUSED_MLA_BWD");
       return (e == nullptr) || (e[0] != '0');  // unset/anything-but-0 => ON; "0" => OFF
     }();
     if (kUseFusedMlaBwd && head_dim == 192 && v.size(-1) == 128 &&
         q.scalar_type() == at::ScalarType::BFloat16) {
-      // CUDA-graph-safe: total_seqlen_kv == Python's max_seqlen_kv; a device->host copy of
-      // cu_seqlens is illegal during CUDA-graph capture (max-autotune).
-      int max_seqlen_kv = IsVarlen ? total_seqlen_kv : (total_seqlen_kv / batch_size);
       auto dq_float = at::zeros_like(dq, dq.options().dtype(at::kFloat));
       auto dk_float = at::empty_like(dk, dk.options().dtype(at::kFloat));
       auto dv_float = at::empty_like(dv, dv.options().dtype(at::kFloat));
@@ -389,7 +400,7 @@ void call_run_fmha_bwd([[maybe_unused]] Mask mask, [[maybe_unused]] Varlen is_va
       cumulative_seqlen_kv,
       softmax_scale,
       max_seqlen_q,
-      total_seqlen_kv);
+      max_seqlen_kv);
 }
 
 
@@ -410,6 +421,17 @@ void FMHACutlassSM120BwdRun(at::Tensor workspace_buffer, at::Tensor d_o, at::Ten
   if(scalar_type_in == at::ScalarType::BFloat16 && scalar_type_out == at::ScalarType::BFloat16) {
     using Element = cutlass::bfloat16_t;
     using ElementOut = cutlass::bfloat16_t;
+
+    const char* mma = std::getenv("FLASH_MLA_SM120_BWD_MMA");
+    const bool strided = (!mma || mma[0] != '0') && fmha_bwd_mma_cfg() == 9 && head_dim_vo == 128 &&
+                         (head_dim_qk == 128 || head_dim_qk == 192);
+    flash::detail::normalize_boundaries(cumulative_seqlen_q, cumulative_seqlen_kv, q);
+    flash::detail::check_dense_index_range(q, k, strided);
+    flash::detail::normalize_dense_input(q, strided);
+    flash::detail::normalize_dense_input(k, strided);
+    flash::detail::normalize_dense_input(v, strided);
+    flash::detail::normalize_dense_input(o, false);
+    flash::detail::normalize_dense_input(d_o, false);
 
     auto apply_config = [&](auto fn) {
       if (mask_mode == MaskMode::kCausal) {

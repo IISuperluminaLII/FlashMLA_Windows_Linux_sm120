@@ -148,12 +148,39 @@ __device__ __forceinline__ void fence_proxy_async_shared() {
     asm volatile("fence.proxy.async.shared::cta;\n" ::: "memory");
 }
 
+// TMA lays out one tile as [dim/64][rows][64] BF16. The outer coordinate
+// advances 128 bytes in global memory, combining the previous per-chunk
+// requests without changing the swizzle or the mbarrier transaction count.
+__device__ __forceinline__ void tma_load_tile(uint32_t sa, const CUtensorMap* map,
+                                              int h, int token, uint32_t mb) {
+    asm volatile("cp.async.bulk.tensor.4d.shared::cluster.global.mbarrier::complete_tx::bytes "
+                 "[%0], [%1, {%2, %3, %4, %5}], [%6];"
+                 :: "r"(sa), "l"(map), "r"(0), "r"(h), "r"(token), "r"(0), "r"(mb) : "memory");
+}
+
+inline CUtensorMap make_bwd_tensormap(const at::Tensor& t, int dim, int heads, int rows) {
+    alignas(64) CUtensorMap map;
+    const cuuint64_t dims[] = {64, cuuint64_t(heads), cuuint64_t(t.size(0)), cuuint64_t(dim / 64)};
+    const cuuint64_t strides[] = {2 * cuuint64_t(heads > 1 ? t.stride(1) : dim),
+                                  2 * cuuint64_t(t.size(0) > 1 ? t.stride(0) : heads * dim), 128};
+    const cuuint32_t box[] = {64, 1, cuuint32_t(rows), cuuint32_t(dim / 64)};
+    const cuuint32_t unit[] = {1, 1, 1, 1};
+    const auto encode = mma_fwd::fwd_tensormap_encoder();
+    TORCH_CHECK(encode, "SM120 backward requires cuTensorMapEncodeTiled");
+    const CUresult rc = encode(&map, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, 4, t.data_ptr(), dims, strides, box, unit,
+                               CU_TENSOR_MAP_INTERLEAVE_NONE, CU_TENSOR_MAP_SWIZZLE_128B,
+                               CU_TENSOR_MAP_L2_PROMOTION_L2_128B, CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE);
+    TORCH_CHECK(rc == CUDA_SUCCESS, "SM120 backward tensor map encoding failed, rc=", int(rc));
+    return map;
+}
+
 // ---- Preprocess: delta[token,head] = sum_d O*dO (over DVO) ------------------
 // FA-2 computes this ONCE in a separate pass (Algo 2 line 4); doing it inline in the main
 // kernels forced the O tile to stay resident in smem -> blocked cp.async. One warp/token.
+template<bool Native>
 __global__ void fmha_bwd_mma_delta_kernel(
     const __nv_bfloat16* __restrict__ o, const __nv_bfloat16* __restrict__ d_o,
-    float* __restrict__ delta, int n_th, int dvo) {
+    float* __restrict__ delta, int n_th, int dvo, int heads, int seq) {
     const int warps = blockDim.x / 32;
     const int fid = blockIdx.x * warps + threadIdx.x / 32;   // flat (token*num_heads + head)
     const int lane = threadIdx.x % 32;
@@ -169,7 +196,10 @@ __global__ void fmha_bwd_mma_delta_kernel(
     }
     #pragma unroll
     for (int off = 16; off > 0; off >>= 1) s += __shfl_xor_sync(0xffffffff, s, off);
-    if (lane == 0) delta[fid] = s;
+    if (lane == 0) {
+        const int pos = Native ? ((fid % heads) * seq + fid / heads) : fid;
+        delta[pos] = s;
+    }
 }
 
 constexpr int BM_M = 16, BM_N = 8, BM_K = 16;     // mma shape
@@ -226,13 +256,14 @@ template <int DQK, int BM, int kCfg> __host__ __device__ constexpr size_t bw_dq_
 template <int kThr = BW_THREADS>
 __device__ __forceinline__ void bg2s(__nv_bfloat16* dst, const __nv_bfloat16* src,
                                      int seq_start, int start, int rows, int num_heads,
-                                     int head_idx, int dim) {
+                                     int head_idx, int dim, int pitch = 0, int head_pitch = 0) {
     const int tid = threadIdx.x;
-    const int stride_token = num_heads * dim;
+    const int stride_token = pitch ? pitch : num_heads * dim;
+    const int stride_head = head_pitch ? head_pitch : dim;
     const int vec = dim / 8;
     for (int i = tid; i < rows * vec; i += kThr) {
         int r = i / vec, c = (i % vec) * 8;
-        const __nv_bfloat16* s = src + (seq_start + start + r) * stride_token + head_idx * dim + c;
+        const __nv_bfloat16* s = src + int64_t(seq_start + start + r) * stride_token + head_idx * stride_head + c;
         *reinterpret_cast<int4*>(dst + swz(r, c, dim)) = *reinterpret_cast<const int4*>(s);
     }
 }
@@ -395,7 +426,18 @@ enum BwDiagPhase { BWD_T_ISSUE = 0, BWD_T_WAITQ, BWD_T_SDP, BWD_T_VJP, BWD_T_B1,
 // order: a lane's 2 floats of n-frags 2j and 2j+1 are adjacent -> one 16-B reduction per pair (8-12 LSU
 // instructions per lane per tile instead of 16); (c) dV/dK/dQ: every fragment load of a k-step issued
 // back-to-back before its mma group (one exposed ldmatrix latency per k-step, not per n-frag pair).
-template <int DQK, int DVO, bool kCausal, int kAddr = 0, bool kDiagNoRed = false, bool kCoal = false, bool kSdp = false, bool kDiagTiming = false, bool kOpt8 = false, bool kTma = false, bool kDiagNoB1 = false, bool kDiagNoExp = false>
+// For a document with length L the prefix floor((cu[b]+b*(BM-1))/BM)
+// grows by at least floor((L+BM-1)/BM) tiles. A fixed ceil(max_sq/BM)
+// pitch also fits each document. Select one formula for the entire call
+// from the smaller closed-form allocation bound. No scan or host read.
+template<int BM>
+__device__ __forceinline__ int64_t dq_doc_base(int b, int q0, int pitch_tiles) {
+    static_assert(BM > 0 && (BM & (BM-1)) == 0);
+    return pitch_tiles ? int64_t(b) * pitch_tiles * BM
+                       : ((int64_t(q0) + int64_t(b) * (BM-1)) & -int64_t(BM));
+}
+
+template <int DQK, int DVO, bool kCausal, int kAddr = 0, bool kDiagNoRed = false, bool kCoal = false, bool kSdp = false, bool kDiagTiming = false, bool kOpt8 = false, bool kTma = false, bool kDiagNoB1 = false, bool kDiagNoExp = false, bool Native = false, bool Direct = false, bool HeadFirst = false, bool FixedBase = false>
 __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     const __nv_bfloat16* __restrict__ q, const __nv_bfloat16* __restrict__ k,
     const __nv_bfloat16* __restrict__ v, const __nv_bfloat16* __restrict__ d_o,
@@ -405,7 +447,8 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     int num_heads, float scale, float* __restrict__ dq_acc,
     [[maybe_unused]] const CUtensorMap* __restrict__ tmq = nullptr,     // kTma (CFG=9): Q tensor map (param space)
     [[maybe_unused]] const CUtensorMap* __restrict__ tmdo = nullptr,    // kTma (CFG=9): dO tensor map
-    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted KV-block grid (nullptr = legacy grid)
+    const int2* __restrict__ tile_map = nullptr, int seq = 0, __nv_bfloat16* __restrict__ dq_direct = nullptr,
+    int4 kv_strides = {}, int pitch_tiles = 0) {   // varlen tile-compacted KV-block grid (nullptr = legacy grid)
     using C = Bw4<DQK, DVO>;
     static_assert(!kTma || (kAddr == 1 && kCoal && kOpt8), "CFG=9 (TMA loader) is built on the CFG=8 tile");
     constexpr int BM  = C::BM;                  // q rows per tile: 32 @192 / 64 @128
@@ -428,7 +471,16 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
                   "CFG=4 striped loader: every thread issues the same number of 16-B granules");
     static_assert(2 * BM <= kThreads, "CFG=4 loader: lse/delta rows are issued one per thread");
 
-    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    mma_fwd::VarlenCta vc;
+    if constexpr (HeadFirst) {
+        // Group adjacent heads without interleaving all batches' dQ workspaces.
+        const int groups = num_heads / int(gridDim.x);
+        const int batch_id = int(blockIdx.z) / groups;
+        const int head = (int(blockIdx.z) % groups) * int(gridDim.x) + int(blockIdx.x);
+        vc = {batch_id, int(blockIdx.y), int(gridDim.y), head, false};
+    } else {
+        vc = mma_fwd::varlen_cta(tile_map, num_heads);
+    }
     if (vc.b < 0) return;   // unused entry of the tile-compacted grid
     const int b = vc.b, h = vc.h, nb = vc.x;
     [[maybe_unused]] long long tcta0 = 0;
@@ -442,8 +494,13 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     const int n_size = min(BW_BN, skv - n_start);
     const int tid = threadIdx.x, warp = tid / 32, lane = tid % 32;
     // CFG=6: padded row base of this batch in the fragment-order dQ workspace (see kCoal above).
-    [[maybe_unused]] int rbase6 = 0;
-    if constexpr (kCoal) {
+    [[maybe_unused]] std::conditional_t<FixedBase && !Direct && !HeadFirst, int64_t, int> rbase6 = 0;
+    // Direct writes own the first 64 rows. Later 32-row workspace tiles fit
+    // inside [q0, q1) even after padding, so no prefix over prior docs is needed.
+    if constexpr (Direct) rbase6 = q0 - BW_BN;
+    else if constexpr (HeadFirst) rbase6 = q0;
+    else if constexpr (FixedBase) rbase6 = dq_doc_base<BM>(b, q0, pitch_tiles);
+    else if constexpr (kCoal) {
         for (int bb = 0; bb < b; ++bb) rbase6 += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
     }
     const int sm = warp & 1, sn = warp >> 1;            // S/dP: q half x 16-key quarter
@@ -460,15 +517,15 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     float* lseS   = reinterpret_cast<float*>(smem_raw + C::kLseOff);                   // [2][BM]
     float* deltaS = reinterpret_cast<float*>(smem_raw + C::kDeltaOff);                 // [2][BM]
     const uint32_t mbar = cvta_shared(smem_raw + C::kMbarOff);
-    auto full_q  = [&](int s) { return mbar + 8 * s; };          // stage s landed (Q + lse + delta; + dO @192): 256 noinc arrivals
+    auto full_q  = [&](int s) { return mbar + 8 * s; };          // Q (+ dO @192), plus statistics on the striped path
     auto empty_q = [&](int s) { return mbar + 16 + 8 * s; };     // stage s consumed: 8 elected arrivals (after dK; dV precedes it)
     [[maybe_unused]] const uint32_t full_do = mbar + 32, empty_do = mbar + 40;   // @128 only: the single dO stage
 
     // ---- prologue ---------------------------------------------------------------------
     if (tid == 0) {
-        // CFG<=8: one noinc arrival per issuing thread. CFG=9: the 2*BM lse/delta threads' noinc arrivals
-        // plus thread 0's expect_tx arrival (the TMA boxes complete the phase as tx bytes).
-        constexpr uint32_t kFullQCount = kTma ? static_cast<uint32_t>(2 * BM + 1) : static_cast<uint32_t>(kThreads);
+        // CFG<=8: one noinc arrival per issuing thread. The TMA path only counts
+        // thread 0's expect_tx arrival. Each warp reads its own statistics.
+        constexpr uint32_t kFullQCount = kTma ? 1u : static_cast<uint32_t>(kThreads);
         constexpr uint32_t kFullDoCount = kTma ? 1u : static_cast<uint32_t>(kThreads);
         bw_mbar_init(full_q(0), kFullQCount);  bw_mbar_init(full_q(1), kFullQCount);
         bw_mbar_init(empty_q(0), kWarps);   bw_mbar_init(empty_q(1), kWarps);
@@ -495,24 +552,20 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
     // lse / delta row; then ONE noinc arrive on the stage's full barrier (fires when all of this
     // thread's prior cp.async have landed). Loops stay rolled (an unrolled loader hoists its
     // address invariants across the mainloop and eats registers, fwd rung-8 lesson).
-    // CFG=9 (kTma): thread 0 alone issues one rank-3 tensor-map box {64 cols, head h, BM rows} per 64-column
-    // chunk into the chunk-major SWIZZLE_128B image ([chunk][BM][64], row granules XOR-swizzled exactly like
+    // CFG=9 (kTma): thread 0 issues one rank-4 box per tensor into the chunk-major
+    // SWIZZLE_128B image ([chunk][BM][64], row granules XOR-swizzled exactly like
     // swz on a 64-wide row; tests/_probe_tma_tensormap.cu). Rows past the tensor end arrive as zeros, rows of
     // the next sequence as its data: the tile's [W1] arm zeroes rows >= m_size before any read (see there).
-    auto issue_q = [&, tmq, tmdo](int t) {   // Q (+ dO @192) + lse + delta of tile t -> stage t & 1
+    auto issue_q = [&, tmq, tmdo](int t) {   // Q (+ dO @192) of tile t -> stage t & 1
         const int s = t & 1, m0 = (mb0 + t) * BM, msz = min(BM, sq - m0);
         __nv_bfloat16* Qst = Qbuf + s * (BM * DQK);
         if constexpr (kTma) {
             if (tid == 0) {
                 mma_fwd::mbar_arrive_expect_tx(full_q(s), static_cast<uint32_t>((BM * DQK + ((C::NDO == 2) ? BM * DVO : 0)) * 2));
-                #pragma unroll
-                for (int ch = 0; ch < DQK / 64; ++ch)
-                    mma_fwd::tma_load_3d(cvta_shared(Qst + ch * (BM * 64)), tmq, ch * 64, h, q0 + m0, full_q(s));
+                tma_load_tile(cvta_shared(Qst), tmq, h, q0 + m0, full_q(s));
                 if constexpr (C::NDO == 2) {
                     __nv_bfloat16* dOst = dObuf + s * (BM * DVO);
-                    #pragma unroll
-                    for (int ch = 0; ch < DVO / 64; ++ch)
-                        mma_fwd::tma_load_3d(cvta_shared(dOst + ch * (BM * 64)), tmdo, ch * 64, h, q0 + m0, full_q(s));
+                    tma_load_tile(cvta_shared(dOst), tmdo, h, q0 + m0, full_q(s));
                 }
             }
         } else {
@@ -538,23 +591,25 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             }
         }
         }   // end of the CFG<=8 striped Q / dO loaders
+        // TMA uses direct register loads for LSE and delta at the start of the tile.
+        if constexpr (kTma) return;
         if (tid < BM) {
             const int r = tid, rs = (r < msz) ? r : (msz - 1);
-            bw_cp_ca4_zfill(cvta_shared(lseS + s * BM + r), lse + (int64_t)(q0 + m0 + rs) * num_heads + h, (r < msz) ? 4u : 0u);
+            bw_cp_ca4_zfill(cvta_shared(lseS + s * BM + r), lse + (Native ? (int64_t)h * seq + (q0 + m0 + rs)
+                                       : (int64_t)(q0 + m0 + rs) * num_heads + h), (r < msz) ? 4u : 0u);
         } else if (tid < 2 * BM) {
             const int r = tid - BM, rs = (r < msz) ? r : (msz - 1);
-            bw_cp_ca4_zfill(cvta_shared(deltaS + s * BM + r), delta + (int64_t)(q0 + m0 + rs) * num_heads + h, (r < msz) ? 4u : 0u);
+            bw_cp_ca4_zfill(cvta_shared(deltaS + s * BM + r), delta + (Native ? (int64_t)h * seq + (q0 + m0 + rs)
+                                       : (int64_t)(q0 + m0 + rs) * num_heads + h), (r < msz) ? 4u : 0u);
         }
-        if (!kTma || tid < 2 * BM) bw_cp_async_mbar_arrive_noinc(full_q(s));
+        bw_cp_async_mbar_arrive_noinc(full_q(s));
     };
     [[maybe_unused]] auto issue_do = [&, tmdo](int t) {   // @128: dO of tile t -> the single dO stage
         const int m0 = (mb0 + t) * BM, msz = min(BM, sq - m0);
         if constexpr (kTma) {
             if (tid == 0) {
                 mma_fwd::mbar_arrive_expect_tx(full_do, static_cast<uint32_t>(BM * DVO * 2));
-                #pragma unroll
-                for (int ch = 0; ch < DVO / 64; ++ch)
-                    mma_fwd::tma_load_3d(cvta_shared(dObuf + ch * (BM * 64)), tmdo, ch * 64, h, q0 + m0, full_do);
+                tma_load_tile(cvta_shared(dObuf), tmdo, h, q0 + m0, full_do);
             }
             return;
         }
@@ -572,14 +627,13 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
 
     // tile 0 -> stage 0 (both stages virgin: no empty wait); it lands while K/V are staged below
     if (nt > 0) { issue_q(0); if constexpr (C::NDO == 1) issue_do(0); }
-    bg2s<kThreads>(Ks, k, kv0, n_start, n_size, num_heads, h, DQK);
-    bg2s<kThreads>(Vs, v, kv0, n_start, n_size, num_heads, h, DVO);
-    for (int i = tid; i < (BW_BN - n_size) * DQK; i += kThreads) {
-        int r = n_size + i / DQK, c = i % DQK; Ks[swz(r, c, DQK)] = __float2bfloat16(0.f);
-    }
-    for (int i = tid; i < (BW_BN - n_size) * DVO; i += kThreads) {
-        int r = n_size + i / DVO, c = i % DVO; Vs[swz(r, c, DVO)] = __float2bfloat16(0.f);
-    }
+    bg2s<kThreads>(Ks, k, kv0, n_start, n_size, num_heads, h, DQK, kv_strides.x, kv_strides.y);
+    bg2s<kThreads>(Vs, v, kv0, n_start, n_size, num_heads, h, DVO, kv_strides.z, kv_strides.w);
+    // Match the 16-byte input granules when clearing the final partial KV tile.
+    for (int i = tid; i < (BW_BN - n_size) * (DQK / 8); i += kThreads)
+        reinterpret_cast<int4*>(Ks + n_size * DQK)[i] = make_int4(0, 0, 0, 0);
+    for (int i = tid; i < (BW_BN - n_size) * (DVO / 8); i += kThreads)
+        reinterpret_cast<int4*>(Vs + n_size * DVO)[i] = make_int4(0, 0, 0, 0);
     __syncthreads();   // [P1] Ks / Vs staged (incl. the zero-filled key tail)
     // V register-resident as the dP B fragments of this warp's 16 keys: Vr[d][0..1] = n-frag
     // keys sn*16 + 0..7, Vr[d][2..3] = keys sn*16 + 8..15 (the K x4 n-pair address formula);
@@ -865,8 +919,23 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         constexpr uint32_t QCB5 = kTma ? static_cast<uint32_t>(BM * 128) : 128u, OCB5 = QCB5;                      // one 64-column block of a Q / dO stage
         constexpr uint32_t QROW16 = kTma ? 2048u : KROW16, OROW16 = kTma ? 2048u : static_cast<uint32_t>(16 * DVO * 2), LROW16 = static_cast<uint32_t>(16 * BW_BN * 2), LROW8 = LROW16 / 2u;
         const int m_start = (mb0 + n) * BM, m_size = min(BM, sq - m_start);
-        const float* lseSs = lseS + S * BM;
-        const float* deltaSs = deltaS + S * BM;
+        // Read the two per-row scalars directly into registers. The native
+        // layout places adjacent query rows together for each head. Start
+        // these loads before the Q wait to overlap them with the two GEMMs.
+        float stats[RM][4];
+        if constexpr (kTma) {
+            const int64_t base = Native ? int64_t(h) * seq + q0 + m_start
+                                        : int64_t(q0 + m_start) * num_heads + h;
+            const int stride = Native ? 1 : num_heads;
+            #pragma unroll
+            for (int mm = 0; mm < RM; ++mm) {
+                const int ra = ra5 + mm * BM_M, rb = ra + 8;
+                stats[mm][0] = ra < m_size ? lse[base + ra * stride] : INFINITY;
+                stats[mm][1] = rb < m_size ? lse[base + rb * stride] : INFINITY;
+                stats[mm][2] = ra < m_size ? delta[base + ra * stride] : 0.f;
+                stats[mm][3] = rb < m_size ? delta[base + rb * stride] : 0.f;
+            }
+        }
 
         // [L1] tile n+1 -> stage S^1 one tile ahead (WAR on the empty phase of tile n-1, as CFG=4).
         // kOpt8: moved after B1(n) (see below), where the WAR wait is already satisfied by every warp.
@@ -886,7 +955,12 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
             // GEMM reads them (CTA-uniform branch, at most one tile per CTA), so no foreign value -- and no
             // foreign inf/NaN -- can enter this sequence's dK / dV / dQ. (@128: dO has its own barrier.)
             if (m_size < BM) {
-                if constexpr (C::NDO == 1) bw_mbar_wait(full_do, n & 1);
+                if constexpr (C::NDO == 1) {
+                    bw_mbar_wait(full_do, n & 1);
+                    // The single dO stage was read by every warp for dV(n-1).
+                    // Order those reads before zeroing the reused tail in place.
+                    if (n > 0) __syncthreads();
+                }
                 constexpr int GQ = DQK / 8, GO = DVO / 8;
                 __nv_bfloat16* Qz = Qbuf + S * (BM * DQK);
                 __nv_bfloat16* Oz = dObuf + ((C::NDO == 2) ? S : 0) * (BM * DVO);
@@ -974,8 +1048,10 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         #pragma unroll
         for (int mm = 0; mm < RM; ++mm) {
             const int ra = ra5 + mm * BM_M, rb = ra + 8;
-            const float lsea = (ra < m_size) ? lseSs[ra] : INFINITY, lseb = (rb < m_size) ? lseSs[rb] : INFINITY;
-            const float da = (ra < m_size) ? deltaSs[ra] : 0.f, db = (rb < m_size) ? deltaSs[rb] : 0.f;
+            const float lsea = kTma ? stats[mm][0] : (ra < m_size ? lseS[S * BM + ra] : INFINITY);
+            const float lseb = kTma ? stats[mm][1] : (rb < m_size ? lseS[S * BM + rb] : INFINITY);
+            const float da = kTma ? stats[mm][2] : (ra < m_size ? deltaS[S * BM + ra] : 0.f);
+            const float db = kTma ? stats[mm][3] : (rb < m_size ? deltaS[S * BM + rb] : 0.f);
             #pragma unroll
             for (int nn = 0; nn < 2; ++nn) {
                 const int c0 = sn * 16 + nn * BM_N + (lane % 4) * 2, gca = c0, gcb = c0 + 1;
@@ -1147,6 +1223,23 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
         #pragma unroll
         for (int mb = 0; mb < 2; ++mb) {
             const int ra = qm * 32 + mb * BM_M + (lane / 4), rb = ra + 8;
+            if constexpr (Direct) {
+                // In causal self-attention the first BN queries can only see keys
+                // in KV tile zero. There is no cross-CTA sum for these rows.
+                if (m_start < BW_BN) {
+                    const int col = qn * DQW + (lane % 4) * 2;
+                    #pragma unroll
+                    for (int nf = 0; nf < QNF; ++nf) {
+                        if (ra < m_size)
+                            *reinterpret_cast<__nv_bfloat162*>(dq_direct + ((int64_t)(q0+m_start+ra)*num_heads+h)*DQK + col + nf*8) =
+                                __floats2bfloat162_rn(dQp[mb][nf][0],dQp[mb][nf][1]);
+                        if (rb < m_size)
+                            *reinterpret_cast<__nv_bfloat162*>(dq_direct + ((int64_t)(q0+m_start+rb)*num_heads+h)*DQK + col + nf*8) =
+                                __floats2bfloat162_rn(dQp[mb][nf][2],dQp[mb][nf][3]);
+                    }
+                    continue;
+                }
+            }
             float* ga = dq_acc + ((int64_t)(q0 + m_start + ra) * num_heads + h) * DQK + qn * DQW + (lane % 4) * 2;
             float* gb = dq_acc + ((int64_t)(q0 + m_start + rb) * num_heads + h) * DQK + qn * DQW + (lane % 4) * 2;
             if constexpr (kDiagNoRed) {
@@ -1243,7 +1336,7 @@ __device__ __forceinline__ void fmha_bwd_mma_dkdv_cfg4_body(
 // CFG=9 entry (diag 93 = CFG=9 with the per-phase timing): the CFG=8 tile with the Q / dO tensor maps as
 // __grid_constant__ parameters (cp.async.bulk.tensor reads the descriptor from param space). A separate
 // entry so the CFG<=8 kernel's parameter layout (and SASS) is untouched.
-template <int DQK, int DVO, bool kCausal, int kCfg>
+template <int DQK, int DVO, bool kCausal, int kCfg, bool Native = false, bool Direct = false, bool HeadFirst = false>
 __global__ void __launch_bounds__(BW4_THREADS)
 fmha_bwd_mma_dkdv_tma_kernel(
     const __grid_constant__ CUtensorMap tmq, const __grid_constant__ CUtensorMap tmdo,
@@ -1253,10 +1346,11 @@ fmha_bwd_mma_dkdv_tma_kernel(
     const int* __restrict__ cu_q, const int* __restrict__ cu_kv,
     __nv_bfloat16* __restrict__ dk, __nv_bfloat16* __restrict__ dv,
     int num_heads, float scale, float* __restrict__ dq_acc,
-    const int2* __restrict__ tile_map = nullptr) {   // varlen tile-compacted grid (nullptr = legacy grid)
+    const int2* __restrict__ tile_map, int seq, __nv_bfloat16* __restrict__ dq_direct,
+    int4 kv_strides, int pitch_tiles) {   // varlen tile-compacted grid (nullptr = legacy grid)
     static_assert(kCfg == 9 || kCfg == 93 || kCfg == 92 || kCfg == 91 || kCfg == 90, "fmha_bwd_mma_dkdv_tma_kernel is the CFG=9 entry (and its diags 93 / 92 / 91 / 90) only");
-    fmha_bwd_mma_dkdv_cfg4_body<DQK, DVO, kCausal, 1, (kCfg == 91), true, false, (kCfg == 93), true, true, (kCfg == 92), (kCfg == 90)>(
-        q, k, v, d_o, lse, delta, cu_q, cu_kv, dk, dv, num_heads, scale, dq_acc, &tmq, &tmdo, tile_map);
+    fmha_bwd_mma_dkdv_cfg4_body<DQK, DVO, kCausal, 1, (kCfg == 91), true, false, (kCfg == 93), true, true, (kCfg == 92), (kCfg == 90), Native, Direct, HeadFirst, (kCfg == 9)>(
+        q, k, v, d_o, lse, delta, cu_q, cu_kv, dk, dv, num_heads, scale, dq_acc, &tmq, &tmdo, tile_map, seq, dq_direct, kv_strides, pitch_tiles);
 }
 
 // ============================================================================
@@ -2085,11 +2179,11 @@ __global__ void fmha_bwd_mma_dq_convert_kernel(const float* __restrict__ acc,
 // c = ((warp*2 + mt)*QNF + nf)*2 + half holds lane*2 + {0,1} = dQ[row][col] with
 // row = qm(warp)*32 + mt*16 + half*8 + lane/4, col = qn(warp)*DQW + nf*8 + (lane%4)*2 -- the exact
 // red.v2 pattern of fmha_bwd_mma_dkdv_cfg4_body<kCoal>. Coalesced float2 reads, bf162 writes.
-template <int DQK, int BM, bool kV4 = false>
+template <int DQK, int BM, bool kV4 = false, bool FixedBase = false>
 __global__ void fmha_bwd_mma_dq_unscramble_kernel(const float* __restrict__ acc,
                                                   __nv_bfloat16* __restrict__ dq,
                                                   const int* __restrict__ cu_q, int num_heads,
-                                                  const int2* __restrict__ tile_map = nullptr) {
+                                                  const int2* __restrict__ tile_map, int pitch_tiles) {
     const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
     if (vc.b < 0) return;   // unused entry of the tile-compacted grid
     const int b = vc.b, h = vc.h, mb = vc.x;
@@ -2097,8 +2191,9 @@ __global__ void fmha_bwd_mma_dq_unscramble_kernel(const float* __restrict__ acc,
     const int q0 = cu_q[b], sq = cu_q[b + 1] - q0;
     const int m_start = mb * BM;
     if (m_start >= sq) return;
-    int rbase = 0;
-    for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
+    std::conditional_t<FixedBase, int64_t, int> rbase = 0;
+    if constexpr (FixedBase) rbase = dq_doc_base<BM>(b, q0, pitch_tiles);
+    else for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
     const float* blk = acc + ((int64_t)(rbase + m_start) * num_heads + (int64_t)h * BM) * DQK;   // head block = h*BM rows in
     constexpr int DQW = (DQK == 128) ? 32 : 24, QNF = DQW / 8;
     constexpr int NCH = 8 * 2 * QNF * 2;          // 64-float chunks per block: (warp, m-tile, n-frag, half)
@@ -2140,21 +2235,75 @@ __global__ void fmha_bwd_mma_dq_unscramble_kernel(const float* __restrict__ acc,
     }
 }
 
+// CFG 9, DQK=192: the previous pass packs 3 eight-column fragments per warp.
+// Read each pair as float4, then the odd fragment as float2. Reorder locally
+// so each final global store covers eight adjacent BF16 values in one row.
+__global__ void fmha_dq_store_192(const float* __restrict__ acc,
+        __nv_bfloat16* __restrict__ dq, const int* __restrict__ cu, int heads,
+        const int2* __restrict__ map, bool direct, int pitch_tiles) {
+    // The KV pass visits packed documents in increasing order. Start the
+    // conversion at the last tile to reuse recently accumulated dQ in L2.
+    mma_fwd::VarlenCta vc;
+    if (map) {
+        const int flat = int(gridDim.x - 1 - blockIdx.x);
+        const int2 tile = map[flat / heads];
+        vc = {tile.x, tile.y, 0, flat % heads, true};
+    } else {
+        vc = mma_fwd::varlen_cta(nullptr, heads);
+    }
+    if (vc.b < 0) return;
+    const int start = cu[vc.b] + vc.x * 32;
+    const int size = cu[vc.b+1] - start;
+    if (size <= 0) return;
+    const int64_t row = direct ? int64_t(start - BW_BN)
+                               : dq_doc_base<32>(vc.b, start - vc.x * 32, pitch_tiles) + vc.x * 32;
+    const float* src = acc + (row * heads + vc.h * 32) * 192;
+    __shared__ __align__(16) __nv_bfloat162 local[32 * 96];
+    const int t = threadIdx.x, w = t / 32, lane = t & 31;
+    #pragma unroll
+    for (int g=0; g<4; ++g) {
+        const float* run = src + (w * 4 + g) * 192;
+        const float4 a = reinterpret_cast<const float4*>(run)[lane];
+        const float2 b = reinterpret_cast<const float2*>(run + 128)[lane];
+        const int r = g * 8 + lane / 4;
+        const int c = w * 12 + lane % 4;
+        const int x = (r & 7) * 4;
+        local[r*96 + (c ^ x)]       = __floats2bfloat162_rn(a.x, a.y);
+        local[r*96 + ((c+4) ^ x)]   = __floats2bfloat162_rn(a.z, a.w);
+        local[r*96 + ((c+8) ^ x)]   = __floats2bfloat162_rn(b.x, b.y);
+    }
+    __syncthreads();
+    #pragma unroll
+    for (int j=0; j<3; ++j) {
+        const int i = t + j * 256, r = i / 24, v = i % 24;
+        if (r < size) {
+            auto dst = dq + ((int64_t)(start+r)*heads + vc.h)*192;
+            reinterpret_cast<uint4*>(dst)[v] =
+                reinterpret_cast<const uint4*>(local + r*96)[v ^ (r & 7)];
+        }
+    }
+}
+
 // ---- Varlen tile-compacted grid: zero ONLY the used blocks of the fragment-order dQ workspace ------------
 // With a fixed-size boundary tensor the closed-form workspace bound carries batch * (BM-1) slack rows (K = 1024
 // boundaries over 16384 tokens: 607 MiB bound, ~150 MiB used; the whole-bound memset was 0.166 ms of a 0.9 ms
 // backward). One CTA per (q-tile map entry, head) clears its own BM x DQK block -- exactly the blocks the main
 // kernel reduces into and the un-scramble kernel reads (same rbase prefix, same h * BM head offset).
-template <int DQK, int BM>
+template <int DQK, int BM, bool FixedBase>
 __global__ void fmha_bwd_mma_dq_zero_kernel(float* __restrict__ acc, const int* __restrict__ cu_q, int num_heads,
-                                            const int2* __restrict__ tile_map) {
-    const mma_fwd::VarlenCta vc = mma_fwd::varlen_cta(tile_map, num_heads);
-    if (vc.b < 0) return;
-    const int b = vc.b, h = vc.h, mb = vc.x;
-    if (h >= num_heads) return;
-    int rbase = 0;
-    for (int bb = 0; bb < b; ++bb) rbase += ((cu_q[bb + 1] - cu_q[bb]) + BM - 1) / BM * BM;
-    float4* blk = reinterpret_cast<float4*>(acc + ((int64_t)(rbase + mb * BM) * num_heads + (int64_t)h * BM) * DQK);
+                                            const int2* __restrict__ tile_map, bool direct, int pitch_tiles) {
+    // The main pass starts at the first document. Clear its tiles last
+    // so the initial reductions can hit the recently written cache lines.
+    const unsigned flat = FixedBase ? gridDim.x - 1 - blockIdx.x : blockIdx.x;
+    const int2 tile = tile_map[flat / num_heads];
+    if (tile.x < 0) return;
+    int64_t row = int64_t(flat) * BM;
+    if (direct)
+        row = int64_t(cu_q[tile.x] + tile.y * BM - BW_BN) * num_heads + int(flat % num_heads) * BM;
+    else if constexpr (FixedBase)
+        row = (dq_doc_base<BM>(tile.x, cu_q[tile.x], pitch_tiles) + tile.y * BM) * num_heads
+              + int(flat % num_heads) * BM;
+    float4* blk = reinterpret_cast<float4*>(acc + row * DQK);
     const float4 z = make_float4(0.f, 0.f, 0.f, 0.f);
     for (int i = threadIdx.x; i < BM * DQK / 4; i += blockDim.x) blk[i] = z;
 }
@@ -2182,13 +2331,29 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
     const auto op = reinterpret_cast<const __nv_bfloat16*>(o.data_ptr());
     const auto dop = reinterpret_cast<const __nv_bfloat16*>(d_o.data_ptr());
     const auto lp = lse.data_ptr<float>();
+    const bool native = (kCfg == 9) && !lse.is_contiguous();
+    TORCH_CHECK(lse.is_contiguous() || (native && lse.stride(0) == 1 && lse.stride(1) == total_q),
+                "bad LSE stride for SM120 backward");
     const auto cq = cu_q.data_ptr<int>(); const auto ck = cu_kv.data_ptr<int>();
 
     // CFG>=1: fp32 dQ accumulator = the caller's per-call workspace (flash_mla_interface.py
     // allocates >= 4*bs*max_seqlen_qo_aligned*H*DQK bytes per call as a fresh torch.empty ->
     // cudagraph_trees-safe), laid out [total_q][num_heads][DQK] from offset 0 -- the same
     // flat indexing the bf16 dq uses -- and zeroed here (memset nodes are capture-legal).
-    // Stream order: memset -> delta -> dKdV+dQ kernel -> convert.
+    // Both delta and zeroing precede the main kernel on the same stream.
+    auto delta = at::empty({total_q, num_heads}, q.options().dtype(at::kFloat));
+    const auto dp = delta.data_ptr<float>();
+    auto compute_delta = [&]() {
+        const int n_th = total_q * num_heads;
+        const int tpb = 256;                          // 8 warps -> 8 tokens/block
+        const int gb = (n_th + (tpb / 32) - 1) / (tpb / 32);
+        if (native)
+            fmha_bwd_mma_delta_kernel<true><<<gb, tpb, 0, stream.stream()>>>(op, dop, dp, n_th, DVO, num_heads, total_q);
+        else
+            fmha_bwd_mma_delta_kernel<false><<<gb, tpb, 0, stream.stream()>>>(op, dop, dp, n_th, DVO, num_heads, total_q);
+        C10_CUDA_CHECK(cudaGetLastError());
+    };
+
     float* dq_acc = nullptr;
     [[maybe_unused]] int64_t acc_elems = 0;
     [[maybe_unused]] at::Tensor umap_t;            // varlen tile-compacted q-tile map (CFG>=6 workspace tiles)
@@ -2202,20 +2367,41 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
     // capacity needed is bounded by batch * ceil(max_sq/BM) * BM rows (no host sync on cu_seqlens).
     [[maybe_unused]] constexpr bool kCoalWs = (kCfg >= 6 && kCfg != 95);
     [[maybe_unused]] constexpr int BM6 = Bw4<DQK, DVO>::BM;
+    bool direct = false;
+    int pitch_tiles = 0;
     if constexpr (kCfg >= 1) {
-        // FIXED-SIZE BOUNDARY TENSORS (2026-11-13): the layout is the cumulative tile-padded one (rbase6 = the prefix
-        // of ceil(sq/BM)*BM), so the rows really used are sum_b ceil(sq_b/BM)*BM. Two closed-form bounds hold without
-        // reading cu_seqlens: (1) batch * ceil(max_sq/BM)*BM (exact for a uniform batch), (2) every sequence pads by at
+        // CFG9 assigns each document a padded interval. Earlier kernels compute a prefix of the actual
+        // tile counts. Two closed-form bounds cover the padded intervals without
+        // reading cu_seqlens on the host. (1) batch * ceil(max_sq/BM)*BM (exact for a uniform batch), (2) every sequence pads by at
         // most BM-1 rows and each term is a BM multiple -> floor((total_q + batch*(BM-1)) / BM) * BM. Both are >= the
         // exact sum; for a uniform batch (1) IS the exact sum, so min(1, 2) == (1) there (memset bytes unchanged);
         // with zero-length padded boundaries (batch >> documents) (2) is the total-token bound.
         const int64_t rows_uniform = (int64_t)batch * (((int64_t)max_sq + BM6 - 1) / BM6) * BM6;
         const int64_t rows_total = (((int64_t)total_q + (int64_t)batch * (BM6 - 1)) / BM6) * BM6;
-        acc_elems = kCoalWs ? std::min(rows_uniform, rows_total) * num_heads * DQK
+        if constexpr (kCoalWs) {
+            // Do not assume matching Q/KV boundaries from shapes alone.
+            // Only an identical device pointer proves self-attention during graph replay.
+            const bool self = kCfg == 9 && kCausal && DQK == 192 && native && cq == ck &&
+                              total_q == k.size(0) && (reinterpret_cast<uintptr_t>(dq.data_ptr()) & 15) == 0 &&
+                              total_q < int64_t(batch) * max_sq;
+            umap_t = mma_fwd::make_varlen_tile_map(stream, cu_q, batch, total_q, max_sq, BM6, false,
+                                                    num_heads, n_ut, self ? BW_BN / BM6 : 0);
+            umap = n_ut > 0 ? reinterpret_cast<const int2*>(umap_t.data_ptr()) : nullptr;
+            direct = self && umap;
+        }
+        if constexpr (kCfg == 9) {
+            if (!direct && rows_uniform <= rows_total)
+                pitch_tiles = int((int64_t(max_sq) + BM6 - 1) / BM6);
+        }
+        acc_elems = kCoalWs && !direct ? std::min(rows_uniform, rows_total) * num_heads * DQK
                             : (int64_t)total_q * num_heads * DQK;
         const int64_t acc_bytes = acc_elems * (int64_t)sizeof(float);
         TORCH_CHECK(workspace_buffer.is_cuda() && workspace_buffer.device() == q.device(),
                     "flash_mla sm120 bwd CFG=1: workspace_buffer must live on q's CUDA device");
+        // The SM120 wrapper defers sizing to the selected kernel. A caller
+        // supplying a nonempty workspace still gets the original bounds check.
+        if (!workspace_buffer.numel())
+            workspace_buffer = at::empty({acc_elems}, q.options().dtype(at::kFloat));
         TORCH_CHECK(workspace_buffer.numel() * workspace_buffer.element_size() >= acc_bytes,
                     "flash_mla sm120 bwd CFG=1: workspace_buffer too small for the fp32 dQ accumulator: need ",
                     acc_bytes, " bytes (total_q=", total_q, " x heads=", num_heads, " x DQK=", DQK,
@@ -2225,15 +2411,13 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         dq_acc = reinterpret_cast<float*>(workspace_buffer.data_ptr());
         TORCH_CHECK((reinterpret_cast<uintptr_t>(dq_acc) & 15) == 0,
                     "flash_mla sm120 bwd CFG=1: workspace_buffer must be 16B-aligned (cp.reduce.async.bulk destination)");
-        if constexpr (kCoalWs) {
-            // q-tile map of the fragment-order workspace (BM6 rows per tile over cu_q); n_ut == 0 -> legacy grids
-            umap_t = mma_fwd::make_varlen_tile_map(stream, cu_q, batch, total_q, max_sq, BM6, false, num_heads, n_ut);
-            umap = (n_ut > 0) ? reinterpret_cast<const int2*>(umap_t.data_ptr()) : nullptr;
-        }
+        // Read O while it is still hot and keep the zeroed accumulator
+        // resident until dQ reductions. Preserve diagnostic phase ordering.
+        if constexpr (kCfg == 9) compute_delta();
         if (umap != nullptr) {
             if constexpr (kCoalWs) {
-                fmha_bwd_mma_dq_zero_kernel<DQK, BM6><<<dim3(static_cast<unsigned>(n_ut) * num_heads, 1, 1), dim3(256), 0, stream.stream()>>>(
-                    dq_acc, cq, num_heads, umap);
+                fmha_bwd_mma_dq_zero_kernel<DQK, BM6, (kCfg == 9)><<<dim3(static_cast<unsigned>(n_ut) * num_heads, 1, 1), dim3(256), 0, stream.stream()>>>(
+                    dq_acc, cq, num_heads, umap, direct, pitch_tiles);
                 C10_CUDA_CHECK(cudaGetLastError());
             }
         } else {
@@ -2241,38 +2425,47 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         }
     }
 
-    // Preprocess: delta[token,head] = sum_d O*dO. One pass; frees the O smem tile in the
-    // two main kernels so they can cp.async-pipeline the looped operand.
     tmark(1);
-    auto delta = at::empty({total_q, num_heads}, q.options().dtype(at::kFloat));
-    const auto dp = delta.data_ptr<float>();
-    {
-        const int n_th = total_q * num_heads;
-        const int tpb = 256;                          // 8 warps -> 8 tokens/block
-        const int gb = (n_th + (tpb / 32) - 1) / (tpb / 32);
-        fmha_bwd_mma_delta_kernel<<<gb, tpb, 0, stream.stream()>>>(op, dop, dp, n_th, DVO);
-    }
-
+    if constexpr (kCfg != 9) compute_delta();
     tmark(2);
     {   // Kernel A: dK/dV, grid over KV blocks
         const int nblocks = (max_skv + BW_BN - 1) / BW_BN;
         dim3 grid(nblocks, num_heads, batch);
-        // Varlen tile-compacted KV-block grid (env opt-in; mma_fwd::varlen_cta). KV block 0 walks the most queries
+        // Compact KV-block grid (mma_fwd::varlen_cta). KV block 0 walks the most queries
         // under a causal mask, so the ascending order is already longest-first.
         int n_ct = 0;
         const at::Tensor tmap_t = mma_fwd::make_varlen_tile_map(stream, cu_kv, batch, k.size(0), max_skv, BW_BN, false, num_heads, n_ct);
         const int2* tmap = (n_ct > 0) ? reinterpret_cast<const int2*>(tmap_t.data_ptr()) : nullptr;
-        if (n_ct > 0) grid = dim3(static_cast<unsigned>(n_ct) * num_heads, 1, 1);   // x = tile * heads + head
+        if (n_ct > 0) grid = mma_fwd::compact_attention_grid(n_ct, num_heads);
         size_t smem = (BW_BN * DQK + BW_BN * DVO + 2 * BM * DQK + 2 * BM * DVO) * sizeof(__nv_bfloat16) + (2 * BM) * sizeof(float);
         if constexpr (kCfg >= 1) smem += bw_dq_phase_smem<DQK, BM, kCfg>();   // + sDS (+ sDQh at CFG=1)
         if constexpr (kCfg >= 4) smem = bw4_smem<DQK, DVO>();                  // CFG=4: its own map (Bw4<>)
-        if constexpr (kCfg == 9 || (kCfg >= 90 && kCfg <= 93)) {   // CFG=9 and its diags: Q / dO through rank-3 tensor maps (box = one BM-row tile x 64 cols)
-            const CUtensorMap tmq = mma_fwd::fwd_make_kv_tensormap(q, DQK, num_heads, BM6);
-            const CUtensorMap tmdo = mma_fwd::fwd_make_kv_tensormap(d_o, DVO, num_heads, BM6);
+        if constexpr (kCfg == 9 || (kCfg >= 90 && kCfg <= 93)) {   // CFG=9 and its diags: Q and dO each use a single rank-4 box
+            const CUtensorMap tmq = make_bwd_tensormap(q, DQK, num_heads, BM6);
+            const CUtensorMap tmdo = make_bwd_tensormap(d_o, DVO, num_heads, BM6);
             auto kern = fmha_bwd_mma_dkdv_tma_kernel<DQK, DVO, kCausal, kCfg>;
-            cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+            if constexpr (kCfg == 9)
+                if (native) kern = fmha_bwd_mma_dkdv_tma_kernel<DQK, DVO, kCausal, 9, true>;
+            if constexpr (kCfg == 9 && kCausal && DQK == 192) {
+                if (direct) {
+                    kern = fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true>;
+                } else if (native && !n_ct && max_sq % BM6 == 0 && total_q == int64_t(batch) * max_sq &&
+                           nblocks <= 65535 && num_heads >= 8 && num_heads <= 32) {
+                    // Adjacent heads expose independent work on medium-size MHA.
+                    // Bound the working set and keep the original order for wide MHA.
+                    int span = std::min(num_heads, 16);
+                    while (num_heads % span) --span;
+                    if (span > 1 && int64_t(batch) * (num_heads / span) <= 65535) {
+                        grid = dim3(span, nblocks, batch * (num_heads / span));
+                        kern = fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, false, true>;
+                    }
+                }
+            }
+            C10_CUDA_CHECK(cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem));
             kern<<<grid, dim3(BW4_THREADS), smem, stream.stream()>>>(tmq, tmdo, qp, kp, vp, dop, lp, dp, cq, ck,
-                reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, dq_acc, tmap);
+                reinterpret_cast<__nv_bfloat16*>(dk.data_ptr()), reinterpret_cast<__nv_bfloat16*>(dv.data_ptr()), num_heads, scale, dq_acc, tmap, total_q,
+                reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()),
+                make_int4(int(k.stride(0)), int(k.stride(1)), int(v.stride(0)), int(v.stride(1))), pitch_tiles);
         } else {
         auto kern = fmha_bwd_mma_dkdv_kernel<DQK, DVO, kCausal, kCfg>;
         cudaFuncSetAttribute(kern, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
@@ -2314,8 +2507,14 @@ void launch_fmha_bwd_mma(const c10::cuda::CUDAStream& stream,
         dim3 grid(qtiles, num_heads, batch);
         if (n_ut > 0) grid = dim3(static_cast<unsigned>(n_ut) * num_heads, 1, 1);   // the q-tile map built before the zeroing above
         constexpr bool kV4Ws = ((kCfg >= 8 && kCfg != 95) || kCfg == 94);   // 9 / 93 included by the first term
-        fmha_bwd_mma_dq_unscramble_kernel<DQK, BM6, kV4Ws><<<grid, dim3(256), 0, stream.stream()>>>(
-            dq_acc, reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), cq, num_heads, umap);
+        if (kCfg == 9 && DQK == 192 &&
+            (reinterpret_cast<uintptr_t>(dq.data_ptr()) & 15) == 0) {
+            fmha_dq_store_192<<<grid, dim3(256), 0, stream.stream()>>>(
+                dq_acc, reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), cq, num_heads, umap, direct, pitch_tiles);
+        } else {
+            fmha_bwd_mma_dq_unscramble_kernel<DQK, BM6, kV4Ws, (kCfg == 9)><<<grid, dim3(256), 0, stream.stream()>>>(
+                dq_acc, reinterpret_cast<__nv_bfloat16*>(dq.data_ptr()), cq, num_heads, umap, pitch_tiles);
+        }
         C10_CUDA_CHECK(cudaGetLastError());
     } else if constexpr (kCfg >= 1) {   // Convert: bf16 dq = fp32 accumulator. Kernel B is NOT launched.
         const bool vec = (reinterpret_cast<uintptr_t>(dq.data_ptr()) & 15) == 0;   // dq_acc checked above

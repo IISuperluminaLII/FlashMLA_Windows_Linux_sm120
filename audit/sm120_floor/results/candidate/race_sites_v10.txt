@@ -1,0 +1,29 @@
+/home/shashankm/fmla_floor_870f366/v10/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+fmha_bwd_mma_dkdv_tma_kernel<192,128,1,9,1,0,1> reported writers ['0x1510', '0x1650', '0x5980', '0x5a80', '0x9600', '0x9700'] unique readers 8
+fmha_bwd_mma_dkdv_tma_kernel<192,128,1,9,1,1,0> reported writers ['0x13c0', '0x1500', '0x5880', '0x5980', '0x9a80', '0x9b80'] unique readers 8
+fmha_bwd_mma_dkdv_tma_kernel<128,128,1,9,1,0,0> reported writers ['0x1410', '0x1550', '0x5ed0', '0x5fd0', '0xa900', '0xaa00'] unique readers 16
+fmha_fwd_mma_tma_kernel<128,128,1,11,0,0,0> reported writers ['0x6540', '0x6570', '0x65b0', '0x65c0'] unique readers 32
+  static 00d60 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 01040 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 067f0 @P0 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 06a00 STS.128 [R12+0x8000], RZ
+  static 06a30 STS.128 [R20+0x8000], RZ
+  static 06a70 STS.128 [R14+0x8000], RZ
+  static 06a80 STS.128 [R60+0x8000], RZ
+  static 06c40 STS.128 [R3+0x8000], RZ
+  static 06c50 STS.128 [R5+0x8000], RZ
+  static 06ce0 @!P0 STS.128 [R6+0x8000], RZ
+  static 06d00 BAR.SYNC.DEFER_BLOCKING 0x0
+fmha_fwd_mma_tma_kernel<192,128,1,11,0,0,1> reported writers ['0x8020'] unique readers 8
+  static 00f40 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 012b0 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 07b80 @P0 BAR.SYNC.DEFER_BLOCKING 0x0
+  static 07db0 STS.128 [R21+0xc000], RZ
+  static 07de0 STS.128 [R171+0xc000], RZ
+  static 07e20 STS.128 [R169+0xc000], RZ
+  static 07e30 STS.128 [R173+0xc000], RZ
+  static 07fb0 STS.128 [R12+0xc000], RZ
+  static 07fc0 STS.128 [R14+0xc000], RZ
+  static 08050 @!P0 STS.128 [R15+0xc000], RZ
+  static 08070 BAR.SYNC.DEFER_BLOCKING 0x0
+Kernel matches 5 without assuming equality of instrumented and on-disk PCs

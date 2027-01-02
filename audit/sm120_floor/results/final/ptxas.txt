@@ -1,0 +1,31 @@
+ptxas info    : Function properties for void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, true>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, int const*, int const*, __nv_bfloat16*, float*, int, float, int, int2 const*, int, int, int)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 241 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, true, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, int const*, int const*, __nv_bfloat16*, float*, int, float, int, int2 const*, int, int, int)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 251 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<192, 128, true, 11, true, false, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, int const*, int const*, __nv_bfloat16*, float*, int, float, int, int2 const*, int, int, int)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 252 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_fwd::fmha_fwd_mma_tma_kernel<192, 128, true, 11, false, false, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, int const*, int const*, __nv_bfloat16*, float*, int, float, int, int2 const*, int, int, int)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, false, true>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, int const*, int const*, __nv_bfloat16*, __nv_bfloat16*, int, float, float*, int2 const*, int, __nv_bfloat16*, int4)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 230 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, true, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, int const*, int const*, __nv_bfloat16*, __nv_bfloat16*, int, float, float*, int2 const*, int, __nv_bfloat16*, int4)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 238 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, true, false, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, int const*, int const*, __nv_bfloat16*, __nv_bfloat16*, int, float, float*, int2 const*, int, __nv_bfloat16*, int4)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 232 registers, used 1 barriers, 8 bytes cumulative stack size
+--
+ptxas info    : Function properties for void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<192, 128, true, 9, false, false, false>(CUtensorMap_st, CUtensorMap_st, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, int const*, int const*, __nv_bfloat16*, __nv_bfloat16*, int, float, float*, int2 const*, int, __nv_bfloat16*, int4)
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 240 registers, used 1 barriers, 8 bytes cumulative stack size

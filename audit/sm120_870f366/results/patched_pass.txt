@@ -1,0 +1,34 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[OK] fwd11_bwd9_grid d192 causal=1 tail_pad | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.93e-03 lse 9.54e-07 dq 2.53e-03 dk 3.16e-03 dv 3.18e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=1 interior_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.97e-03 lse 9.54e-07 dq 4.28e-03 dk 3.39e-03 dv 2.54e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=1 leading_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.99e-03 lse 9.54e-07 dq 3.09e-03 dk 2.40e-03 dv 3.02e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=1 tiny_segments | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.88e-03 lse 9.54e-07 dq 5.21e-03 dk 3.98e-03 dv 2.87e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=1 one_doc_pad64 | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.72e-03 lse 9.54e-07 dq 3.38e-03 dk 3.23e-03 dv 2.61e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=1 tile_exact | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.50e-03 lse 4.77e-07 dq 3.31e-03 dk 2.89e-03 dv 3.31e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 tail_pad | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.60e-03 lse 9.54e-07 dq 3.04e-03 dk 2.73e-03 dv 3.42e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 interior_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.59e-03 lse 9.54e-07 dq 3.16e-03 dk 2.96e-03 dv 3.57e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 leading_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.09e-03 lse 9.54e-07 dq 2.99e-03 dk 3.30e-03 dv 3.34e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 tiny_segments | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.83e-03 lse 4.77e-07 dq 3.63e-03 dk 5.96e-03 dv 2.99e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 one_doc_pad64 | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 4.03e-03 lse 9.54e-07 dq 3.24e-03 dk 3.45e-03 dv 3.89e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d192 causal=0 tile_exact | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.58e-03 lse 9.54e-07 dq 2.79e-03 dk 2.93e-03 dv 3.03e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 tail_pad | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.58e-03 lse 9.54e-07 dq 3.32e-03 dk 4.48e-03 dv 2.83e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 interior_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.15e-03 lse 9.54e-07 dq 3.65e-03 dk 2.15e-03 dv 4.82e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 leading_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 1.92e-03 lse 4.77e-07 dq 3.94e-03 dk 3.34e-03 dv 3.19e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 tiny_segments | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.03e-03 lse 9.54e-07 dq 3.00e-03 dk 2.54e-03 dv 2.76e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 one_doc_pad64 | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.31e-03 lse 9.54e-07 dq 2.83e-03 dk 3.20e-03 dv 3.24e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=1 tile_exact | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.25e-03 lse 9.54e-07 dq 3.01e-03 dk 3.85e-03 dv 3.26e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 tail_pad | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.04e-03 lse 9.54e-07 dq 2.89e-03 dk 2.99e-03 dv 3.67e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 interior_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.47e-03 lse 9.54e-07 dq 3.25e-03 dk 2.81e-03 dv 3.77e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 leading_zero | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.41e-03 lse 9.54e-07 dq 3.01e-03 dk 2.67e-03 dv 3.51e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 tiny_segments | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 2.08e-03 lse 9.54e-07 dq 3.29e-03 dk 5.84e-03 dv 1.98e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 one_doc_pad64 | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 4.01e-03 lse 9.54e-07 dq 3.18e-03 dk 3.07e-03 dv 4.21e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[OK] fwd11_bwd9_grid d128 causal=0 tile_exact | padded==compact bits(o,lse,dk,dv)=True dq_ulp=True finite=True | vs fp32 ref o 3.19e-03 lse 9.54e-07 dq 2.63e-03 dk 3.51e-03 dv 4.16e-03 | COMPACT boundaries alone vs fp32 ref: ok
+[INFO] fwd11_bwd9_grid compact: 20 boundaries, backward peak extra memory 233.0 MiB
+[INFO] fwd11_bwd9_grid padded: 257 boundaries, backward peak extra memory 321.4 MiB
+[OK] fwd11_bwd9_grid workspace scales with total tokens: padded K=257 peak 321.4 MiB (limit 1024 MiB; bs*max_seqlen layout = 6168 MiB)
+[OK] fwd11_bwd9_grid padded == compact at the trainer shape (o, dk, dv bits; dq 1 ULP)
+[OK] fwd11_bwd9_grid sizing: uniform 203423744 == legacy 203423744 ; padded 202225600 <= total-token bound 202225600
+[OK] fwd11_bwd9_grid K=1024 padded boundary tensor fwd+bwd 0.896 ms vs compact 0.698 ms = 1.28x (limit 1.35x)
+[WORKER] fwd11_bwd9_grid failures=0
+exit_code=0

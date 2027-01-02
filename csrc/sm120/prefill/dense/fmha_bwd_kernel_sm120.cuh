@@ -949,6 +949,10 @@ __device__ __forceinline__ void kmajor_async_load_q_tile(
     const int stride_token = num_heads * head_dim;
 
     // Each warp processes one or more rows (queries)
+    // WMMA consumes full tiles. A zero weight cannot cancel a stale NaN.
+    for (int i = tid; i < (BWD_BLOCK_M - rows) * (BWD_BLOCK_D / 8); i += BWD_NUM_THREADS)
+        reinterpret_cast<int4*>(smem.q_tile_buf(buf_idx) + rows * BWD_BLOCK_D)[i] = make_int4(0, 0, 0, 0);
+
     for (int m = warp_id; m < rows; m += num_warps) {
         const int global_token = q_seq_start + m_start + m;
         const __nv_bfloat16* src_row = q + global_token * stride_token + head_idx * head_dim;
@@ -990,6 +994,10 @@ __device__ __forceinline__ void kmajor_async_load_do_tile(
     const int stride_token = num_heads * head_dim;
 
     // Each warp processes one or more rows
+    // WMMA consumes full tiles. A zero weight cannot cancel a stale NaN.
+    for (int i = tid; i < (BWD_BLOCK_M - rows) * (BWD_BLOCK_D / 8); i += BWD_NUM_THREADS)
+        reinterpret_cast<int4*>(smem.do_tile_buf(buf_idx) + rows * BWD_BLOCK_D)[i] = make_int4(0, 0, 0, 0);
+
     for (int m = warp_id; m < rows; m += num_warps) {
         const int global_token = q_seq_start + m_start + m;
         const __nv_bfloat16* src_row = d_o + global_token * stride_token + head_idx * head_dim;
@@ -3261,6 +3269,10 @@ __device__ __forceinline__ void qmajor_async_load_k_tile(
     const int cols = n_end - n_start;
     const int stride_token = num_heads * head_dim;
 
+    // WMMA consumes full tiles. A zero weight cannot cancel a stale NaN.
+    for (int i = tid; i < (QMAJOR_BLOCK_N - cols) * (BWD_BLOCK_D / 8); i += BWD_NUM_THREADS)
+        reinterpret_cast<int4*>(smem.k_tile_buf(buf_idx) + cols * BWD_BLOCK_D)[i] = make_int4(0, 0, 0, 0);
+
     for (int n = warp_id; n < cols; n += num_warps) {
         const int global_token = kv_seq_start + n_start + n;
         const __nv_bfloat16* src_row = k + global_token * stride_token + head_idx * head_dim;
@@ -3296,6 +3308,10 @@ __device__ __forceinline__ void qmajor_async_load_v_tile(
     const int num_warps = BWD_NUM_THREADS / 32;
     const int cols = n_end - n_start;
     const int stride_token = num_heads * head_dim;
+
+    // WMMA consumes full tiles. A zero weight cannot cancel a stale NaN.
+    for (int i = tid; i < (QMAJOR_BLOCK_N - cols) * (BWD_BLOCK_D / 8); i += BWD_NUM_THREADS)
+        reinterpret_cast<int4*>(smem.v_tile_buf(buf_idx) + cols * BWD_BLOCK_D)[i] = make_int4(0, 0, 0, 0);
 
     for (int n = warp_id; n < cols; n += num_warps) {
         const int global_token = kv_seq_start + n_start + n;

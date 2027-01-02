@@ -1,0 +1,6 @@
+Testing /home/shashankm/fmla_floor_870f366/counter_opt/s2 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/results/s2
+2027-01-02T05:18:35-05:00 layer WSL_available_MiB=63129 device_used_MiB=0
+DONE
+2027-01-02T05:19:19-05:00 model WSL_available_MiB=63195 device_used_MiB=0
+DONE
+Finished model

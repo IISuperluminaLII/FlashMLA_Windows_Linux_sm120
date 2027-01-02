@@ -1,0 +1,132 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+DEVICE _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) EXT /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+b=4, mean_sq=1024, mean_sk=1024, varlen=False, h=22, h_k=22, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.05645074811551376 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 1
+b=8, mean_sq=4096, mean_sk=4096, varlen=False, h=8, h_k=8, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.09096177719800758 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 2
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.333769522268896 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 3
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.013450157548923425 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 4
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.33313056253007267 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 5
+b=2, mean_sq=4096, mean_sk=4096, varlen=False, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+`dq` mismatch: Cosine diff too large: 0.013473316154745785 vs 7e-06)
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 131, in test_flash_attention
+    assert check_is_allclose("dq", q1.grad, q2.grad, abs_tol=1e-3, rel_tol=8.01/128, cos_diff_tol=7e-6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RUNNING 0 6
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=True
+8.802 ms, 282 TFLOP/s, name: fwd
+75.574 ms, 82 TFLOP/s, name: bwd
+RUNNING 1 6
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=True
+5.502 ms, 266 TFLOP/s, name: fwd
+36.820 ms, 99 TFLOP/s, name: bwd
+RUNNING 2 6
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=True
+11.633 ms, 267 TFLOP/s, name: fwd
+103.817 ms, 78 TFLOP/s, name: bwd
+RUNNING 3 6
+b=2, mean_sq=4096, mean_sk=4096, varlen=True, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=True
+6.876 ms, 266 TFLOP/s, name: fwd
+53.914 ms, 88 TFLOP/s, name: bwd
+RUNNING 4 6
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=False
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 149, in test_flash_attention
+    assert torch.equal(k1.grad, dk1), "dk deterministic check failed!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: dk deterministic check failed!
+RUNNING 4 7
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=False
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 149, in test_flash_attention
+    assert torch.equal(k1.grad, dk1), "dk deterministic check failed!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: dk deterministic check failed!
+RUNNING 4 8
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=False
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 150, in test_flash_attention
+    assert torch.equal(v1.grad, dv1), "dv deterministic check failed!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: dv deterministic check failed!
+RUNNING 4 9
+b=2, mean_sq=8192, mean_sk=8192, varlen=False, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=False
+Traceback (most recent call last):
+  File "/home/shashankm/fmla_author_870f366/upstream.py", line 18, in <module>
+    t.test_flash_attention(b,s,s,varlen,h,h,d,128,causal,0,True,correct)
+  File "/home/shashankm/fmla_author_870f366/test_fmha_sm100.py", line 150, in test_flash_attention
+    assert torch.equal(v1.grad, dv1), "dv deterministic check failed!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: dv deterministic check failed!
+RUNNING 4 10
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=128, dv=128, causal=False, has_bwd=True, check_correctness=False
+39.966 ms, 248 TFLOP/s, name: fwd
+311.469 ms, 80 TFLOP/s, name: bwd
+RUNNING 5 10
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=128, dv=128, causal=True, has_bwd=True, check_correctness=False
+20.603 ms, 284 TFLOP/s, name: fwd
+170.564 ms, 86 TFLOP/s, name: bwd
+RUNNING 6 10
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=192, dv=128, causal=False, has_bwd=True, check_correctness=False
+50.535 ms, 246 TFLOP/s, name: fwd
+445.484 ms, 72 TFLOP/s, name: bwd
+RUNNING 7 10
+b=2, mean_sq=8192, mean_sk=8192, varlen=True, h=128, h_k=128, d=192, dv=128, causal=True, has_bwd=True, check_correctness=False
+25.667 ms, 285 TFLOP/s, name: fwd
+232.579 ms, 82 TFLOP/s, name: bwd
+RUNNING 8 10
+RESULT 8 10

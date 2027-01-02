@@ -1,0 +1,27 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+CONTROL /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so AUTO /home/shashankm/fmla_floor_870f366/v14/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+[NVTX] Deferred NVTX initialized (fullgraph compatible via buffering)
+[NVTX] Operations buffered during compilation, flushed after forward/backward
+flash-attn 2.8.3 is installed but could not be imported and will not be used: /home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZN3c104cuda29c10_cuda_check_implementationEiPKcS2_ib
+DeepEP not available. Install from https://github.com/deepseek-ai/DeepEP
+Traceback (most recent call last):
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/../sm120_author_870f366/layer.py", line 9, in <module>
+    from src.model.deepseek_v3_model import DeepSeekV3Model
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/model/deepseek_v3_model.py", line 31, in <module>
+    from ..moe.deepseek_moe import DeepSeekMoE, MoEOutput
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/moe/__init__.py", line 3, in <module>
+    from .deepseek_moe import DeepSeekMoE, TopKRouter, CompatRouter, ExpertFFN, MoEOutput
+  File "/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/moe/deepseek_moe.py", line 48, in <module>
+    from .triton_moe_kernels import (
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+PermissionError: [Errno 13] Permission denied: '/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/moe/triton_moe_kernels.py'

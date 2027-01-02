@@ -1,0 +1,18 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T04:32:15 57928 63352 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/v14/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so e79562c892411fe4e23c40d73f10ff54e6795f1ca5fd178cf3e502b8bb433e33
+SETTINGS {'FLASH_MLA_SM120_FWD_MMA': '0', 'FLASH_MLA_SM120_BWD_MMA': '0', 'FLASH_MLA_SM120_FUSED_FWD': '0', 'FLASH_MLA_SM120_FUSED_MLA_BWD': '0'}
+PASS packed QKV [3.0, 3.0] expected 3,3
+PASS packed KV [3.0, 3.0] expected 3,3
+PASS fixed d=128 nonfinite rows dQ/dK/dV [0, 0, 0]
+FAIL causal 1:2 d=128 varlen=True dV [0.5, 0.0]
+FAIL causal 1:2 d=128 varlen=False dV [0.5, 0.0]
+PASS fixed d=192 nonfinite rows dQ/dK/dV [0, 0, 0]
+2027-01-02T04:32:20 57025 62330 1048 1059
+FAIL causal 1:2 d=192 varlen=True dV [1.0, 0.0]
+FAIL causal 1:2 d=192 varlen=False dV [1.0, 0.0]
+PASS GQA 4:2 [0.0, 0.0, 1.0, 1.0]
+FAILED CHECKS 4 ['causal 1:2 d=128 varlen=True', 'causal 1:2 d=128 varlen=False', 'causal 1:2 d=192 varlen=True', 'causal 1:2 d=192 varlen=False']
+2027-01-02T04:32:22 55983 63372 10 1059

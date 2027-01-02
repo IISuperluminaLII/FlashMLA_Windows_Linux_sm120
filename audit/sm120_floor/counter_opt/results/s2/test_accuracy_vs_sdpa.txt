@@ -1,0 +1,49 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[INFO] variant: sm120 dev: NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+[OK]   FWD Dqk=128 Dvo=128 S=128 causal=False
+[OK]   BWD Dqk=128 Dvo=128 S=128 causal=False
+[OK]   FWD Dqk=128 Dvo=128 S=128 causal=True
+[OK]   BWD Dqk=128 Dvo=128 S=128 causal=True
+[OK]   FWD Dqk=128 Dvo=128 S=200 causal=False
+[OK]   BWD Dqk=128 Dvo=128 S=200 causal=False
+[OK]   FWD Dqk=128 Dvo=128 S=200 causal=True
+[OK]   BWD Dqk=128 Dvo=128 S=200 causal=True
+[OK]   FWD Dqk=128 Dvo=128 S=512 causal=False
+[OK]   BWD Dqk=128 Dvo=128 S=512 causal=False
+[OK]   FWD Dqk=128 Dvo=128 S=512 causal=True
+[OK]   BWD Dqk=128 Dvo=128 S=512 causal=True
+[OK]   FWD Dqk=128 Dvo=128 S=1024 causal=False
+[OK]   BWD Dqk=128 Dvo=128 S=1024 causal=False
+[OK]   FWD Dqk=128 Dvo=128 S=1024 causal=True
+[OK]   BWD Dqk=128 Dvo=128 S=1024 causal=True
+[OK]   FWD Dqk=192 Dvo=128 S=128 causal=False
+[OK]   BWD Dqk=192 Dvo=128 S=128 causal=False
+[OK]   FWD Dqk=192 Dvo=128 S=128 causal=True
+[OK]   BWD Dqk=192 Dvo=128 S=128 causal=True
+[OK]   FWD Dqk=192 Dvo=128 S=200 causal=False
+[OK]   BWD Dqk=192 Dvo=128 S=200 causal=False
+[OK]   FWD Dqk=192 Dvo=128 S=200 causal=True
+[OK]   BWD Dqk=192 Dvo=128 S=200 causal=True
+[OK]   FWD Dqk=192 Dvo=128 S=512 causal=False
+[OK]   BWD Dqk=192 Dvo=128 S=512 causal=False
+[OK]   FWD Dqk=192 Dvo=128 S=512 causal=True
+[OK]   BWD Dqk=192 Dvo=128 S=512 causal=True
+[OK]   FWD Dqk=192 Dvo=128 S=1024 causal=False
+[OK]   BWD Dqk=192 Dvo=128 S=1024 causal=False
+[OK]   FWD Dqk=192 Dvo=128 S=1024 causal=True
+[OK]   BWD Dqk=192 Dvo=128 S=1024 causal=True
+[OK]   DECODE Dqk=128 Dvo=128 Sq=1 Skv=16
+[OK]   DECODE Dqk=128 Dvo=128 Sq=1 Skv=128
+[OK]   DECODE Dqk=128 Dvo=128 Sq=1 Skv=200
+[OK]   DECODE Dqk=128 Dvo=128 Sq=1 Skv=512
+[OK]   DECODE Dqk=128 Dvo=128 Sq=4 Skv=128
+[OK]   DECODE Dqk=128 Dvo=128 Sq=16 Skv=200
+[OK]   DECODE Dqk=192 Dvo=128 Sq=1 Skv=16
+[OK]   DECODE Dqk=192 Dvo=128 Sq=1 Skv=128
+[OK]   DECODE Dqk=192 Dvo=128 Sq=1 Skv=200
+[OK]   DECODE Dqk=192 Dvo=128 Sq=1 Skv=512
+[OK]   DECODE Dqk=192 Dvo=128 Sq=4 Skv=128
+[OK]   DECODE Dqk=192 Dvo=128 Sq=16 Skv=200
+
+[RESULT] 44 passed, 0 failed

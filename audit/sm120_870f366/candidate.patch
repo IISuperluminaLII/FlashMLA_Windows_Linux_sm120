@@ -1,0 +1,74 @@
+--- a/csrc/sm120/prefill/dense/fmha_fwd_mma_sm120.cuh
++++ b/csrc/sm120/prefill/dense/fmha_fwd_mma_sm120.cuh
+@@ -74,6 +74,46 @@
+         tile_map[idx] = make_int2(-1, -1);
+ }
+ 
++// Audit prototype. One block, 1 thread per sequence rounded up to full warps.
++// Exclusive tile offsets from inclusive scans of lanes and then warp totals.
++template <int Tag>
++__global__ void fmha_scan_map(const int* cu, int batch, int tile, int2* map, int cap, bool reverse) {
++    __shared__ int sums[32];
++    int i = threadIdx.x, lane = i % 32, warp = i / 32;
++    int n = i < batch ? (cu[i+1] - cu[i] + tile - 1) / tile : 0;
++    int val = n;
++    #pragma unroll
++    for (int d=1; d<32; d*=2) {
++        int prev = __shfl_up_sync(0xffffffff, val, d);
++        if (lane >= d) val += prev;
++    }
++    if (lane == 31) sums[warp] = val;
++    __syncthreads();
++    if (warp == 0) {
++        int v = lane < blockDim.x / 32 ? sums[lane] : 0;
++        #pragma unroll
++        for (int d=1; d<32; d*=2) {
++            int prev = __shfl_up_sync(0xffffffff, v, d);
++            if (lane >= d) v += prev;
++        }
++        sums[lane] = v;
++    }
++    __syncthreads();
++    int total = sums[31], base = val - n + (warp ? sums[warp-1] : 0);
++    for (int t=0; t<n; ++t) {
++        int j = reverse ? total-1-(base+t) : base+t;
++        if ((unsigned)j < (unsigned)cap) map[j] = make_int2(i,t);
++    }
++    for (int j=total+i; j<cap; j+=blockDim.x) map[j] = make_int2(-1,-1);
++}
++
++// Equal lengths. Schedule the longest causal tiles across all sequences first.
++template <int Tag>
++__global__ void fmha_uniform_map(int2* map, int batch, int count, bool reverse) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    if (i < count) map[i] = make_int2(i % batch, (reverse ? count-1-i : i) / batch);
++}
++
+ inline bool varlen_grid_enabled() {
+     static const bool kOn = []() {
+         const char* e = std::getenv("FLASH_MLA_SM120_VARLEN_GRID");
+@@ -91,9 +131,24 @@
+     if (!varlen_grid_enabled() || batch <= 0 || total_tokens <= 0) return at::Tensor();
+     const int64_t n_uniform = static_cast<int64_t>(batch) * ((static_cast<int64_t>(max_len) + tile - 1) / tile);
+     const int64_t n_total = (total_tokens + static_cast<int64_t>(batch) * (tile - 1)) / tile;
++    if (reverse && total_tokens == static_cast<int64_t>(batch)*max_len &&
++            n_uniform > 0 && n_uniform * num_heads <= 0x7fffffffLL &&
++            std::getenv("FLASH_MLA_AUDIT_ORDER")) {
++        n_tiles = static_cast<int>(n_uniform);
++        auto map = at::empty({n_uniform, 2}, cu.options().dtype(at::kInt));
++        fmha_uniform_map<0><<<(n_tiles+255)/256,256,0,stream.stream()>>>(
++            reinterpret_cast<int2*>(map.data_ptr()), batch, n_tiles, true);
++        C10_CUDA_CHECK(cudaGetLastError());
++        return map;
++    }
+     if (n_total >= n_uniform || n_total <= 0 || n_total * num_heads > 0x7fffffffLL) return at::Tensor();   // 1-D grid = tiles * heads
+     at::Tensor map = at::empty({n_total, 2}, cu.options().dtype(at::kInt));
+     const int tpb = 256;
++    if (batch <= 1024 && std::getenv("FLASH_MLA_AUDIT_SCAN")) {
++        fmha_scan_map<0><<<1, ((batch+31)/32)*32, 0, stream.stream()>>>(
++            cu.data_ptr<int>(), batch, tile, reinterpret_cast<int2*>(map.data_ptr()),
++            static_cast<int>(n_total), reverse);
++    } else
+     fmha_varlen_tile_map_kernel<0><<<(batch + tpb - 1) / tpb, tpb, 0, stream.stream()>>>(
+         cu.data_ptr<int>(), batch, tile, reinterpret_cast<int2*>(map.data_ptr()), static_cast<int>(n_total),
+         reverse ? 1 : 0);

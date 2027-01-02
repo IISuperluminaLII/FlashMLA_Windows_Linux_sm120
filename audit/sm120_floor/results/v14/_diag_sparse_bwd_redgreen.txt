@@ -1,0 +1,24 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[CASE A] s_q=32 s_kv=1024 topk=128 invalid=0.1 dup=0.0
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:408.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  [OK] dq : cos_diff=4.172e-06 mean_rel=2.860e-03
+  [OK] dkv: cos_diff=3.397e-06 mean_rel=2.553e-03
+[CASE A2] s_q=62 s_kv=2048 topk=256 invalid=0.1 dup=0.0
+  [OK] dq : cos_diff=3.934e-06 mean_rel=2.731e-03
+  [OK] dkv: cos_diff=3.457e-06 mean_rel=2.586e-03
+[CASE B] s_q=1 s_kv=256 topk=64 invalid=0.1 dup=0.0
+  [OK] dq : cos_diff=4.470e-06 mean_rel=2.977e-03
+  [OK] dkv: cos_diff=3.815e-06 mean_rel=2.694e-03
+[CASE C] s_q=8 s_kv=64 topk=64 invalid=0.3 dup=0.1
+  [OK] dq : cos_diff=3.874e-06 mean_rel=2.723e-03
+  [OK] dkv: cos_diff=2.801e-06 mean_rel=2.287e-03
+[CASE D] s_q=16 s_kv=512 topk=96 invalid=0.1 dup=0.0
+  [OK] dq : cos_diff=3.576e-06 mean_rel=2.626e-03
+  [OK] dkv: cos_diff=2.623e-06 mean_rel=2.192e-03
+[CASE E] s_q=8 s_kv=256 topk=64 invalid=0.1 dup=0.0 all_invalid_rows=[0, 3]
+  [OK] dq : cos_diff=4.590e-06 mean_rel=2.964e-03
+  [OK] dkv: cos_diff=3.338e-06 mean_rel=2.556e-03
+
+[RESULT] 6 passed, 0 failed of 6

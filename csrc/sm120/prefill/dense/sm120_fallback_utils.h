@@ -73,6 +73,7 @@ void run_fmha_fwd_sm120_fallback(const c10::cuda::CUDAStream& stream,
   const auto heads_q = q_float.size(1);
   const auto heads_k = k_float.size(1);
   TORCH_CHECK(heads_k > 0, "SM120 fallback requires positive kv head dimension.");
+  TORCH_CHECK(heads_q % heads_k == 0 && v.size(1) == heads_k, "invalid grouped heads");
   if (o_float.dim() == 2 || lse_float.dim() == 1) {
     TORCH_CHECK(heads_q == 1,
                 "SM120 fallback expects a single head when output tensors are rank-2.");
@@ -147,6 +148,7 @@ void run_fmha_fwd_sm120_fallback(const c10::cuda::CUDAStream& stream,
     const int rows_kv = kv_end - kv_start;
 
     if (rows_q == 0 || rows_kv == 0) {
+      if (rows_q > 0) lse_float.slice(0, q_start, q_end).fill_(negate_inf);
       continue;
     }
 
@@ -157,7 +159,8 @@ void run_fmha_fwd_sm120_fallback(const c10::cuda::CUDAStream& stream,
     at::Tensor lse_batch = lse_float.slice(0, q_start, q_end);
 
     for (int h = 0; h < heads_q; ++h) {
-      const int k_head_index = h % heads_k;
+      // Consecutive Q heads share one KV head, matching the authors' h_r axis.
+      const int k_head_index = h / (heads_q / heads_k);
       at::Tensor q_head = q_batch.select(1, h);
       at::Tensor k_head = k_batch.select(1, k_head_index);
       at::Tensor v_head = v_batch.select(1, k_head_index);
@@ -170,13 +173,17 @@ void run_fmha_fwd_sm120_fallback(const c10::cuda::CUDAStream& stream,
             at::arange(0, rows_q, scores.options().dtype(at::kLong)).unsqueeze(1);
         at::Tensor col_idx =
             at::arange(0, rows_kv, scores.options().dtype(at::kLong)).unsqueeze(0);
-        at::Tensor causal_mask = col_idx > row_idx;
+        at::Tensor causal_mask = col_idx > row_idx + (rows_kv - rows_q);
         scores.masked_fill_(causal_mask, negate_inf);
       }
 
       at::Tensor lse_head = at::logsumexp(scores, /*dim=*/1, /*keepdim=*/true);
       at::Tensor log_probs = scores - lse_head;
       at::Tensor probs = log_probs.exp();
+      if constexpr (kIsCausal) {
+        // Bottom-right causal alignment can leave leading queries fully masked.
+        if (rows_q > rows_kv) probs.narrow(0, 0, rows_q - rows_kv).zero_();
+      }
 
       at::Tensor out = at::matmul(probs, v_head);
 

@@ -1,0 +1,7 @@
+audit_uniform_guard.txt pairs per comparison 246
+new vs old seed overhead % min/median/max 0.0491 0.1405 0.161 paired % median/MAD 0.0858 0.1831 wins 82
+repeat vs old seed overhead % min/median/max -0.0858 -0.0344 0.0248 paired % median/MAD -0.0122 0.1824 wins 129
+rect_uniform_guard.txt pairs per comparison 246
+new vs old seed overhead % min/median/max 0.0864 0.1763 0.2678 paired % median/MAD 0.1838 0.2079 wins 68
+rect vs old seed overhead % min/median/max 0.4567 0.478 0.5398 paired % median/MAD 0.511 0.1822 wins 11
+rect vs new seed overhead % min/median/max 0.2558 0.3015 0.3782 paired % median/MAD 0.3189 0.1956 wins 29

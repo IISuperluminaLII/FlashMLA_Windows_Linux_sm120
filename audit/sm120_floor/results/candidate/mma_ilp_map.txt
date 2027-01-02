@@ -1,0 +1,22 @@
+[ENV] NVIDIA RTX PRO 6000 Blackwell Workstation Edition SMs=188
+  NACC= 1 warps/SM= 4 (1 CTA x 4 warps):   234.7 TFLOPS
+  NACC= 2 warps/SM= 4 (1 CTA x 4 warps):   424.4 TFLOPS
+  NACC= 4 warps/SM= 4 (1 CTA x 4 warps):   480.2 TFLOPS
+  NACC= 8 warps/SM= 4 (1 CTA x 4 warps):   512.2 TFLOPS
+  NACC=16 warps/SM= 4 (1 CTA x 4 warps):   531.2 TFLOPS
+  NACC= 1 warps/SM= 8 (2 CTA x 4 warps):   416.8 TFLOPS
+  NACC= 2 warps/SM= 8 (2 CTA x 4 warps):   474.7 TFLOPS
+  NACC= 4 warps/SM= 8 (2 CTA x 4 warps):   505.0 TFLOPS
+  NACC= 8 warps/SM= 8 (2 CTA x 4 warps):   529.7 TFLOPS
+  NACC=16 warps/SM= 8 (2 CTA x 4 warps):   541.9 TFLOPS
+  NACC= 1 warps/SM=12 (3 CTA x 4 warps):   364.8 TFLOPS
+  NACC= 2 warps/SM=12 (3 CTA x 4 warps):   503.7 TFLOPS
+  NACC= 4 warps/SM=12 (3 CTA x 4 warps):   530.3 TFLOPS
+  NACC= 8 warps/SM=12 (3 CTA x 4 warps):   538.9 TFLOPS
+  NACC=16 warps/SM=12 (3 CTA x 4 warps):   545.8 TFLOPS
+  NACC= 1 warps/SM=16 (4 CTA x 4 warps):   426.5 TFLOPS
+  NACC= 2 warps/SM=16 (4 CTA x 4 warps):   514.2 TFLOPS
+  NACC= 4 warps/SM=16 (4 CTA x 4 warps):   531.2 TFLOPS
+  NACC= 8 warps/SM=16 (4 CTA x 4 warps):   537.4 TFLOPS
+  NACC=16 warps/SM=16 (4 CTA x 4 warps):   544.6 TFLOPS
+ILP_MAP_DONE

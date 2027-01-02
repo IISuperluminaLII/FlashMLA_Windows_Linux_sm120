@@ -1,0 +1,16 @@
+Testing /home/shashankm/fmla_floor_870f366/counter_opt/s2 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/results/s2
+2027-01-02T05:16:50-05:00 _diag_sparse_decode WSL_available_MiB=63331 device_used_MiB=0
+[RESULT] 34 passed, 0 failed of 34
+2027-01-02T05:16:58-05:00 _diag_sparse_decode_ext WSL_available_MiB=63281 device_used_MiB=0
+[RESULT] 5 passed, 0 failed of 5
+2027-01-02T05:17:04-05:00 _diag_sparse_red WSL_available_MiB=63152 device_used_MiB=0
+[RESULT] 24 passed, 0 failed of 24
+2027-01-02T05:17:11-05:00 _diag_sparse_bwd_redgreen WSL_available_MiB=63179 device_used_MiB=0
+[RESULT] 6 passed, 0 failed of 6
+2027-01-02T05:17:15-05:00 _diag_dense_decode_perf WSL_available_MiB=63194 device_used_MiB=0
+[RESULT] 16 passed, 0 failed of 16
+2027-01-02T05:17:45-05:00 fp8_5 WSL_available_MiB=63317 device_used_MiB=0
+[RESULT] 37 passed, 0 failed of 37
+2027-01-02T05:17:56-05:00 fp8_6 WSL_available_MiB=63316 device_used_MiB=0
+[RESULT] 37 passed, 0 failed of 37
+Finished other

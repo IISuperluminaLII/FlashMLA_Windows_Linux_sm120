@@ -1,0 +1,28 @@
+--- a/tests/test_varlen_fixed_boundaries.py
++++ b/tests/test_varlen_fixed_boundaries.py
+@@ -253,7 +253,7 @@
+         if tag == "fwd11_bwd9_grid":
+             n += grid_cost_worker(tag)
+         print("[WORKER] %s failures=%d" % (tag, n))
+-        sys.exit(0)
++        sys.exit(1 if n else 0)
+     quick = len(sys.argv) >= 2 and sys.argv[1] == "quick"
+     if not torch.cuda.is_available():
+         print("[WARN] CUDA not available: fixed-boundary kernel gates skipped"); print("[RESULT] 0/0 skipped"); return
+@@ -272,7 +272,7 @@
+         known_total += n_known
+         n_ok = sum(ln.startswith("[OK]") for ln in lines)
+         n_bad = sum(ln.startswith("[FAILED]") for ln in lines)
+-        if r.returncode != 0 or "[WORKER]" not in r.stdout:
++        if (r.returncode != 0 and n_bad == 0) or "[WORKER]" not in r.stdout:
+             n_bad += 1
+             print("[FAILED] %s worker rc=%d: %s" % (tag, r.returncode, (r.stderr or "").strip().splitlines()[-1:] or ""))
+         for ln in lines:
+@@ -284,6 +284,7 @@
+     print("[RESULT] %d/%d passed (%d [KNOWN] cases: kernels already wrong on compact boundaries, not counted)"
+           % (total - fails, total, known_total))
+     print("PASSED" if fails == 0 else "FAILED")
++    sys.exit(1 if fails else 0)
+ 
+ 
+ if __name__ == "__main__":

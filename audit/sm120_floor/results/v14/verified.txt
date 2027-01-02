@@ -1,0 +1,41 @@
+automatic 4x1024x22_uniform 0.54329 -> 0.50063 ms, 7.85% saved, 21/21 wins
+automatic 8x4096x8_uniform 4.62909 -> 4.42020 ms, 4.51% saved, 21/21 wins
+automatic 4x4096x8_uniform 2.36661 -> 2.18754 ms, 7.57% saved, 21/21 wins
+automatic 4x4096x8_tails 0.73836 -> 0.62393 ms, 15.50% saved, 21/21 wins
+automatic 8x4096x8_tails 1.50102 -> 1.25581 ms, 16.34% saved, 21/21 wins
+automatic 4x4096x8_short 0.69133 -> 0.29365 ms, 57.52% saved, 21/21 wins
+automatic 8x4096x8_short 1.43762 -> 0.68486 ms, 52.36% saved, 21/21 wins
+automatic 16x1024x8_uniform 0.80527 -> 0.77472 ms, 3.79% saved, 21/21 wins
+automatic 4x4096x8_large 0.90758 -> 0.34026 ms, 62.51% saved, 21/21 wins
+automatic 2x4096x128_uniform 18.78221 -> 18.46784 ms, 1.67% saved, 20/21 wins
+automatic 209 /210 forward + backward
+repeat 4x1024x22_uniform 0.54449 -> 0.50181 ms, 7.84% saved, 21/21 wins
+repeat 8x4096x8_uniform 4.66964 -> 4.46198 ms, 4.45% saved, 21/21 wins
+repeat 4x4096x8_uniform 2.39357 -> 2.20644 ms, 7.82% saved, 21/21 wins
+repeat 4x4096x8_tails 0.73939 -> 0.62461 ms, 15.52% saved, 21/21 wins
+repeat 8x4096x8_tails 1.50274 -> 1.25651 ms, 16.39% saved, 21/21 wins
+repeat 4x4096x8_short 0.69186 -> 0.29353 ms, 57.57% saved, 21/21 wins
+repeat 8x4096x8_short 1.43800 -> 0.68554 ms, 52.33% saved, 21/21 wins
+repeat 16x1024x8_uniform 0.80731 -> 0.77642 ms, 3.83% saved, 21/21 wins
+repeat 4x4096x8_large 0.90844 -> 0.34080 ms, 62.49% saved, 21/21 wins
+repeat 2x4096x128_uniform 18.88541 -> 18.54054 ms, 1.83% saved, 20/21 wins
+repeat 209 /210 forward + backward
+rotating 4 0.83104 -> 0.67500 ms, 18.78% saved, 25/25 wins
+rotating 8 1.80271 -> 1.39120 ms, 22.83% saved, 25/25 wins
+layer  2.18396 -> 2.04755 ms, 6.25% saved, 21/21 wins
+wide 4096 192 128 1 None 62.44135 -> 21.76630 ms, 65.14% saved, 11/11 wins
+wide 4096 192 128 0 None 122.26041 -> 34.71811 ms, 71.60% saved, 11/11 wins
+wide 4096 128 128 1 None 43.04189 -> 16.65267 ms, 61.31% saved, 11/11 wins
+wide 4096 128 128 0 None 86.79417 -> 26.20061 ms, 69.81% saved, 11/11 wins
+wide 8192 192 128 1 None 263.89407 -> 84.91491 ms, 67.82% saved, 11/11 wins
+wide 8192 192 128 0 None 495.73035 -> 149.88100 ms, 69.77% saved, 11/11 wins
+wide 8192 128 128 1 None 187.43951 -> 61.91549 ms, 66.97% saved, 11/11 wins
+wide 8192 128 128 0 None 353.80133 -> 104.51664 ms, 70.46% saved, 11/11 wins
+wide 2048 192 64 1 None 3.93576 -> 3.18850 ms, 18.99% saved, 11/11 wins
+wide 1024 192 128 1 None 3.37386 -> 1.97808 ms, 41.37% saved, 11/11 wins
+wide 4096 192 32 1 None 5.91066 -> 5.51395 ms, 6.71% saved, 11/11 wins
+wide 4096 192 8 1 None 1.40877 -> 1.39174 ms, 1.21% saved, 8/11 wins
+Identical loss triples 16 / 16
+Median paired saving (ms) 4.783549999956449
+Median absolute difference between installed runs (ms) 13.963576000151079
+Checks passed

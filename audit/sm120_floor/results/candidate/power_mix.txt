@@ -1,0 +1,10 @@
+[ENV] NVIDIA RTX PRO 6000 Blackwell Workstation Edition SMs=188
+[MIX] mma only                           clock  2766 MHz |  532.6 TF |  100% of the 4-cycles/mma tensor rate
+[MIX] mma + 1 ldmatrix.x4 / 4 mma        clock  2631 MHz |  506.3 TF |  100% of the 4-cycles/mma tensor rate
+[MIX] mma + 2 ldmatrix.x4 / 4 mma        clock  2525 MHz |  484.3 TF |  100% of the 4-cycles/mma tensor rate
+[MIX] 2 ldm + st.shared / 8 mma          clock  2475 MHz |  474.2 TF |  100% of the 4-cycles/mma tensor rate
+[MIX] mma + red.v4 / 16 mma (L2)         clock  2344 MHz |  438.6 TF |   97% of the 4-cycles/mma tensor rate
+[MIX] mma + red.v4 / 16 mma (DRAM walk)  clock  2836 MHz |   95.1 TF |   17% of the 4-cycles/mma tensor rate
+[MIX] ALL: 2 ldm + sts + red (L2)        clock  2029 MHz |  381.6 TF |   98% of the 4-cycles/mma tensor rate
+[MIX] ALL: 2 ldm + sts + red (DRAM)      clock  2829 MHz |   90.1 TF |   17% of the 4-cycles/mma tensor rate
+POWER_MIX_DONE

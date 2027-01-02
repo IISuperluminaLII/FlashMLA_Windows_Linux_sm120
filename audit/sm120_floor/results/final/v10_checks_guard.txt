@@ -1,0 +1,51 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:09:04 56959 62967 9 36
+Testing /home/shashankm/fmla_floor_870f366/v10 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/v10
+2027-01-02T03:09:04-05:00 suite WSL_available_MiB=63098 device_used_MiB=0
+2027-01-02T03:09:09 57680 61972 1393 1394
+RESULT 125 passed 0 failed
+2027-01-02T03:09:11-05:00 green_views WSL_available_MiB=63073 device_used_MiB=0
+2027-01-02T03:09:13 58970 62704 1129 1829
+RESULT 6 passed 0 failed
+2027-01-02T03:09:16-05:00 empty WSL_available_MiB=63145 device_used_MiB=0
+2027-01-02T03:09:18 58702 62768 1121 1829
+DONE
+2027-01-02T03:09:19-05:00 isolated WSL_available_MiB=63219 device_used_MiB=0
+2027-01-02T03:09:22 58415 62605 1327 1829
+RESULT 48 0
+2027-01-02T03:09:24-05:00 fixed WSL_available_MiB=63083 device_used_MiB=0
+2027-01-02T03:09:27 57940 62464 1401 1829
+RESULT 6 / 6
+2027-01-02T03:09:28-05:00 grouped WSL_available_MiB=63170 device_used_MiB=0
+2027-01-02T03:09:31 58364 62388 1509 1829
+RESULT 36 0
+2027-01-02T03:09:33-05:00 cross_control WSL_available_MiB=63188 device_used_MiB=0
+2027-01-02T03:09:36 58426 62451 1302 1829
+DONE
+2027-01-02T03:09:38-05:00 cross WSL_available_MiB=62888 device_used_MiB=0
+2027-01-02T03:09:41 57773 62303 1684 1829
+DONE
+2027-01-02T03:09:42-05:00 default_worker WSL_available_MiB=62728 device_used_MiB=0
+2027-01-02T03:09:45 57470 62040 1733 1829
+[WORKER] fwd11_bwd9_grid failures=0
+2027-01-02T03:09:49-05:00 fallback_worker WSL_available_MiB=62172 device_used_MiB=0
+2027-01-02T03:09:50 57489 62212 1322 2324
+2027-01-02T03:09:54 57646 61580 2158 2324
+[WORKER] aten_fallback failures=0
+2027-01-02T03:09:55-05:00 test_accuracy_vs_sdpa WSL_available_MiB=62617 device_used_MiB=0
+2027-01-02T03:09:59 57180 61888 2124 2324
+[RESULT] 44 passed, 0 failed
+2027-01-02T03:10:00-05:00 test_adversarial_accuracy WSL_available_MiB=62942 device_used_MiB=0
+2027-01-02T03:10:04 56457 62165 2075 2324
+[RESULT] 126 passed, 0 failed
+2027-01-02T03:10:05-05:00 test_bwd_cfg9_tma_tail WSL_available_MiB=63058 device_used_MiB=0
+2027-01-02T03:10:08 56734 62588 1739 2324
+2027-01-02T03:10:13 56279 62497 1929 2324
+2027-01-02T03:10:17 55836 62924 1494 2324
+[RESULT] 17 passed, 0 failed
+2027-01-02T03:10:17-05:00 test_bwd_cfg4_dkdv_identity WSL_available_MiB=63211 device_used_MiB=0
+2027-01-02T03:10:22 57927 62874 1588 2324
+2027-01-02T03:10:26 57038 62544 1953 2324
+[RESULT] 28 passed, 0 failed
+Finished checks
+2027-01-02T03:10:29 57765 63175 1226 2324

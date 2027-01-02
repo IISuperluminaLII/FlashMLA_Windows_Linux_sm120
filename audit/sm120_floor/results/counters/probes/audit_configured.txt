@@ -1,0 +1,22 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T04:31:37 59867 63219 9 36
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+_CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB) /home/shashankm/fmla_floor_870f366/v14/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so e79562c892411fe4e23c40d73f10ff54e6795f1ca5fd178cf3e502b8bb433e33
+SETTINGS {'FLASH_MLA_SM120_DENSE_DECODE_CFG': '4', 'FLASH_MLA_SM120_SPARSE_FWD_CFG': '4', 'FLASH_MLA_SM120_FWD_MMA_CFG': '11', 'FLASH_MLA_SM120_BWD_MMA_CFG': '8', 'FLASH_MLA_SM120_SPARSE_BWD_CFG': '2', 'FLASH_MLA_SM120_SPARSE_DECODE_CFG': '4'}
+PASS packed QKV [3.0, 3.0] expected 3,3
+PASS packed KV [3.0, 3.0] expected 3,3
+PASS fixed d=128 nonfinite rows dQ/dK/dV [0, 0, 0]
+PASS causal 1:2 d=128 varlen=True dV [0.5, 0.5]
+PASS causal 1:2 d=128 varlen=False dV [0.5, 0.5]
+PASS fixed d=192 nonfinite rows dQ/dK/dV [0, 0, 0]
+PASS causal 1:2 d=192 varlen=True dV [0.5, 0.5]
+PASS causal 1:2 d=192 varlen=False dV [0.5, 0.5]
+PASS GQA 4:2 [0.0, 0.0, 1.0, 1.0]
+PASS dense decode empty output
+FAIL dense decode empty LSE actual 1.0000000150474662e+30
+PASS sparse all-invalid output
+PASS sparse all-invalid max actual -inf
+sparse all-invalid LSE -inf
+FAILED CHECKS 1 ['dense decode empty LSE']
+2027-01-02T04:31:42 59608 63283 10 715

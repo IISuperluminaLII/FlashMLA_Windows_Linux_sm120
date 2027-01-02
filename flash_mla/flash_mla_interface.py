@@ -408,7 +408,9 @@ def _flash_attn_varlen_forward(
         # Make lse contiguous on seqlen dim
         lse = torch.empty(num_qo_heads, qo_total_len, device=q.device, dtype=torch.float32).T
 
-    workspace_buffer = torch.empty(32 * 1024 * 1024, dtype=torch.uint8, device=q.device)
+    # SM120 forward stages tiles on chip and does not use the server workspace.
+    workspace_bytes = 0 if getattr(flash_mla_cuda, "__sm120_internal_workspace__", False) else 32 * 1024 * 1024
+    workspace_buffer = torch.empty(workspace_bytes, dtype=torch.uint8, device=q.device)
     flash_mla_cuda.dense_prefill_fwd(
         workspace_buffer,
         q,
@@ -469,16 +471,16 @@ def _flash_attn_varlen_backward(
     softmax_scale: Optional[float] = None,
     is_varlen: bool = True,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    # CRITICAL: All input tensors must be contiguous for correct memory layout
-    # The kernel expects [total_tokens, num_heads, head_dim] with strides [H*D, D, 1]
-    # Non-contiguous tensors (e.g., from permute()) have wrong strides and cause
-    # the kernel to read incorrect data (mixing heads and tokens)
-    do = do.contiguous()
-    q = q.contiguous()
-    k = k.contiguous()
-    v = v.contiguous()
-    out = out.contiguous()
-    lse = lse.contiguous()
+    # SM120 can read aligned packed QKV views, and normalizes other inputs in its launcher.
+    if not getattr(flash_mla_cuda, "__sm120_internal_workspace__", False):
+        do = do.contiguous()
+        q = q.contiguous()
+        k = k.contiguous()
+        v = v.contiguous()
+        out = out.contiguous()
+    # A capable SM120 dispatcher normalizes LSE itself on legacy paths.
+    if not getattr(flash_mla_cuda, "__sm120_native_stats__", False):
+        lse = lse.contiguous()
 
     qo_total_len, num_qo_heads, head_dim_qk = q.shape
     kv_total_len, num_kv_heads, head_dim_vo = v.shape
@@ -498,12 +500,13 @@ def _flash_attn_varlen_backward(
     if dv is None:
         dv = torch.empty(kv_total_len, num_kv_heads, head_dim_vo, device=q.device, dtype=q.dtype)
 
-    # 64-row alignment: the sm120 backward CFG>=6 fragment-order dQ workspace pads every batch to
-    # whole 64-row tiles (its launcher TORCH_CHECKs batch * ceil(max_seqlen/BM) * BM rows).
-    bs = cu_seqlens_qo.shape[0] - 1
-    workspace_bytes = _bwd_workspace_bytes(qo_total_len, bs, max_seqlen_qo, num_qo_heads, head_dim_qk)
-    if num_qo_heads != num_kv_heads:
-        workspace_bytes += 2 * kv_total_len * num_qo_heads * (head_dim_qk + head_dim_vo)  # dKV_acc
+    if getattr(flash_mla_cuda, "__sm120_internal_workspace__", False):
+        workspace_bytes = 0  # SM120 sizes its dQ scratch after selecting the kernel.
+    else:
+        bs = cu_seqlens_qo.shape[0] - 1
+        workspace_bytes = _bwd_workspace_bytes(qo_total_len, bs, max_seqlen_qo, num_qo_heads, head_dim_qk)
+        if num_qo_heads != num_kv_heads:
+            workspace_bytes += 2 * kv_total_len * num_qo_heads * (head_dim_qk + head_dim_vo)  # dKV_acc
     workspace_buffer = torch.empty(workspace_bytes, dtype=torch.uint8, device=q.device)
     flash_mla_cuda.dense_prefill_bwd(
         workspace_buffer,

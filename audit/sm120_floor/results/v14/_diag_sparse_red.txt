@@ -1,0 +1,52 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+================
+Running on TestParam(b=1, s_q=1, s_kv=128, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=128, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=256, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=256, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=512, topk=512, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=512, topk=512, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=592, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=592, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=1840, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=1840, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=1592, topk=384, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=1592, topk=384, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=1521, topk=512, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=1521, topk=512, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=95, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=95, topk=128, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=153, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=153, topk=256, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=114, topk=384, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=62, s_kv=114, topk=384, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=32, topk=2048, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1024, s_kv=32, topk=2048, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1, s_kv=64, topk=8192, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+================
+Running on TestParam(b=1, s_q=1024, s_kv=64, topk=8192, h_q=128, h_kv=1, d_qk=576, d_v=512, seed=0, check_correctness=True, benchmark=False)
+
+[RESULT] 24 passed, 0 failed of 24

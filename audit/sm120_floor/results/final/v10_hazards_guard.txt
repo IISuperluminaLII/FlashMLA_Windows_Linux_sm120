@@ -1,0 +1,18 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T03:13:40 55838 63189 9 36
+Testing /home/shashankm/fmla_floor_870f366/v10 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/results/v10
+2027-01-02T03:13:40-05:00 initcheck WSL_available_MiB=63190 device_used_MiB=0
+========= ERROR SUMMARY: 0 errors
+2027-01-02T03:13:45-05:00 racecheck WSL_available_MiB=62998 device_used_MiB=0
+2027-01-02T03:13:45 57872 62998 15 887
+2027-01-02T03:13:49 55551 59287 3931 4239
+2027-01-02T03:13:54 57167 59137 3916 4345
+========= Error: Race reported between Write access at void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<(int)128, (int)128, (bool)0, (int)9, (bool)1, (bool)0, (bool)0>(CUtensorMap_st, CUtenso
+=========     and Read access at void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<(int)128, (int)128, (bool)0, (int)9, (bool)1, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bf
+=========     and Read access at void flash::detail::mma_bwd::fmha_bwd_mma_dkdv_tma_kernel<(int)128, (int)128, (bool)0, (int)9, (bool)1, (bool)0, (bool)0>(CUtensorMap_st, CUtensorMap_st, const __nv_bf
+========= 
+PASS reuse 128 2 2 False
+PASS reuse 192 4 1 True
+DONE
+========= RACECHECK SUMMARY: 7 hazards displayed (7 errors, 0 warnings)
+2027-01-02T03:13:57 56543 62856 12 4345

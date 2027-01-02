@@ -1,0 +1,10 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+CONTROL /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so AUTO /home/shashankm/fmla_author_870f366/auto/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so
+B 4 old workspace MiB 240.2265625 peak increment MiB 369.23828125
+B 4 auto workspace MiB 165.75 peak increment MiB 294.51171875
+dk,dv equal, dq relative L2 2.6810400868271245e-06
+B 8 old workspace MiB 480.453125 peak increment MiB 738.4765625
+B 8 auto workspace MiB 331.5 peak increment MiB 589.0234375
+dk,dv equal, dq relative L2 2.174089104300947e-06
+DONE

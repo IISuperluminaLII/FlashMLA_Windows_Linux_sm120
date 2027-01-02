@@ -1,0 +1,9 @@
+Time WindowsFreeMiB WSLAvailableMiB ScopeMiB ScopePeakMiB
+2027-01-02T05:05:27 53686 61810 9 36
+Testing /home/shashankm/fmla_floor_870f366/counter_opt/s1 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/results/s1
+2027-01-02T05:05:27-05:00 rotating WSL_available_MiB=61796 device_used_MiB=0
+2027-01-02T05:05:31 51649 60844 815 846
+DONE
+Finished rotate
+2027-01-02T05:05:36 52177 61550 11 846
+2027-01-02T05:05:37 52143 61549 11 846

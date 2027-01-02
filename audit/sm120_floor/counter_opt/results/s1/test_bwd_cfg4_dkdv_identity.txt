@@ -1,0 +1,36 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[OK] worker cfg=2 completed
+[OK] worker cfg=9 completed
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:408.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[OK] varlen_unaligned Dqk=128 Dvo=128 causal=False seg_q=[77, 130, 45] seg_kv=[77, 130, 45] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.28e-03 dk_rel=2.27e-03 dv_rel=2.27e-03
+[OK] seq1 Dqk=128 Dvo=128 causal=False seg_q=[1] seg_kv=[1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=3.42e-06 dk_rel=3.85e-06 dv_rel=0.00e+00
+[OK] seq1_varlen Dqk=128 Dvo=128 causal=False seg_q=[1, 65, 1] seg_kv=[1, 65, 1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.26e-03 dk_rel=2.28e-03 dv_rel=1.76e-03
+[OK] skv_lt_sq Dqk=128 Dvo=128 causal=False seg_q=[96] seg_kv=[40] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.30e-03 dk_rel=2.32e-03 dv_rel=2.23e-03
+[OK] sq_lt_skv Dqk=128 Dvo=128 causal=False seg_q=[40] seg_kv=[96] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.25e-03 dk_rel=2.27e-03 dv_rel=2.17e-03
+[OK] multi_tile Dqk=128 Dvo=128 causal=False seg_q=[300] seg_kv=[300] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=1.38e-06 dq_rel=2.27e-03 dk_rel=2.27e-03 dv_rel=2.27e-03
+[OK] long Dqk=128 Dvo=128 causal=False seg_q=[1024] seg_kv=[1024] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=7.53e-04 dq_rel=2.29e-03 dk_rel=2.29e-03 dv_rel=2.37e-03
+[OK] varlen_unaligned Dqk=128 Dvo=128 causal=True seg_q=[77, 130, 45] seg_kv=[77, 130, 45] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.30e-03 dk_rel=2.31e-03 dv_rel=2.23e-03
+[OK] seq1 Dqk=128 Dvo=128 causal=True seg_q=[1] seg_kv=[1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=6.74e-06 dk_rel=6.05e-06 dv_rel=0.00e+00
+[OK] seq1_varlen Dqk=128 Dvo=128 causal=True seg_q=[1, 65, 1] seg_kv=[1, 65, 1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.29e-03 dk_rel=2.30e-03 dv_rel=1.84e-03
+[OK] skv_lt_sq Dqk=128 Dvo=128 causal=True seg_q=[96] seg_kv=[40] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.31e-03 dk_rel=2.29e-03 dv_rel=2.15e-03
+[OK] sq_lt_skv Dqk=128 Dvo=128 causal=True seg_q=[40] seg_kv=[96] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.26e-03 dk_rel=2.26e-03 dv_rel=2.18e-03
+[OK] multi_tile Dqk=128 Dvo=128 causal=True seg_q=[300] seg_kv=[300] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.34e-03 dk_rel=2.33e-03 dv_rel=2.26e-03
+[OK] long Dqk=128 Dvo=128 causal=True seg_q=[1024] seg_kv=[1024] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.30e-03 dk_rel=2.30e-03 dv_rel=2.24e-03
+[OK] varlen_unaligned Dqk=192 Dvo=128 causal=False seg_q=[77, 130, 45] seg_kv=[77, 130, 45] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=1.15e-04 dq_rel=2.29e-03 dk_rel=2.29e-03 dv_rel=2.30e-03
+[OK] seq1 Dqk=192 Dvo=128 causal=False seg_q=[1] seg_kv=[1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=8.35e-06 dk_rel=8.36e-06 dv_rel=0.00e+00
+[OK] seq1_varlen Dqk=192 Dvo=128 causal=False seg_q=[1, 65, 1] seg_kv=[1, 65, 1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.27e-03 dk_rel=2.28e-03 dv_rel=1.83e-03
+[OK] skv_lt_sq Dqk=192 Dvo=128 causal=False seg_q=[96] seg_kv=[40] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.29e-03 dk_rel=2.29e-03 dv_rel=2.22e-03
+[OK] sq_lt_skv Dqk=192 Dvo=128 causal=False seg_q=[40] seg_kv=[96] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.25e-03 dk_rel=2.22e-03 dv_rel=2.20e-03
+[OK] multi_tile Dqk=192 Dvo=128 causal=False seg_q=[300] seg_kv=[300] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=1.38e-07 dq_rel=2.29e-03 dk_rel=2.28e-03 dv_rel=2.19e-03
+[OK] long Dqk=192 Dvo=128 causal=False seg_q=[1024] seg_kv=[1024] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=1.80e-03 dq_rel=2.27e-03 dk_rel=2.28e-03 dv_rel=2.39e-03
+[OK] varlen_unaligned Dqk=192 Dvo=128 causal=True seg_q=[77, 130, 45] seg_kv=[77, 130, 45] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.32e-03 dk_rel=2.35e-03 dv_rel=2.23e-03
+[OK] seq1 Dqk=192 Dvo=128 causal=True seg_q=[1] seg_kv=[1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=1.10e-05 dk_rel=1.02e-05 dv_rel=0.00e+00
+[OK] seq1_varlen Dqk=192 Dvo=128 causal=True seg_q=[1, 65, 1] seg_kv=[1, 65, 1] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.37e-03 dk_rel=2.34e-03 dv_rel=1.86e-03
+[OK] skv_lt_sq Dqk=192 Dvo=128 causal=True seg_q=[96] seg_kv=[40] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.29e-03 dk_rel=2.30e-03 dv_rel=2.15e-03
+[OK] sq_lt_skv Dqk=192 Dvo=128 causal=True seg_q=[40] seg_kv=[96] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.26e-03 dk_rel=2.26e-03 dv_rel=2.32e-03
+[OK] multi_tile Dqk=192 Dvo=128 causal=True seg_q=[300] seg_kv=[300] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.31e-03 dk_rel=2.29e-03 dv_rel=2.20e-03
+[OK] long Dqk=192 Dvo=128 causal=True seg_q=[1024] seg_kv=[1024] | dk_equal=True dv_equal=True rerun_equal=True dq_vs_cfg2=0.00e+00 dq_rel=2.30e-03 dk_rel=2.28e-03 dv_rel=2.27e-03
+
+[RESULT] 28 passed, 0 failed

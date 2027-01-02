@@ -1,0 +1,25 @@
+/home/shashankm/miniconda3/envs/150BLLM/lib/python3.12/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/shashankm/fmla_floor_870f366/v9/flash_mla/cuda_sm120.cpython-312-x86_64-linux-gnu.so _CudaDeviceProperties(name='NVIDIA RTX PRO 6000 Blackwell Workstation Edition', major=12, minor=0, total_memory=97606MB, multi_processor_count=188, uuid=8458a740-0aea-740f-c13c-18b24003ad3b, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=128MB)
+OK 1 D 192 dq_rel 0.0
+OK 3 D 128 dq_rel 0.0
+OK 31 D 192 dq_rel 0.0
+OK 32 D 192 dq_rel 0.0
+OK 33 D 128 dq_rel 0.0
+OK 63 D 192 dq_rel 3.4341430819040397e-06
+OK 127 D 192 dq_rel 0.0
+OK 255 D 128 dq_rel 1.6134556801716826e-08
+OK 256 D 192 dq_rel 0.0
+OK 257 D 192 dq_rel 6.907246188347926e-06
+OK 383 D 128 dq_rel 4.2208597506032675e-07
+OK 384 D 192 dq_rel 0.0
+OK 511 D 192 dq_rel 0.0
+OK 512 D 128 dq_rel 3.643348236437305e-06
+OK 513 D 192 dq_rel 0.0
+OK 768 D 192 dq_rel 1.2886138733847474e-07
+OK 960 D 128 dq_rel 0.0
+OK 1023 D 192 dq_rel 1.7770659042071202e-06
+OK 1024 D 192 dq_rel 1.0936464889255149e-07
+OK 1025 D 128 dq_rel 7.519614375617323e-10
+OK 1536 D 192 dq_rel 0.0
+DONE

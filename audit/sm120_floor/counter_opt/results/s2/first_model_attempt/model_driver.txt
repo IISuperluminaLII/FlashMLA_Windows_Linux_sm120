@@ -1,0 +1,10 @@
+Testing /home/shashankm/fmla_floor_870f366/counter_opt/s2 with logs in /mnt/c/PyCharmProjectsSpaceConflict/150BLLM/external/FlashMLA/audit/sm120_floor/counter_opt/results/s2
+2027-01-02T05:14:34-05:00 layer WSL_available_MiB=63353 device_used_MiB=0
+    from .triton_moe_kernels import (
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+PermissionError: [Errno 13] Permission denied: '/mnt/c/PyCharmProjectsSpaceConflict/150BLLM/src/moe/triton_moe_kernels.py'

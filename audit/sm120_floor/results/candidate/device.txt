@@ -1,0 +1,2 @@
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition sm_120 SMs=188
+sharedMemPerBlock=49152 sharedMemPerBlockOptin=101376 sharedMemPerMultiprocessor=102400 reservedSharedMemPerBlock=1024 registersPerSM=65536 maxThreadsPerSM=1536

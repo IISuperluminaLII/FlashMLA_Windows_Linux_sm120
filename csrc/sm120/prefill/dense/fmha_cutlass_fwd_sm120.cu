@@ -1,4 +1,5 @@
 #include "interface.h"
+#include "sm120/prefill/dense/sm120_dense_layout.h"
 
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAStream.h>
@@ -81,8 +82,14 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
     using Element = cutlass::bfloat16_t;
     using ElementOut = cutlass::bfloat16_t;
 
-    // EXPERIMENTAL raw mma.sync + ldmatrix forward (OPT-IN, default OFF) for A/B vs WMMA.
-    // 128/128 MHA only for now; gated by FLASH_MLA_SM120_FWD_MMA=1.
+    flash::detail::normalize_boundaries(cumulative_seqlen_q, cumulative_seqlen_kv, q);
+    if (q.size(0) == 0 || k.size(0) == 0) {
+      o.zero_();
+      lse.fill_(-INFINITY);
+      return;
+    }
+
+    // Raw mma.sync + ldmatrix with TMA for aligned BF16, including grouped forward.
     {
       static const bool kUseMmaFwd = []() {
         const char* e = std::getenv("FLASH_MLA_SM120_FWD_MMA");
@@ -91,20 +98,31 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
       const bool mma_mha = (q.size(1) == k.size(1));
       const bool mma_128 = (head_dim_qk == 128 && head_dim_vo == 128);
       const bool mma_192 = (head_dim_qk == 192 && head_dim_vo == 128);
-      if (kUseMmaFwd && mma_mha && (mma_128 || mma_192)) {
+      TORCH_CHECK(k.size(1) > 0 && q.size(1) > 0 && q.size(1) % k.size(1) == 0 &&
+                  k.size(1) == v.size(1) && k.size(0) == v.size(0) && k.size(-1) == head_dim_qk &&
+                  v.scalar_type() == scalar_type_in, "invalid SM120 Q/K/V layout");
+      // FLASH_MLA_SM120_FWD_MMA_CFG ladder (0 = legacy byte-identical; 1 smem alias,
+      // 2 ldmatrix.x4, 3 exp2-folded softmax, 4 conditional rescale, 5 reversed causal
+      // order, 6 ILP, 7 BKV=64 staggered buffers, 8 warp-specialized 128-row CTA with the
+      // full/empty mbarrier pipeline, 9 = 8 with the cp.async.bulk row loader, 10 = 8 with
+      // the TMA tensor-map loader, 11 = 10 with FROST's kv_tile 128 single-stage split
+      // consumption). Read once.
+      static const int kFwdCfg = []() {
+        const char* e = std::getenv("FLASH_MLA_SM120_FWD_MMA_CFG");
+        int v = (e == nullptr) ? 11 : std::atoi(e);
+        return v < 0 ? 0 : (v > 12 ? 12 : v);
+      }();
+
+      const bool tma_ok = o.is_contiguous() && lse.stride(0) == 1 &&
+                          !(reinterpret_cast<uintptr_t>(o.data_ptr()) & 15);
+      const bool strided = tma_ok && kUseMmaFwd && (mma_128 || mma_192) && (kFwdCfg >= 10 || !mma_mha);
+      flash::detail::check_dense_index_range(q, k, strided);
+      flash::detail::normalize_dense_input(q, strided);
+      flash::detail::normalize_dense_input(k, strided);
+      flash::detail::normalize_dense_input(v, strided);
+      if (kUseMmaFwd && (mma_mha || tma_ok) && (mma_128 || mma_192)) {
         const auto stream = c10::cuda::getCurrentCUDAStream();
         const bool causal = (mask_mode == MaskMode::kCausal);
-        // FLASH_MLA_SM120_FWD_MMA_CFG ladder (0 = legacy byte-identical; 1 smem alias,
-        // 2 ldmatrix.x4, 3 exp2-folded softmax, 4 conditional rescale, 5 reversed causal
-        // order, 6 ILP, 7 BKV=64 staggered buffers, 8 warp-specialized 128-row CTA with the
-        // full/empty mbarrier pipeline, 9 = 8 with the cp.async.bulk row loader, 10 = 8 with
-        // the TMA tensor-map loader, 11 = 10 with FROST's kv_tile 128 single-stage split
-        // consumption). Read once.
-        static const int kFwdCfg = []() {
-          const char* e = std::getenv("FLASH_MLA_SM120_FWD_MMA_CFG");
-          int v = (e == nullptr) ? 0 : std::atoi(e);
-          return v < 0 ? 0 : (v > 12 ? 12 : v);
-        }();
         // Diagnostic rungs (softmax skipped, WRONG numerics): a separate env so the CFG ladder
         // can never select them; used only to measure a loop's tensor-only rate.
         //   1 -> kCfg 99 (rung-7 loop), 2 -> kCfg 98 (rung-8 loop), 3 -> kCfg 97 (rung-11 loop),
@@ -117,6 +135,13 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
         auto run = [&](auto dqk_tag, auto causal_tag) {
           constexpr int kDqk = decltype(dqk_tag)::value;
           constexpr bool kC = decltype(causal_tag)::value;
+          // Only the TMA specialization knows the physical number of KV heads.
+          if (!mma_mha) {
+            flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 11>(
+                stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse,
+                sm_scale, max_seqlen_q, max_seqlen_kv);
+            return;
+          }
           // Timing diag (correct results, perturbed timing): rung 11 with per-phase clock64 attribution.
           static const bool kFwdDiagTiming = []() {
             const char* e = std::getenv("FLASH_MLA_SM120_FWD_MMA_DIAG_TIMING");
@@ -125,6 +150,12 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
           if (kFwdDiagTiming) {
             flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 95>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv);
             return;
+          }
+          if (kFwdDiag == 1 || kFwdDiag == 2) {
+            flash::detail::check_dense_index_range(q, k, false);
+            q = q.contiguous();
+            k = k.contiguous();
+            v = v.contiguous();
           }
           if (kFwdDiag == 1) {
             flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 99>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv);
@@ -142,7 +173,7 @@ void FMHACutlassSM120FwdRun(at::Tensor workspace_buffer, at::Tensor q, at::Tenso
             flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 96>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv);
             return;
           }
-          switch (kFwdCfg) {
+          switch ((!tma_ok && kFwdCfg >= 9) ? 8 : kFwdCfg) {
             case 1: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 1>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
             case 2: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 2>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
             case 3: flash::detail::mma_fwd::launch_fmha_fwd_mma<kDqk, 128, kC, 3>(stream, q, k, v, cumulative_seqlen_q, cumulative_seqlen_kv, o, lse, sm_scale, max_seqlen_q, max_seqlen_kv); break;
